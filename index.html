@@ -358,6 +358,9 @@ body.tv #game.tvlay .tvside{display:block;padding-top:70px}
 .hl b{font-size:16px}
 .btn2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .list .why{display:block;color:var(--bad);font-size:12px}
+.okmk{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;flex:none;background:#173a2b;color:var(--ok);border:1px solid var(--ok)}
+.okmk.x{background:#3d1820;color:var(--bad);border-color:var(--bad)}.okmk.n{background:var(--card2);color:var(--soft);border-color:var(--line)}
+.list .ok2{display:block;color:var(--ok);font-size:12px}
 .list .sec{font:700 13px var(--serif);color:var(--soft);text-align:end;flex:none;line-height:1.3}
 .list .sec b{display:block;color:var(--ok);font-size:15px}
 .list li.bad .sec b{color:var(--bad)}
@@ -559,7 +562,7 @@ let s2t=null; // 簡繁轉換（打字模式才載入）
 const norm=s=>{s=String(s).toLowerCase().normalize("NFKC");if(s2t)try{s=s2t(s)}catch(e){}return s.replace(/[\s'’"“”·・．.,，、!！?？\-–—_~～:：;；()（）\[\]【】「」『』《》<>&＆/／]/g,"")};
 function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m||!n)return m||n;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 function dialog(title,html,yes,no){return new Promise(res=>{$("dlgT").textContent=title;$("dlgB").innerHTML=html;$("dlgYes").textContent=yes;$("dlgNo").textContent=no;$("dlgNo").hidden=!no;$("dlg").hidden=false;
- const done=v=>{$("dlg").hidden=true;$("dlgYes").onclick=$("dlgNo").onclick=null;res(v)};$("dlgYes").onclick=()=>done(true);$("dlgNo").onclick=()=>done(false);$("dlgYes").focus()})}
+ const done=v=>{$("dlg").hidden=true;$("dlgYes").onclick=$("dlgNo").onclick=null;res(v)};$("dlgYes").onclick=()=>done(true);$("dlgNo").onclick=()=>done(false);const inp=$("dlgB").querySelector("input");if(inp){inp.focus();inp.onkeydown=e=>{if(e.key==="Enter")done(true)}}else $("dlgYes").focus()})}
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error(src));document.head.appendChild(s)})}
 async function loadS2T(){if(s2t)return;try{if(!window.OpenCC)await loadScript("https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js");const c=OpenCC.Converter({from:"cn",to:"tw"});s2t=c}catch(e){}}
 async function qrCanvas(text,px){if(!window.qrcode)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js");const q=qrcode(0,"M");q.addData(text);q.make();const n=q.getModuleCount(),c=document.createElement("canvas"),s=Math.floor(px/n);c.width=c.height=s*n;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.fillStyle="#141012";for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(k*s,r*s,s,s);return c}
@@ -576,27 +579,62 @@ function mkSong(r,year,kr){return{id:r.trackId,title:kr?pickTitle(r.trackName):c
 const KR=new Set([...LANGS.kr.artists,...THEMES.kgirl.artists,...THEMES.kboy.artists,...THEMES.ksolo.artists]);
 const isKR=rs=>{const g=rs.slice(0,10).filter(r=>/k-?pop|韓|korean/i.test(r.primaryGenreName||"")||HANGUL.test(r.artistName+r.trackName)).length;return g>=Math.min(3,rs.length)};
 async function searchSongs(name,country){const d=await jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(name)}&entity=song&attribute=artistTerm&country=${country}&limit=150`);return (d.results||[]).filter(r=>r.kind==="song"&&r.previewUrl)}
+/* 快取：用 IndexedDB（容量大），YEARS 只記每首歌的年份，用來算歌曲數 */
+const IDB={p:null,open(){if(this.p)return this.p;this.p=new Promise(res=>{try{const r=indexedDB.open("tingge-songquiz",1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore("songs");d.createObjectStore("years")};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}});return this.p},
+ async get(st,k){const d=await this.open();if(!d)return null;return new Promise(res=>{try{const q=d.transaction(st).objectStore(st).get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}})},
+ async set(st,k,v){const d=await this.open();if(!d)return;try{d.transaction(st,"readwrite").objectStore(st).put(v,k)}catch(e){}},
+ async all(st){const d=await this.open();if(!d)return[];return new Promise(res=>{const out=[];try{const c=d.transaction(st).objectStore(st).openCursor();c.onsuccess=()=>{const cur=c.result;if(cur){out.push([cur.key,cur.value]);cur.continue()}else res(out)};c.onerror=()=>res(out)}catch(e){res(out)}})}};
+const YEARS={},FAILED=new Set(),MEM={};
+function putYears(k,ys){YEARS[k]={ts:Date.now(),ys};IDB.set("years",COUNTRY+":"+k,YEARS[k])}
+try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(/^sq-(a\d?|s\d?):/.test(k))localStorage.removeItem(k)}}catch(e){} // 清掉舊版塞在 localStorage 的快取
 async function fetchArtist(name){
- const key="sq-a3:"+COUNTRY+":"+name,c=ls.get(key,null);
- if(c&&Date.now()-c.ts<7*864e5)return c.songs;
+ const key=COUNTRY+":a:"+name;if(MEM[key])return MEM[key];
+ const c=await IDB.get("songs",key);if(c&&Date.now()-c.ts<7*864e5){MEM[key]=c.songs;if(!YEARS["a:"+name])putYears("a:"+name,c.songs.map(s=>s.year));return c.songs}
  // 韓國歌手改用美國商店，歌名才會是英文而不是中文翻譯
  let kr=KR.has(name),rs=await searchSongs(name,kr?"US":COUNTRY);
  if(!kr&&rs.length&&isKR(rs)){kr=true;try{const us=await searchSongs(name,"US");if(us.length)rs=us}catch(e){}}
- if(!rs.length)return [];
- const cnt={};rs.forEach(r=>{cnt[r.artistId]=(cnt[r.artistId]||0)+1});
- const exact=rs.find(r=>norm(r.artistName)===norm(name));
- const aid=exact?exact.artistId:+Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0][0];
- const by=new Map();
- for(const r of rs){if(r.artistId!==aid||BAD.test(r.trackName)||BAD.test(r.collectionName||""))continue;const k=norm(cleanTitle(r.trackName));if(!k)continue;const y=+(r.releaseDate||"").slice(0,4)||9999;
-  if(!by.has(k))by.set(k,{r,y});else{const o=by.get(k);if(y<o.y)o.y=y}}
- const songs=[...by.values()].map(({r,y})=>mkSong(r,y<9999?y:0,kr));
- ls.set(key,{ts:Date.now(),songs});return songs}
+ let songs=[];
+ if(rs.length){const cnt={};rs.forEach(r=>{cnt[r.artistId]=(cnt[r.artistId]||0)+1});
+  const exact=rs.find(r=>norm(r.artistName)===norm(name));
+  const aid=exact?exact.artistId:+Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0][0];
+  const by=new Map();
+  for(const r of rs){if(r.artistId!==aid||BAD.test(r.trackName)||BAD.test(r.collectionName||""))continue;const k=norm(cleanTitle(r.trackName));if(!k)continue;const y=+(r.releaseDate||"").slice(0,4)||9999;
+   if(!by.has(k))by.set(k,{r,y});else{const o=by.get(k);if(y<o.y)o.y=y}}
+  songs=[...by.values()].map(({r,y})=>mkSong(r,y<9999?y:0,kr))}
+ MEM[key]=songs;IDB.set("songs",key,{ts:Date.now(),songs});putYears("a:"+name,songs.map(s=>s.year));return songs}
 async function fetchSong(spec){
- const key="sq-s2:"+COUNTRY+":"+spec,c=ls.get(key,null);if(c&&Date.now()-c.ts<14*864e5)return c.song;
+ const key=COUNTRY+":s:"+spec;if(key in MEM)return MEM[key];
+ const c=await IDB.get("songs",key);if(c&&Date.now()-c.ts<14*864e5){MEM[key]=c.song;if(!YEARS["s:"+spec])putYears("s:"+spec,c.song?[c.song.year]:[]);return c.song}
  const [t,a]=spec.split("|");const d=await jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(t+" "+(a||""))}&entity=song&country=${COUNTRY}&limit=10`);
  const rs=(d.results||[]).filter(r=>r.kind==="song"&&r.previewUrl&&!BAD.test(r.trackName));
  const r=rs.find(r=>norm(cleanTitle(r.trackName))===norm(t))||rs.find(r=>norm(r.trackName).includes(norm(t)));
- const song=r?mkSong(r):null;ls.set(key,{ts:Date.now(),song});return song}
+ const song=r?mkSong(r):null;MEM[key]=song;IDB.set("songs",key,{ts:Date.now(),song});putYears("s:"+spec,song?[song.year]:[]);return song}
+
+/* ---------------- 歌曲數統計 ---------------- */
+const inRange=y=>!y||(y>=cfg.y0&&y<=cfg.y1);
+const perArtist=()=>cfg.src==="artist"?150:40;
+function keysOf(kind,k){if(kind==="lang")return LANGS[k].artists.map(a=>"a:"+a);const t=THEMES[k];return[...(t.artists||[]).map(a=>"a:"+a),...(t.songs||[]).map(x=>"s:"+x)]}
+function selKeys(){const sp=srcSpec();return[...sp.artists.map(a=>"a:"+a),...sp.songs.map(x=>"s:"+x)]}
+const yrFrac=()=>{const a=Math.max(cfg.y0,1975),b=Math.min(cfg.y1,YMAX);return Math.max(0,b-a+1)/(YMAX-1975+1)};
+function avgArtist(per){let s=0,n=0;for(const k in YEARS)if(k[0]==="a"&&YEARS[k].ys.length){s+=Math.min(per,YEARS[k].ys.filter(inRange).length);n++}return n>=5?s/n:Math.min(per,34)*yrFrac()}
+function countOf(keys,per=40){let exact=0,known=0;const kk=[...new Set(keys)];for(const k of kk){const y=YEARS[k];if(y){known++;const c=y.ys.filter(inRange).length;exact+=k[0]==="s"?c:Math.min(per,c)}}
+ let est=exact;if(known<kk.length){const av=avgArtist(per);kk.forEach(k=>{if(!YEARS[k])est+=k[0]==="s"?.8*Math.min(1,yrFrac()*1.6):av})}
+ return{n:Math.round(est),exact:known===kk.length,known,total:kk.length}}
+const fmtN=c=>(c.exact?"":"約 ")+c.n.toLocaleString()+" 首";
+function updCounts(){
+ document.querySelectorAll("[data-cnt]").forEach(el=>{const [kind,k]=el.dataset.cnt.split(":");
+  const c=kind==="sel"?countOf(selKeys(),perArtist()):countOf(keysOf(kind,k));el.textContent=fmtN(c)});
+ const c=countOf(selKeys(),perArtist()),pr=$("cntProg");
+ if(pr)pr.textContent=c.exact||!c.total?"":`（統計中 ${c.known}/${c.total}）`;
+ const few=c.exact&&c.total&&c.n<10&&cfg.mode!=="daily";const w=$("cntWarn");if(w)w.textContent=few?`只有 ${c.n} 首，至少要 10 首，請放寬年代或多選一些`:"";
+ if(cfg.mode!=="daily")$("start").disabled=!c.total||few}
+/* 背景慢慢統計各歌手的歌曲數（避免太快被 Apple 擋）；只在首頁時進行 */
+let idxBusy=false;
+function idxQueue(){const all=[...selKeys(),...Object.keys(LANGS).flatMap(k=>keysOf("lang",k)),...Object.keys(THEMES).flatMap(k=>keysOf("theme",k))];
+ return [...new Set(all)].filter(k=>!YEARS[k]&&!FAILED.has(k))}
+setInterval(async()=>{if(idxBusy||$("home").hidden||document.hidden)return;const q=idxQueue();if(!q.length)return;idxBusy=true;const k=q[0];
+ try{if(k[0]==="a")await fetchArtist(k.slice(2));else await fetchSong(k.slice(2))}catch(e){FAILED.add(k)}idxBusy=false;updCounts()},3000);
+IDB.all("years").then(list=>{const now=Date.now();for(const[k,v]of list){if(!String(k).startsWith(COUNTRY+":"))continue;if(v&&now-v.ts<30*864e5)YEARS[String(k).slice(COUNTRY.length+1)]=v}updCounts()});
 async function searchArtists(q){const d=await jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=musicArtist&attribute=artistTerm&country=${COUNTRY}&limit=8`);return [...new Set((d.results||[]).map(r=>r.artistName))]}
 async function runPool(tasks,onProg){const out=new Array(tasks.length);let i=0,done=0;async function w(){while(i<tasks.length){const k=i++;try{out[k]=await tasks[k]()}catch(e){out[k]=null}onProg&&onProg(++done,tasks.length)}}await Promise.all([w(),w(),w()]);return out}
 
@@ -682,9 +720,9 @@ function modeExtra(k,unlocked,lvDone){
 function renderSrc(){
  $("srcTabs").innerHTML=[["lang","依語言"],["theme","依主題"],["artist","依歌手"]].map(([k,t])=>`<button role="tab" aria-selected="${cfg.src===k}" data-k="${k}">${t}</button>`).join("");
  let h="";
- if(cfg.src==="lang")h=`<div class="chips" id="langChips">${Object.entries(LANGS).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${cfg.langs.includes(k)}">${cfg.langs.includes(k)?"✓":"＋"} ${v.name}<small>${v.artists.length} 位</small></button>`).join("")}</div>`;
+ if(cfg.src==="lang")h=`<div class="chips" id="langChips">${Object.entries(LANGS).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${cfg.langs.includes(k)}">${cfg.langs.includes(k)?"✓":"＋"} ${v.name}<small data-cnt="lang:${k}"></small></button>`).join("")}</div>`;
  else if(cfg.src==="theme")h=`<div class="stabs" id="tregs">${REGIONS.map(r=>`<button data-r="${r}" aria-pressed="${cfg.treg===r}">${r}${Object.entries(THEMES).filter(([k,t])=>t.r===r&&cfg.themes.includes(k)).length?" •":""}</button>`).join("")}</div>
-  <div class="tcards" id="tcards">${Object.entries(THEMES).filter(([k,t])=>t.r===cfg.treg).map(([k,t])=>`<button class="tcard" data-k="${k}" aria-pressed="${cfg.themes.includes(k)}"><b>${t.name}<small style="color:var(--soft);font-weight:400"> ${(t.artists||t.songs).length}</small></b><span>${t.artists?t.artists.slice(0,4).join("、"):t.songs.slice(0,3).map(s=>"〈"+s.split("|")[0]+"〉").join("")}</span></button>`).join("")}</div>
+  <div class="tcards" id="tcards">${Object.entries(THEMES).filter(([k,t])=>t.r===cfg.treg).map(([k,t])=>`<button class="tcard" data-k="${k}" aria-pressed="${cfg.themes.includes(k)}"><b>${t.name} <small style="color:var(--soft);font-weight:400" data-cnt="theme:${k}"></small></b><span>${t.artists?t.artists.slice(0,4).join("、"):t.songs.slice(0,3).map(s=>"〈"+s.split("|")[0]+"〉").join("")}</span></button>`).join("")}</div>
   <p class="note">可以跨分類複選。</p>`;
  else{const list=LANGS[cfg.acat].artists,showAll=renderSrc.all;
   h=`<div class="row2"><input class="inp" id="aq" type="search" placeholder="搜尋任何歌手，例如 周杰倫、李聖傑" autocomplete="off" enterkeyhint="search"></div><div class="sugg" id="sugg"></div>
@@ -694,8 +732,8 @@ function renderSrc(){
   <p class="note">只出這些歌手的歌，選項也都是他們的歌，最考驗真愛粉。</p>`}
  $("srcPane").innerHTML=h;
  const sp=srcSpec(),n=sp.artists.length+sp.songs.length;
- $("srcLine").innerHTML=n?`出題：<b>${esc(srcLabel())}</b> · ${cfg.y0===YMIN&&cfg.y1===YMAX?"不限年代":cfg.y0+" – "+(cfg.y1===YMAX?"至今":cfg.y1)} · ${sp.artists.length?sp.artists.length+" 位歌手":""}${sp.artists.length&&sp.songs.length?"、":""}${sp.songs.length?sp.songs.length+" 首指定歌曲":""}`:`出題：<b style="color:var(--acc)">還沒選</b> · 點上面選一個或多個`;
- $("start").disabled=cfg.mode!=="daily"&&!n}
+ $("srcLine").innerHTML=n?`出題：<b>${esc(srcLabel())}</b> · ${cfg.y0===YMIN&&cfg.y1===YMAX?"不限年代":cfg.y0+" – "+(cfg.y1===YMAX?"至今":cfg.y1)} · 共 <b data-cnt="sel:"></b><span id="cntProg"></span><br><span id="cntWarn" style="color:var(--acc)"></span>`:`出題：<b style="color:var(--acc)">還沒選</b> · 點上面選一個或多個`;
+ $("start").disabled=cfg.mode!=="daily"&&!n;updCounts()}
 function renderSet(){
  const yl=cfg.y0===YMIN&&cfg.y1===YMAX?"不限年代":`${cfg.y0} 至${cfg.y1===YMAX?"今":" "+cfg.y1}`;
  $("setSum").textContent=[CLIPS[cfg.clip][0],DIFFS[cfg.diff][0],cfg.nopt+" 選 1",cfg.time?cfg.time+" 秒":"不限時",yl].join(" · ");
@@ -704,11 +742,11 @@ function renderSet(){
  <h3>難度</h3><div class="seg" data-k="diff">${Object.entries(DIFFS).map(([k,[a,b]])=>`<button data-v="${k}" aria-pressed="${cfg.diff===k}"><b>${a}</b><small>${b} 秒片段</small></button>`).join("")}</div>
  <h3>選項數量</h3><div class="seg" data-k="nopt">${Object.entries(NOPTS).map(([k,m])=>`<button data-v="${k}" aria-pressed="${cfg.nopt===k}"><b>${k} 選 1</b><small>分數 ×${m}</small></button>`).join("")}</div>
  <h3>時間限制 · 答得越快分數越高</h3><div class="seg" data-k="time">${TIMES.map(t=>`<button data-v="${t}" aria-pressed="${cfg.time===t}"><b>${t||"不限"}</b><small>${t?"秒":"慢慢想"}</small></button>`).join("")}</div>
- <h3>年代範圍</h3><div class="yr"><div class="top"><b id="yl">${yl}</b><span>拖動兩端調整年份</span></div>
+ <h3>年代範圍</h3><div class="yr"><div class="top"><b id="yl">${yl}</b><span>共 <b data-cnt="sel:" style="font:inherit;color:var(--ink)"></b></span></div><div class="lim" style="justify-content:center">拖動兩端調整年份</div>
   <div class="dual"><div class="trk"></div><div class="fill" id="yfill"></div><input type="range" id="y0" min="${YMIN}" max="${YMAX}" value="${cfg.y0}" aria-label="起始年份"><input type="range" id="y1" min="${YMIN}" max="${YMAX}" value="${cfg.y1}" aria-label="結束年份"></div>
   <div class="lim"><span>${YMIN}</span><span>${YMAX}</span></div>
   <div class="chips" id="ypre">${YPRE.map(([t,a,b],i)=>`<button class="chip" data-i="${i}" aria-pressed="${cfg.y0===a&&cfg.y1===b}">${t}</button>`).join("")}</div></div>`;
- yfill()}
+ yfill();updCounts()}
 function yfill(){const a=(cfg.y0-YMIN)/(YMAX-YMIN)*100,b=(cfg.y1-YMIN)/(YMAX-YMIN)*100;const f=$("yfill");if(f){f.style.left=a+"%";f.style.width=(b-a)+"%"}}
 let pendingRoom="";
 $("moreBox").addEventListener("toggle",()=>{if($("moreBox").open){renderSet.done=false;renderSet()}});
@@ -738,7 +776,7 @@ $("ansSel").onclick=e=>{const b=e.target.closest("[data-k]");if(b&&!b.disabled){
 $("setPane").addEventListener("click",e=>{const b=e.target.closest(".seg [data-v]");if(b){const k=b.parentNode.dataset.k;cfg[k]=k==="time"?+b.dataset.v:b.dataset.v;renderSet.done=false;renderSet();renderHome();return}
  const p=e.target.closest("#ypre [data-i]");if(p){const[,a,c]=YPRE[+p.dataset.i];cfg.y0=a;cfg.y1=c;renderSet.done=false;renderSet();renderHome()}});
 $("setPane").addEventListener("input",e=>{if(e.target.id!=="y0"&&e.target.id!=="y1")return;let a=+$("y0").value,b=+$("y1").value;if(a>b){if(e.target.id==="y0")a=b;else b=a;$("y0").value=a;$("y1").value=b}cfg.y0=a;cfg.y1=b;yfill();
- $("yl").textContent=cfg.y0===YMIN&&cfg.y1===YMAX?"不限年代":`${cfg.y0} 至${cfg.y1===YMAX?"今":" "+cfg.y1}`;document.querySelectorAll("#ypre [data-i]").forEach(c=>{const[,x,y]=YPRE[+c.dataset.i];c.setAttribute("aria-pressed",x===a&&y===b)})});
+ $("yl").textContent=cfg.y0===YMIN&&cfg.y1===YMAX?"不限年代":`${cfg.y0} 至${cfg.y1===YMAX?"今":" "+cfg.y1}`;document.querySelectorAll("#ypre [data-i]").forEach(c=>{const[,x,y]=YPRE[+c.dataset.i];c.setAttribute("aria-pressed",x===a&&y===b)});updCounts()});
 $("setPane").addEventListener("change",e=>{if(e.target.id==="y0"||e.target.id==="y1"){renderSet();renderSrc();save()}});
 function setVol(v){cfg.vol=v;audio.volume=v/100;$("vol").value=v;$("volv").textContent=v+"%";$("vol2").value=v;$("vol2v").textContent=v+"%";$("volBtn").textContent=v?"🔊":"🔇";save()}
 $("vol").oninput=e=>setVol(+e.target.value);$("vol2").oninput=e=>setVol(+e.target.value);
@@ -892,7 +930,7 @@ function finish(){clearInterval(tick);audio.pause();show("result");
  $("rPass").textContent=pass;$("rPass").style.color=pass.startsWith("差")?"var(--soft)":"var(--gold)";
  const el=$("rScore"),target=G.score,t0=performance.now();(function f(){const p=Math.min(1,(performance.now()-t0)/900);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})();
  $("rSum").textContent=`共 ${n} 首`;
- $("rList").innerHTML=G.res.map((x,i)=>`<li class="${x.ok?"":"bad"}">${x.s.art?`<img src="${esc(x.s.art)}" alt="" loading="lazy">`:'<img alt="">'}<div class="t"><b>${esc(x.s.title)}</b><small>${esc(x.s.artist)}${x.s.year?" · "+x.s.year:""}${x.s.url?` · <a href="${esc(x.s.url)}" target="_blank" rel="noopener">Apple Music ↗</a>`:""}</small>${x.ok?"":`<span class="why">你的答案：${esc(x.pick||"")}</span>`}</div><div class="sec"><b>${x.ok?"+"+x.pts:"✗"}</b>${x.t?x.t.toFixed(1)+"s":""}</div><button class="pl" data-i="${i}" aria-label="重聽 ${esc(x.s.title)}">▶</button></li>`).join("")}
+ $("rList").innerHTML=G.res.map((x,i)=>`<li class="${x.ok?"":"bad"}"><span class="okmk ${x.ok?"":"x"}" aria-label="${x.ok?"答對":"答錯"}">${x.ok?"✓":"✗"}</span>${x.s.art?`<img src="${esc(x.s.art)}" alt="" loading="lazy">`:'<img alt="">'}<div class="t"><b>${esc(x.s.title)}</b><small>${esc(x.s.artist)}${x.s.year?" · "+x.s.year:""}${x.s.url?` · <a href="${esc(x.s.url)}" target="_blank" rel="noopener">Apple Music ↗</a>`:""}</small>${x.ok?"":`<span class="why">你的答案：${esc(x.pick||"")}</span>`}</div><div class="sec"><b>${x.ok?"+"+x.pts:"✗"}</b>${x.t?x.t.toFixed(1)+"s":""}</div><button class="pl" data-i="${i}" aria-label="重聽 ${esc(x.s.title)}">▶</button></li>`).join("")}
 $("shareSame").onclick=()=>shareText(`我在「聽歌秒猜」拿了 ${G.score} 分，來挑戰同一組設定！`,shareSetURL());
 $("rList").onclick=e=>{const b=e.target.closest(".pl");if(!b)return;const s=G.res[+b.dataset.i].s;if(audio.src===s.preview&&!audio.paused){audio.pause();b.textContent="▶";return}document.querySelectorAll(".pl").forEach(x=>x.textContent="▶");b.textContent="❚❚";playFull(s.preview,0)};
 $("again").onclick=()=>start();
@@ -1047,7 +1085,7 @@ $("eLeave").onclick=async()=>{if(B&&B.host&&!(await dialog("關閉房間？","�
 /* ---- 對戰答題畫面（房主、參加者共用） ---- */
 const amPlayer=()=>!!(B&&(B.host?B.players.host:true));
 const hasAudio=()=>B&&(B.host||!B.tv);
-function localQ(q){BQ={q,t0:0,mine:null,ready:false,revealed:false};clearInterval(btick);show("game");
+function localQ(q){BQ={q,t0:0,mine:null,ready:false,revealed:false};if(q.i===0||!B.my)B.my={};clearInterval(btick);show("game");
  const tvHost=B.host&&B.tv;if(tvHost)document.body.classList.add("tv");$("game").classList.toggle("tvlay",tvHost);
  $("qno").textContent=`對戰 · 第 ${q.i+1} / ${q.n} 首`;$("lives").textContent="";$("clock").textContent=`⏱ ${q.limit.toFixed(1)} 秒`;
  const me=(B.lastBoard||[]).find(x=>x.id===B.me);$("score").textContent=me?me.score:(amPlayer()?0:"");
@@ -1076,7 +1114,7 @@ function bAnswer(choice){if(!BQ||!BQ.t0||BQ.mine||!amPlayer())return;BQ.mine=cho
 function bReplay(){if(!BQ||!BQ.t0||!hasAudio())return;const q=BQ.q;if(BQ.revealed)playFull(q.preview,q.off);else playClip(q.preview,q.off,q.len)}
 function localAnswered(m){if(B.host&&B.tv)$("tvCnt").textContent=`${m.count} / ${m.total}`;
  if(BQ&&BQ.mine&&!BQ.revealed)$("status").textContent=`已作答，等待其他人（${m.count}/${m.total}）`;else if(BQ&&!BQ.revealed&&amPlayer())$("status").textContent=`已有 ${m.count} 人作答！`;else if(BQ&&!BQ.revealed)$("status").textContent=`${m.count} / ${m.total} 人已作答`}
-function localReveal(m){if(!BQ)return;BQ.revealed=true;clearInterval(btick);B.lastBoard=m.board;
+function localReveal(m){if(!BQ)return;BQ.revealed=true;clearInterval(btick);B.lastBoard=m.board;if(amPlayer()){B.my=B.my||{};B.my[m.i]=m.picks[B.me]||{none:1}}
  const mine=m.picks[B.me],me=m.board.find(x=>x.id===B.me);if(amPlayer())(mine&&mine.ok?SFX.ok:SFX.no)();
  document.querySelectorAll("#opts button").forEach(b=>{b.disabled=true;if(b.dataset.t===m.right)b.classList.add("right");else if(b.dataset.t===BQ.mine)b.classList.add("wrong");else b.classList.add("dim")});
  if(m.song.art){$("lab").style.backgroundImage=`url("${m.song.art}")`;$("lab").textContent=""}
@@ -1099,7 +1137,10 @@ function localEnd(m){clearInterval(btick);audio.pause();BQ=null;B.lastBoard=null
  const mi=bd.findIndex(p=>p.id===B.me),me=bd[mi];
  $("eMine").innerHTML=me?`<div class="myres"><div class="r">#${mi+1}</div><div><b>你的成績：${me.score} 分</b><small>答對 ${me.right}/${n} · 最高 ${me.maxc} 連擊 · ${me.avg!=null?"平均 "+me.avg+" 秒":"沒有答對的題目"}</small></div></div>`:"";
  $("eList").innerHTML=bd.map((p,i)=>`<li><span class="rk">${i+1}</span><span class="nm">${esc(p.name)}${p.id===B.me?'<span class="me">你</span>':""}${p.online===false?'<span class="off">離線</span>':""}<span class="det">答對 ${p.right}/${n} · ${p.maxc} 連擊${p.avg!=null?" · 平均 "+p.avg+" 秒":""}</span></span><b>${p.score}</b></li>`).join("");
- $("eSongs").innerHTML=endSongs.map((s,i)=>`<li>${s.art?`<img src="${esc(s.art)}" alt="" loading="lazy">`:'<img alt="">'}<div class="t"><b>${esc(s.title)}</b><small>${esc(s.artist)}${s.year?" · "+s.year:""}${s.url?` · <a href="${esc(s.url)}" target="_blank" rel="noopener">Apple Music ↗</a>`:""}</small></div><button class="pl" data-i="${i}" aria-label="重聽 ${esc(s.title)}">▶</button></li>`).join("");
+ const my=B.my||{},pl=amPlayer();
+ $("eSongs").innerHTML=endSongs.map((s,i)=>{const a=my[i];const mk=!pl?"":!a||a.none?`<span class="okmk n" aria-label="未作答">–</span>`:`<span class="okmk ${a.ok?"":"x"}" aria-label="${a.ok?"答對":"答錯"}">${a.ok?"✓":"✗"}</span>`;
+  const sub=!pl||!a?"":a.none?`<span class="why" style="color:var(--soft)">沒有作答</span>`:a.ok?`<span class="ok2">答對 +${a.pts} · ${a.t} 秒</span>`:`<span class="why">你的答案：${esc(a.choice)}</span>`;
+  return `<li class="${a&&!a.ok&&!a.none?"bad":""}">${mk}${s.art?`<img src="${esc(s.art)}" alt="" loading="lazy">`:'<img alt="">'}<div class="t"><b>${esc(s.title)}</b><small>${esc(s.artist)}${s.year?" · "+s.year:""}${s.url?` · <a href="${esc(s.url)}" target="_blank" rel="noopener">Apple Music ↗</a>`:""}</small>${sub}</div><button class="pl" data-i="${i}" aria-label="重聽 ${esc(s.title)}">▶</button></li>`}).join("");
  $("eAgain").hidden=!B.host;$("eHint").hidden=B.host;$("eLeave").textContent=B.host?"關閉房間":"離開房間";
  if(w&&w.id===B.me)setTimeout(()=>SFX.combo(),300)}
 $("eSongs").onclick=e=>{const b=e.target.closest(".pl");if(!b)return;const s=endSongs[+b.dataset.i];if(!s||!s.preview)return;if(audio.src===s.preview&&!audio.paused){audio.pause();b.textContent="▶";return}document.querySelectorAll("#eSongs .pl").forEach(x=>x.textContent="▶");b.textContent="❚❚";playFull(s.preview,0)};
@@ -1107,6 +1148,13 @@ $("eShare").onclick=()=>{const m=B&&B.endMsg;if(!m)return;const md=["🥇","🥈
 
 $("start").onclick=start;
 readURL();renderHome();setVol(cfg.vol);
+// 第一次碰螢幕就解鎖聲音（掃 QR code 直接進房的人也能聽到）
+["pointerdown","touchend","keydown"].forEach(ev=>document.addEventListener(ev,()=>unlock(),{once:true,passive:true}));
+// 掃 QR code／點邀請連結：自動加入房間
+if(pendingRoom)(async()=>{const code=pendingRoom;
+ if(!cfg.nick.trim()){const ok=await dialog(`加入房間 ${code}`,`<label style="display:grid;gap:6px;color:var(--soft);font-size:14px">你的暱稱<input class="inp" id="dlgNick" maxlength="12" placeholder="朋友會看到這個名字" autocomplete="nickname"></label>`,"加入","取消");
+  if(!ok)return;const v=($("dlgNick").value||"").trim();if(v){cfg.nick=v;save()}}
+ unlock();joinRoom(code)})();
 }
 </script>
 </body>
