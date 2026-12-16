@@ -511,6 +511,13 @@ const THEMES={
  boyband:{r:"西洋",name:"男孩團體",artists:["Backstreet Boys","Westlife","*NSYNC","One Direction","Boyzone","Jonas Brothers","Boyz II Men","Take That","5 Seconds of Summer","The Wanted"]},
  edm:{r:"西洋",name:"電音舞曲",artists:["The Chainsmokers","Calvin Harris","Avicii","Daft Punk","David Guetta","Marshmello","Alan Walker","Kygo","Zedd","Martin Garrix","Clean Bandit","Major Lazer"]}
 };
+/* 華語歌手熱門度分級（依 Spotify 每月聽眾數，2026-12-16 查詢）：
+   一線（100 萬以上）抽前 40 首、小眾（不到 17 萬）只抽前 10 首，其餘華語歌手抽前 20 首。
+   不在華語名單裡的歌手維持原本的 40 首。要調整某位歌手，把名字搬到另一行就好。 */
+const TIER_TOP="周杰倫 林俊傑 陳奕迅 鄧紫棋 孫燕姿 周興哲 王菲 汪蘇瀧 王力宏 A-Lin 五月天 張惠妹 梁靜茹 陶喆 薛之謙 盧廣仲 方大同 李榮浩 李佳薇 蔡健雅 蔡依林 田馥甄 韋禮安 張學友 莫文蔚 告五人 楊丞琳 李聖傑 F.I.R. 蘇打綠 徐佳瑩 光良 鄧麗君 林憶蓮";
+const TIER_NICHE="持修 李友廷 袁詠琳 張懸 江美琪 汪峰 鳳飛飛 Energy 姜育恆 熊天平 蔡淳佳 張清芳 游鴻明 徐懷鈺 黃立行 飛輪海 姜玉陽 鄭興 高勝美 林采欣 王藍茵";
+const TIER=(()=>{const m={};LANGS.zh.artists.forEach(a=>m[a]=20);TIER_TOP.split(" ").forEach(a=>m[a]=40);TIER_NICHE.split(" ").forEach(a=>m[a]=10);return m})();
+const limOf=a=>TIER[a]||40;
 const REGIONS=["華語","華語心情","粵語","日本","韓國","西洋"];
 /* ================================================================ */
 
@@ -617,7 +624,7 @@ function keysOf(kind,k){if(kind==="lang")return LANGS[k].artists.map(a=>"a:"+a);
 function selKeys(){const sp=srcSpec();return[...sp.artists.map(a=>"a:"+a),...sp.songs.map(x=>"s:"+x)]}
 const yrFrac=()=>{const a=Math.max(cfg.y0,1975),b=Math.min(cfg.y1,YMAX);return Math.max(0,b-a+1)/(YMAX-1975+1)};
 function avgArtist(per){let s=0,n=0;for(const k in YEARS)if(k[0]==="a"&&YEARS[k].ys.length){s+=Math.min(per,YEARS[k].ys.filter(inRange).length);n++}return n>=5?s/n:Math.min(per,34)*yrFrac()}
-function countOf(keys,per=40){let exact=0,known=0;const kk=[...new Set(keys)];for(const k of kk){const y=YEARS[k];if(y){known++;const c=y.ys.filter(inRange).length;exact+=k[0]==="s"?c:Math.min(per,c)}}
+function countOf(keys,per=40){let exact=0,known=0;const kk=[...new Set(keys)];for(const k of kk){const y=YEARS[k];if(y){known++;const c=y.ys.filter(inRange).length;exact+=k[0]==="s"?c:Math.min(per===40?limOf(k.slice(2)):per,c)}}
  let est=exact;if(known<kk.length){const av=avgArtist(per);kk.forEach(k=>{if(!YEARS[k])est+=k[0]==="s"?.8*Math.min(1,yrFrac()*1.6):av})}
  return{n:Math.round(est),exact:known===kk.length,known,total:kk.length}}
 const fmtN=c=>(c.exact?"":"約 ")+c.n.toLocaleString()+" 首";
@@ -655,7 +662,7 @@ async function pickSongs({daily=false,need=10,nArt=8}={}){
  const got=await runPool(tasks,(d,n)=>{$("loadTxt").textContent=`正在挑歌… ${d}/${n}`;$("loadBar").style.width=d/n*100+"%"});
  const deep=cfg.src==="artist"&&!daily; // 依歌手會出冷門歌
  const lim=daily?15:deep?150:40;
- const build=yf=>{const gs=[];got.slice(0,arts.length).forEach(list=>{if(list&&list.length){const g=list.filter(s=>daily||yf(s)).slice(0,lim);if(g.length)gs.push(g)}});
+ const build=yf=>{const gs=[];got.slice(0,arts.length).forEach((list,i)=>{if(list&&list.length){const g=list.filter(s=>daily||yf(s)).slice(0,daily||deep?lim:limOf(arts[i]));if(g.length)gs.push(g)}});
   const single=got.slice(arts.length).filter(Boolean).filter(yf);if(single.length)gs.push(single);return gs};
  let groups=build(inYears);
  if(!daily&&groups.flat().length<Math.min(need,10)+3){const all=build(()=>true);if(all.flat().length>groups.flat().length){groups=all;setTimeout(()=>toast("這個年代範圍的歌太少，這局改成不限年代"),300)}}
