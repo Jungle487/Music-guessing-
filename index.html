@@ -460,9 +460,25 @@ const LEVEL_TARGET=L=>250+60*L;
 const RANKS=[[.9,"🏆 人肉點歌機","KTV 大家都要找你點歌"],[.7,"🎤 KTV 麥霸","這些歌你都唱過吧"],[.5,"🎧 耳朵很靈","再多聽幾張專輯就無敵了"],[.3,"🎵 還在暖身","多玩幾局手感就回來了"],[0,"📻 該更新歌單了","打開串流平台的排行榜聽一輪吧"]];
 
 /* ---------------- 工具 ---------------- */
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const DEF={mode:"classic",src:"lang",langs:["zh","tw"],themes:[],artists:[],acat:"zh",treg:"華語",ans:"choice",clip:"rand",diff:"normal",nopt:"9",time:20,y0:1985,y1:YMAX,vol:100,sfx:true,nick:"",level:1,btype:"online",hostPlays:true};
 const cfg=Object.assign({},DEF,ls.get("sq-cfg",{}));
+// 舊版設定相容：不合法的值一律改回預設
+(function fixCfg(){const arr=v=>Array.isArray(v)?v:[];
+ if(!["classic","survival","level","daily","battle"].includes(cfg.mode))cfg.mode="classic";
+ if(!["lang","theme","artist"].includes(cfg.src))cfg.src="lang";
+ cfg.langs=arr(cfg.langs).filter(k=>LANGS[k]);cfg.themes=arr(cfg.themes).filter(k=>THEMES[k]);cfg.artists=arr(cfg.artists).map(String).filter(Boolean).slice(0,30);
+ if(!LANGS[cfg.acat])cfg.acat="zh";if(!REGIONS.includes(cfg.treg))cfg.treg="華語";
+ if(!["choice","type","artist"].includes(cfg.ans))cfg.ans="choice";
+ if(!CLIPS[cfg.clip])cfg.clip=cfg.clip==="start"?"hook":"rand";
+ if(!DIFFS[cfg.diff])cfg.diff=cfg.diff==="hard"?"hell":"normal";
+ cfg.nopt=String(cfg.nopt);if(!NOPTS[cfg.nopt])cfg.nopt="9";
+ cfg.time=+cfg.time;if(!TIMES.includes(cfg.time))cfg.time=20;
+ cfg.y0=clamp(+cfg.y0||1985,YMIN,YMAX);cfg.y1=clamp(+cfg.y1||YMAX,cfg.y0,YMAX);
+ cfg.level=clamp(Math.round(+cfg.level)||1,1,10);cfg.vol=clamp(+cfg.vol,0,100);if(isNaN(cfg.vol))cfg.vol=100;
+ if(!["online","tv"].includes(cfg.btype))cfg.btype="online";cfg.sfx=cfg.sfx!==false;cfg.hostPlays=cfg.hostPlays!==false;cfg.nick=String(cfg.nick||"");
+ delete cfg.pop})();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const save=()=>ls.set("sq-cfg",cfg);
@@ -470,7 +486,6 @@ function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout
 function today(){const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuffle(a,r=Math.random){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 let s2t=null; // 簡繁轉換（打字模式才載入）
 const norm=s=>{s=String(s).toLowerCase().normalize("NFKC");if(s2t)try{s=s2t(s)}catch(e){}return s.replace(/[\s'’"“”·・．.,，、!！?？\-–—_~～:：;；()（）\[\]【】「」『』《》<>&＆/／]/g,"")};
 function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m||!n)return m||n;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
@@ -705,7 +720,8 @@ function ask(){
  $("opts").innerHTML=items.map((t,i)=>`<button data-t="${esc(t)}"><span class="k">${i+1}</span>${esc(t)}</button>`).join("");
  if(typing){$("guess").value="";$("guess").disabled=false;$("thint").textContent="";$("tries").textContent=""}
  renderItems();
- audio.pause();loadSrc(s.preview); // 預載
+ audio.pause();
+ playQ(); // 自動播放；瀏覽器擋下時會提示點唱片
 }
 const fmtLen=x=>Number.isInteger(x)?x:x.toFixed(1);
 function curLen(){const c=G.cur;return c.len*(c.ext===0?1:c.ext===1?2:4)}
