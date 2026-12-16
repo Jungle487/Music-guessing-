@@ -11,8 +11,8 @@
 <style>
 :root{--bg:#141012;--bg2:#1c1719;--card:#221c1f;--card2:#2a2326;--line:#3a3034;--ink:#f3ece6;--soft:#a89c96;--acc:#ff5a3c;--acc2:#ff8a3c;--gold:#f2c14e;--ok:#35c48a;--bad:#ff4d5e;--serif:"Noto Serif TC",serif}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:radial-gradient(1200px 700px at 85% -10%,#3a1a14 0,transparent 60%),radial-gradient(900px 600px at -10% 110%,#2a1a10 0,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;background:radial-gradient(1200px 700px at 85% -10%,#3a1a14 0,transparent 60%),radial-gradient(900px 600px at -10% 110%,#2a1a10 0,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;min-height:100vh;overflow-x:hidden;position:relative}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
 button:disabled{opacity:.4;cursor:default}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -30,12 +30,12 @@ a{color:var(--gold)}
 
 <!-- ======================= 首頁 ======================= -->
 <style>
-.hero{position:relative;padding:40px 0 8px}
+.hero{position:relative;padding:40px 20px 8px;margin:0 -20px;overflow:hidden}
 .badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:3px 14px;font-size:14px;letter-spacing:.1em}
 .hero h1{font:900 clamp(66px,20vw,116px)/1.02 var(--serif);margin:18px 0 14px;position:relative;z-index:1}
 .hero h1 em{display:block;font-style:normal;color:var(--acc)}
 .hero p{color:#cfc4bd;margin:0;position:relative;z-index:1;max-width:30em}
-.vinyl{position:absolute;right:-110px;top:-14px;width:320px;height:320px;border-radius:50%;background:repeating-radial-gradient(circle,#1b1b1b 0 2px,#101010 2px 4px);box-shadow:0 20px 60px rgba(0,0,0,.6);animation:spin 10s linear infinite}
+.vinyl{position:absolute;right:-90px;top:-10px;width:min(78vw,320px);height:min(78vw,320px);border-radius:50%;background:repeating-radial-gradient(circle,#1b1b1b 0 2px,#101010 2px 4px);box-shadow:0 20px 60px rgba(0,0,0,.6);animation:spin 10s linear infinite}
 .vinyl::after{content:"♪";position:absolute;inset:34%;border-radius:50%;background:var(--acc);display:grid;place-items:center;font:900 44px var(--serif);color:#2a0d07}
 h2.st{display:flex;align-items:center;gap:10px;font-size:15px;margin:34px 0 12px}
 h2.st i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:13px;color:#fff}
@@ -54,7 +54,7 @@ h2.st i{font-style:normal;width:24px;height:24px;border-radius:50%;background:va
 .row2 .inp{flex:1}
 .btn{background:var(--ink);color:var(--bg);border-radius:10px;padding:0 18px;font-weight:700}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg>button{flex:1;min-width:64px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 6px;line-height:1.3}
+.seg>button{flex:1;min-width:52px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 6px;line-height:1.3}
 .seg>button b{display:block;font-size:15px}
 .seg>button small{display:block;font-size:12px;color:var(--soft)}
 .seg>button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
@@ -273,6 +273,21 @@ body.tv #game.tvlay{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,
 body.tv #game.tvlay .tvside{display:block;padding-top:70px}
 .tvside h3{margin:0 0 6px;color:var(--soft);font-size:15px}
 .tvside .cnt{font:900 44px var(--serif);color:var(--gold)}
+
+/* 手機一頁塞得下：依螢幕高度縮放 */
+#game{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.discw{width:clamp(110px,min(56vw,28vh),240px);width:clamp(110px,min(56vw,28dvh),240px)}
+.hud{padding-top:calc(10px + env(safe-area-inset-top))}
+.prog{margin:10px 0 4px}
+.opts button{min-height:clamp(46px,7.5vh,64px);min-height:clamp(46px,7.5dvh,64px);font-size:15px}
+.opts.n9 button{font-size:14px;min-height:clamp(44px,7vh,72px);min-height:clamp(44px,7dvh,72px)}
+.ctrl button{min-height:clamp(40px,6dvh,52px)}
+.items button{white-space:nowrap;font-size:13px;padding:0 4px}
+.items button i{width:18px;height:18px;font-size:11px}
+#nextWrap{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:4}
+.rev .t{font-size:clamp(20px,6vw,26px)}
+@media (max-height:700px){.event{min-height:0}.eqz{height:12px;margin-top:2px}.status{font-size:13px;min-height:18px}.rev .t{margin:0}.ctrl{margin-top:8px}.items{margin-top:8px}.opts{gap:6px;margin-top:8px}.hud .sc{font-size:26px}}
+@media (max-width:360px){.opts.n9 button,.opts.n6 button{font-size:13px}.items button{font-size:12px}}
 </style>
 <div class="wrap" id="game" hidden>
  <div>
@@ -329,17 +344,39 @@ body.tv #game.tvlay .tvside{display:block;padding-top:70px}
 .imgov img{width:100%;border-radius:12px}
 .imgov p{color:var(--soft);font-size:14px}
 </style>
+<style>
+.badge2{width:96px;height:96px;margin:18px auto 0;border-radius:50%;display:grid;place-items:center;font-size:48px;background:radial-gradient(circle,#3a2418,#221c1f);border:2px solid var(--gold);box-shadow:0 0 40px rgba(242,193,78,.25);animation:pop .5s}
+.accbar{max-width:320px;margin:14px auto 0;text-align:start}
+.accbar .lb{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.accbar .tr{height:8px;background:var(--card);border-radius:4px;overflow:hidden;margin-top:4px}
+.accbar .tr i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--gold));border-radius:4px;transition:width 1s .3s}
+.stats.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats.s4 b{font-size:20px}
+.hl{display:flex;gap:12px;align-items:center;text-align:start;background:linear-gradient(90deg,#3a2418,var(--card));border:1px solid #5a4a2a;border-radius:14px;padding:12px 14px;margin-top:10px}
+.hl img{width:46px;height:46px;border-radius:8px;flex:none;background:var(--card2)}
+.hl small{display:block;color:var(--gold);font-size:12px;letter-spacing:.08em}
+.hl b{font-size:16px}
+.btn2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.list .why{display:block;color:var(--bad);font-size:12px}
+.list .sec{font:700 13px var(--serif);color:var(--soft);text-align:end;flex:none;line-height:1.3}
+.list .sec b{display:block;color:var(--ok);font-size:15px}
+.list li.bad .sec b{color:var(--bad)}
+@media (max-width:380px){.stats.s4 b{font-size:17px}.stats.s4 span{font-size:11px}}
+</style>
 <div class="wrap" id="result" hidden>
   <div class="res">
     <div class="cfgl" id="rCfg"></div>
+    <div class="badge2" id="rBadge"></div>
     <div class="rank" id="rRank"></div>
     <p class="rsub" id="rSub"></p>
     <div class="big" id="rScore">0</div>
-    <div class="grid" id="rGrid"></div>
     <div class="pass" id="rPass"></div>
-    <div class="stats"><div><b id="rRight"></b><span>答對</span></div><div><b id="rCombo"></b><span>最高連擊</span></div><div><b id="rAvg"></b><span>平均答對秒數</span></div></div>
-    <button class="obtn" id="shareImg">分享成績圖</button>
-    <div class="lhead"><span>這局的歌 · 點 ▶ 重聽</span></div>
+    <div class="accbar"><div class="lb"><span>正確率</span><b id="rAccT"></b></div><div class="tr"><i id="rAcc"></i></div></div>
+    <div class="grid" id="rGrid" style="margin-top:12px"></div>
+    <div class="stats s4"><div><b id="rRight"></b><span>答對</span></div><div><b id="rCombo"></b><span>最高連擊</span></div><div><b id="rAvg"></b><span>平均秒數</span></div><div><b id="rFast"></b><span>最快一題</span></div></div>
+    <div id="rHl"></div>
+    <div class="btn2" style="margin-top:10px"><button class="obtn" id="shareImg" style="margin:0">📸 分享成績圖</button><button class="obtn" id="shareSame" style="margin:0">🔗 挑戰同一組</button></div>
+    <div class="lhead"><span>這局的歌 · 點 ▶ 重聽</span><span id="rSum"></span></div>
     <ul class="list" id="rList"></ul>
     <button class="next" id="again">再玩一局</button>
     <button class="obtn" id="nextLevel" hidden>挑戰下一關</button>
@@ -374,13 +411,38 @@ body.tv .qr canvas{width:220px;height:220px}
     <button class="obtn" id="lLeave">離開房間</button>
   </div>
 </div>
+<style>
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin:22px 0 6px}
+.pod{text-align:center}
+.pod .nm{font-weight:900;font-size:15px;line-height:1.3;word-break:break-all}
+.pod .sc{font:900 18px var(--serif);color:var(--gold)}
+.pod .blk{border-radius:12px 12px 0 0;display:grid;place-items:center;font:900 30px var(--serif);margin-top:6px;background:linear-gradient(var(--card2),var(--card));border:1px solid var(--line);border-bottom:0}
+.pod.p1 .blk{height:120px;background:linear-gradient(#5a4520,#2a2112);border-color:var(--gold);color:var(--gold)}
+.pod.p2 .blk{height:86px;color:#d8d8d8}.pod.p3 .blk{height:64px;color:#d89a6a}
+.pod .cr{font-size:30px;animation:pop .6s}
+.awards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.aw{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;line-height:1.3}
+.aw .e{font-size:24px}.aw small{display:block;color:var(--soft);font-size:12px}.aw b{display:block;font-size:14px;word-break:break-all}.aw span{font-size:12px;color:var(--gold)}
+.myres{background:linear-gradient(90deg,#3a1d18,var(--card));border:1px solid var(--acc);border-radius:14px;padding:12px 16px;margin:10px 0;display:flex;align-items:center;gap:14px;text-align:start}
+.myres .r{font:900 40px var(--serif);color:var(--acc)}
+.myres small{color:var(--soft);font-size:13px;display:block}
+.plist .det{display:block;font-size:12px;color:var(--soft)}
+.plist .off{color:var(--soft);font-size:12px;margin-inline-start:6px}
+</style>
 <div class="wrap" id="bend" hidden>
   <div class="lob">
-    <div style="color:var(--soft)">最終排名</div>
-    <div class="rank" style="font:900 44px var(--serif);margin:10px 0" id="eWin"></div>
+    <div class="cfgl" id="eCfg" style="display:inline-block;border:1px solid #5a4a2a;color:var(--gold);border-radius:999px;padding:3px 14px;font-size:12px"></div>
+    <div class="rank" style="font:900 clamp(30px,8vw,44px)/1.2 var(--serif);margin:14px 0 0" id="eWin"></div>
+    <div class="podium" id="ePod"></div>
+    <div class="awards" id="eAw"></div>
+    <div id="eMine"></div>
+    <div class="lhead"><span>完整排名</span></div>
     <ul class="plist" id="eList"></ul>
+    <div class="lhead"><span>這局的歌 · 點 ▶ 重聽</span></div>
+    <ul class="list" id="eSongs"></ul>
     <p class="note" id="eHint">房主按「再來一局」後會自動回到大廳</p>
     <button class="next" id="eAgain" hidden>再來一局</button>
+    <button class="obtn" id="eShare">分享排名</button>
     <button class="obtn" id="eLeave">離開房間</button>
   </div>
 </div>
@@ -408,36 +470,43 @@ body.tv .qr canvas{width:220px;height:220px}
    ================================================================ */
 const COUNTRY="TW"; // Apple 商店地區
 const LANGS={
- zh:{name:"華語",artists:["周杰倫","五月天","蔡依林","林俊傑","陳奕迅","張惠妹","孫燕姿","王力宏","梁靜茹","田馥甄","S.H.E","蕭敬騰","鄧紫棋","李宗盛","周華健","張雨生","莫文蔚","楊丞琳","羅志祥","蘇打綠","告五人","盧廣仲","韋禮安","徐佳瑩","光良","范瑋琪","動力火車","信樂團","劉若英","王菲","鄧麗君","張信哲","庾澄慶","陶喆","方大同","蔡健雅","薛之謙","毛不易","李聖傑","蕭亞軒","張宇","張震嶽","王心凌","戴佩妮","李玟","張韶涵","潘瑋柏","任賢齊","齊秦","李榮浩","魏如萱","吳青峰","艾怡良","Energy","飛輪海","汪蘇瀧","品冠","林宥嘉","A-Lin","楊乃文"]},
- tw:{name:"台語",artists:["江蕙","伍佰","陳雷","葉啟田","黃乙玲","蔡秋鳳","洪榮宏","陳盈潔","龍千玉","曾心梅","謝金燕","茄子蛋","滅火器","荒山亮","施文彬","秀蘭瑪雅","詹雅雯","蕭煌奇","王識賢","黃妃","玖壹壹","林俊逸","張秀卿","陳隨意"]},
- yue:{name:"粵語",artists:["張學友","劉德華","黎明","郭富城","張國榮","梅艷芳","Beyond","容祖兒","楊千嬅","古巨基","謝霆鋒","李克勤","譚詠麟","陳慧琳","鄭秀文","許冠傑","Twins","MIRROR","林子祥","葉蒨文","張敬軒","衛蘭","陳柏宇","林家謙","Dear Jane"]},
- en:{name:"西洋",artists:["Taylor Swift","Ed Sheeran","Bruno Mars","Adele","Maroon 5","Coldplay","Michael Jackson","Queen","The Beatles","ABBA","Lady Gaga","Ariana Grande","Justin Bieber","Billie Eilish","The Weeknd","Dua Lipa","Katy Perry","Backstreet Boys","Westlife","Avril Lavigne","Linkin Park","Imagine Dragons","OneRepublic","Olivia Rodrigo","Mariah Carey","Whitney Houston","Celine Dion","Bon Jovi","Eagles","Harry Styles"]},
- kr:{name:"韓國",artists:["BTS","BLACKPINK","TWICE","BIGBANG","IU","EXO","Red Velvet","NewJeans","SEVENTEEN","Stray Kids","aespa","IVE","LE SSERAFIM","ITZY","Girls' Generation","Super Junior","SHINee","PSY","TAEYEON","NCT 127","(G)I-DLE","TOMORROW X TOGETHER","ENHYPEN","MAMAMOO"]},
- jp:{name:"日本",artists:["YOASOBI","米津玄師","King Gnu","Official髭男dism","あいみょん","Aimer","LiSA","宇多田ヒカル","嵐","中島美嘉","安室奈美恵","Mr.Children","スピッツ","back number","RADWIMPS","Ado","Vaundy","優里","藤井 風","Mrs. GREEN APPLE"]}
+ zh:{name:"華語",artists:["周杰倫","五月天","蔡依林","林俊傑","陳奕迅","張惠妹","孫燕姿","王力宏","梁靜茹","田馥甄","S.H.E","蕭敬騰","鄧紫棋","李宗盛","周華健","張雨生","莫文蔚","楊丞琳","羅志祥","蘇打綠","告五人","盧廣仲","韋禮安","徐佳瑩","光良","范瑋琪","動力火車","信樂團","劉若英","王菲","鄧麗君","張信哲","庾澄慶","陶喆","方大同","蔡健雅","薛之謙","毛不易","李聖傑","蕭亞軒","張宇","張震嶽","王心凌","戴佩妮","李玟","張韶涵","潘瑋柏","任賢齊","齊秦","李榮浩","魏如萱","吳青峰","艾怡良","Energy","飛輪海","汪蘇瀧","品冠","林宥嘉","A-Lin","楊乃文","伍佰","周興哲","林憶蓮","黃小琥","彭佳慧","辛曉琪","萬芳","陳綺貞","張懸","曹格","游鴻明","黃品源","熊天平","趙傳","姜育恆","費玉清","羅大佑","蔡琴","潘越雲","齊豫","江美琪","許茹芸","梁詠琪","林志炫","黃立行","南拳媽媽","胡夏","郁可唯","吳克群","劉德華","張學友","丁噹","郭靜","范曉萱","謝和弦","袁詠琳","家家","李佳薇","鄭興","持修","9m88","李友廷","黃明志","周深","華晨宇","張碧晨","那英","李健","許嵩","汪峰","朴樹","張杰","張靚穎","楊宗緯","王傑","張洪量","黃鶯鶯","鳳飛飛","高勝美","F.I.R.","F4","5566","Tank","蔡淳佳","梁文音","蕭秉治","八三夭","草東沒有派對","落日飛車","茄子蛋","滅火器","理想混蛋","宇宙人","鄭中基","林采欣","王藍茵","孫盛希","徐懷鈺","蘇慧倫","張清芳","林慧萍","姜玉陽"]},
+ tw:{name:"台語",artists:["江蕙","伍佰","陳雷","葉啟田","黃乙玲","蔡秋鳳","洪榮宏","陳盈潔","龍千玉","曾心梅","謝金燕","茄子蛋","滅火器","荒山亮","施文彬","秀蘭瑪雅","詹雅雯","蕭煌奇","王識賢","黃妃","玖壹壹","林俊逸","張秀卿","陳隨意","蔡小虎","陳小雲","翁立友","黃西田","吳淑敏","陳一郎","郭金發","文夏","江志豐","袁小迪","杜忻恬","曹雅雯","向蕙玲","方瑞娥","卓依婷","余天","羅時豐","陳思安","王建傑","蔡振南","林強","謝銘祐","拍謝少年","美秀集團","董事長樂團","甲子慧","談詩玲","李千娜","陳淑萍","許富凱","吳申梅","鄭進一","張蓉蓉","楊哲","陳亞蘭","阿吉仔"]},
+ yue:{name:"粵語",artists:["張學友","劉德華","黎明","郭富城","張國榮","梅艷芳","Beyond","容祖兒","楊千嬅","古巨基","謝霆鋒","李克勤","譚詠麟","陳慧琳","鄭秀文","許冠傑","Twins","MIRROR","林子祥","葉蒨文","張敬軒","衛蘭","陳柏宇","林家謙","Dear Jane","陳奕迅","陳慧嫻","草蜢","太極樂隊","達明一派","劉美君","呂方","關淑怡","周慧敏","黃凱芹","張智霖","許志安","鄭伊健","陳小春","梁漢文","蘇永康","方力申","側田","周柏豪","吳雨霏","鄧麗欣","薛凱琪","何韻詩","林峯","謝安琪","王菀之","鄭融","AGA","姜濤","ERROR","Supper Moment","洪嘉豪","陳蕾","李幸倪","盧巧音","甄妮","徐小鳳","羅文","葉麗儀","鄭少秋","關正傑","王傑","莫文蔚","王菲","衛詩雅"]},
+ en:{name:"西洋",artists:["Taylor Swift","Ed Sheeran","Bruno Mars","Adele","Maroon 5","Coldplay","Michael Jackson","Queen","The Beatles","ABBA","Lady Gaga","Ariana Grande","Justin Bieber","Billie Eilish","The Weeknd","Dua Lipa","Katy Perry","Backstreet Boys","Westlife","Avril Lavigne","Linkin Park","Imagine Dragons","OneRepublic","Olivia Rodrigo","Mariah Carey","Whitney Houston","Celine Dion","Bon Jovi","Eagles","Harry Styles","Elvis Presley","Frank Sinatra","Carpenters","Bee Gees","Elton John","Stevie Wonder","Lionel Richie","Madonna","Prince","Cyndi Lauper","Rick Astley","Wham!","George Michael","Phil Collins","Bryan Adams","Richard Marx","Boyz II Men","TLC","Spice Girls","Britney Spears","Christina Aguilera","*NSYNC","Destiny's Child","Beyoncé","Rihanna","Usher","Alicia Keys","Shakira","Black Eyed Peas","Eminem","Jason Mraz","John Legend","Sam Smith","Charlie Puth","Shawn Mendes","Lewis Capaldi","Sia","Lana Del Rey","Lorde","Halsey","Post Malone","Doja Cat","SZA","Sabrina Carpenter","Lauv","The Chainsmokers","Calvin Harris","Avicii","Daft Punk","Green Day","Oasis","Nirvana","Guns N' Roses","Aerosmith","U2","Journey","Toto","Earth, Wind & Fire","Simon & Garfunkel","Norah Jones","Michael Bublé","Fall Out Boy","Paramore","The Killers","Twenty One Pilots","Camila Cabello","Selena Gomez","Miley Cyrus","Meghan Trainor","Pharrell Williams","Mark Ronson","One Direction","Jonas Brothers","Benson Boone","Teddy Swims"]},
+ kr:{name:"韓國",artists:["BTS","BLACKPINK","TWICE","BIGBANG","IU","EXO","Red Velvet","NewJeans","SEVENTEEN","Stray Kids","aespa","IVE","LE SSERAFIM","ITZY","Girls' Generation","Super Junior","SHINee","PSY","TAEYEON","NCT 127","(G)I-DLE","TOMORROW X TOGETHER","ENHYPEN","MAMAMOO","2NE1","Wonder Girls","KARA","T-ARA","f(x)","SISTAR","Apink","GFRIEND","OH MY GIRL","STAYC","NMIXX","BABYMONSTER","ILLIT","KISS OF LIFE","fromis_9","Dreamcatcher","MONSTA X","GOT7","2PM","INFINITE","BTOB","WINNER","iKON","TREASURE","ATEEZ","THE BOYZ","ZEROBASEONE","RIIZE","BOYNEXTDOOR","NCT DREAM","TVXQ!","G-DRAGON","TAEYANG","ZICO","Jay Park","Crush","DEAN","Heize","BOL4","AKMU","10CM","Davichi","SUNMI","HyunA","CHUNG HA","JENNIE","JISOO","ROSÉ","LISA","Jung Kook","Jimin"]},
+ jp:{name:"日本",artists:["YOASOBI","米津玄師","King Gnu","Official髭男dism","あいみょん","Aimer","LiSA","宇多田ヒカル","嵐","中島美嘉","安室奈美恵","Mr.Children","スピッツ","back number","RADWIMPS","Ado","Vaundy","優里","藤井 風","Mrs. GREEN APPLE","椎名林檎","平井堅","久保田利伸","福山雅治","槇原敬之","小田和正","B'z","GLAY","L'Arc~en~Ciel","ZARD","中島みゆき","松任谷由実","竹内まりや","山下達郎","Perfume","AKB48","乃木坂46","SMAP","KinKi Kids","いきものがかり","ONE OK ROCK","SEKAI NO OWARI","西野カナ","倖田來未","大塚 愛","星野源","緑黄色社会","Creepy Nuts","milet","Uru","菅田将暉","ヨルシカ","Eve","ClariS","浜崎あゆみ","DREAMS COME TRUE","X JAPAN","サザンオールスターズ","Superfly","YUI"]}
 };
 const THEMES={
- rap:{r:"華語",name:"中文饒舌",artists:["玖壹壹","頑童MJ116","MC HotDog","兄弟本色","蛋堡","大支","葛仲珊","高爾宣OSN"]},
- band:{r:"華語",name:"華語樂團",artists:["五月天","蘇打綠","Beyond","信樂團","八三夭","滅火器","董事長樂團","伍佰 & China Blue"]},
- indie:{r:"華語",name:"台灣獨立樂團",artists:["告五人","草東沒有派對","落日飛車","美秀集團","拍謝少年","deca joins","康士坦的變化球","老王樂隊","傷心欲絕"]},
- group:{r:"華語",name:"華語團體",artists:["S.H.E","小虎隊","F4","飛輪海","動力火車","5566","南拳媽媽","理想混蛋","Energy"]},
- t90:{r:"華語",name:"90 年代天王天后",artists:["張學友","劉德華","張惠妹","王菲","周華健","張信哲","李宗盛","張雨生","齊秦","任賢齊"]},
- y2k:{r:"華語",name:"千禧年華語",artists:["周杰倫","蔡依林","林俊傑","王力宏","孫燕姿","梁靜茹","潘瑋柏","蕭亞軒","張韶涵","王心凌"]},
- campus:{r:"華語",name:"台灣校園民歌",songs:["外婆的澎湖灣|潘安邦","橄欖樹|齊豫","鄉間的小路|葉佳修","蘭花草|銀霞","童年|羅大佑","恰似你的溫柔|蔡琴","捉泥鰍|包美聖","拜訪春天|施孝榮","讀你|蔡琴","野百合也有春天|潘越雲"]},
- duet:{r:"華語心情",name:"華語對唱",songs:["屋頂|周杰倫","今天你要嫁給我|陶喆","小酒窩|林俊傑","因為愛情|陳奕迅","只對你有感覺|飛輪海","被風吹過的夏天|林俊傑","你最珍貴|張學友","明明很愛你|品冠","有點甜|汪蘇瀧","廣島之戀|莫文蔚","千里之外|周杰倫","不得不愛|潘瑋柏"]},
- wed:{r:"華語心情",name:"婚禮情歌",songs:["小幸運|田馥甄","最浪漫的事|趙詠華","婚禮的祝福|陳明真","情非得已|庾澄慶","告白氣球|周杰倫","戀愛ing|五月天","我願意|王菲","愛很簡單|陶喆","寶貝|張懸","今天你要嫁給我|陶喆","給你們|張宇"]},
- cheer:{r:"華語心情",name:"勵志打氣",songs:["倔強|五月天","夜空中最亮的星|逃跑計劃","隱形的翅膀|張韶涵","我的未來不是夢|張雨生","飛得更高|汪峰","稻香|周杰倫","追夢赤子心|GALA","怒放的生命|汪峰","最初的夢想|范瑋琪","老男孩|筷子兄弟","平凡之路|朴樹","海闊天空|Beyond"]},
- love:{r:"華語心情",name:"心碎情歌",artists:["梁靜茹","張信哲","光良","林宥嘉","陳奕迅","劉若英","莫文蔚","品冠","A-Lin","蔡健雅"]},
- canto:{r:"粵語",name:"粵語經典",artists:["張學友","劉德華","張國榮","梅艷芳","Beyond","譚詠麟","李克勤","陳慧嫻","林子祥","葉蒨文"]},
- cantonew:{r:"粵語",name:"粵語新世代",artists:["MIRROR","Dear Jane","ERROR","姜濤","張敬軒","衛蘭","陳柏宇","林家謙","容祖兒","楊千嬅"]},
- anime:{r:"日本",name:"動漫歌",artists:["LiSA","Aimer","YOASOBI","ClariS","Ado","米津玄師","RADWIMPS","Eve","Official髭男dism","King Gnu"]},
- jold:{r:"日本",name:"J-POP 經典",artists:["宇多田ヒカル","安室奈美恵","中島美嘉","Mr.Children","スピッツ","嵐","X JAPAN","サザンオールスターズ","浜崎あゆみ","DREAMS COME TRUE"]},
- jnew:{r:"日本",name:"J-POP 新世代",artists:["YOASOBI","Ado","Vaundy","藤井 風","あいみょん","優里","back number","Mrs. GREEN APPLE","King Gnu","Official髭男dism"]},
- kgirl:{r:"韓國",name:"K-POP 女團",artists:["BLACKPINK","TWICE","Red Velvet","NewJeans","aespa","IVE","LE SSERAFIM","ITZY","Girls' Generation","(G)I-DLE"]},
- kboy:{r:"韓國",name:"K-POP 男團",artists:["BTS","EXO","BIGBANG","SEVENTEEN","Stray Kids","NCT 127","SHINee","Super Junior","TOMORROW X TOGETHER","ENHYPEN"]},
- oldies:{r:"西洋",name:"西洋經典",artists:["Michael Jackson","Queen","The Beatles","ABBA","Whitney Houston","Celine Dion","Mariah Carey","Bon Jovi","Eagles","Madonna"]},
- wpop:{r:"西洋",name:"西洋流行",artists:["Taylor Swift","Ed Sheeran","Bruno Mars","Billie Eilish","The Weeknd","Dua Lipa","Olivia Rodrigo","Harry Styles","Ariana Grande","Justin Bieber"]},
- rock:{r:"西洋",name:"搖滾",artists:["Queen","Linkin Park","Bon Jovi","Guns N' Roses","Nirvana","Green Day","Coldplay","Imagine Dragons","Oasis","Maroon 5"]},
- boyband:{r:"西洋",name:"男孩團體",artists:["Backstreet Boys","Westlife","*NSYNC","One Direction","Boyzone","Jonas Brothers"]}
+ rap:{r:"華語",name:"中文饒舌",artists:["玖壹壹","頑童MJ116","MC HotDog","兄弟本色","蛋堡","大支","葛仲珊","高爾宣OSN","謝和弦","瘦子E.SO","國蛋","呂士軒","Leo王","GorDoN","J.Sheon"]},
+ band:{r:"華語",name:"華語樂團",artists:["五月天","蘇打綠","Beyond","信樂團","八三夭","滅火器","董事長樂團","F.I.R.","動力火車","四分衛","脫拉庫","旺福","糯米團","宇宙人","理想混蛋","告五人","草東沒有派對","茄子蛋"]},
+ indie:{r:"華語",name:"台灣獨立樂團",artists:["告五人","草東沒有派對","落日飛車","美秀集團","拍謝少年","deca joins","康士坦的變化球","老王樂隊","傷心欲絕","Hello Nico","甜約翰","溫蒂漫步","晨曦光廊","庸俗救星","樂團TOTEM","血肉果汁機","閃靈","Elephant Gym"]},
+ group:{r:"華語",name:"華語團體",artists:["S.H.E","小虎隊","F4","飛輪海","動力火車","5566","南拳媽媽","理想混蛋","Energy","Twins","F.I.R.","Tank","棒棒堂","黑Girl","大嘴巴","TFBOYS","時代少年團","鳳凰傳奇"]},
+ ost:{r:"華語",name:"影視主題曲",songs:["那些年|胡夏","小幸運|田馥甄","情非得已|庾澄慶","流星雨|F4","不能說的秘密|周杰倫","想見你想見你想見你|八三夭","刻在我心底的名字|盧廣仲","光年之外|鄧紫棋","當|動力火車","有一個姑娘|趙薇","刀劍如夢|周華健","滄海一聲笑|許冠傑","上海灘|葉麗儀","鐵血丹心|羅文","萬里長城永不倒|葉振棠","好想好想|古巨基"]},
+ t90:{r:"華語",name:"90 年代天王天后",artists:["張學友","劉德華","張惠妹","王菲","周華健","張信哲","李宗盛","張雨生","齊秦","任賢齊","郭富城","黎明","林憶蓮","辛曉琪","萬芳","趙傳","伍佰","陳淑樺","庾澄慶","范曉萱"]},
+ y2k:{r:"華語",name:"千禧年華語",artists:["周杰倫","蔡依林","林俊傑","王力宏","孫燕姿","梁靜茹","潘瑋柏","蕭亞軒","張韶涵","王心凌","S.H.E","陶喆","5566","飛輪海","楊丞琳","羅志祥","光良","品冠","戴佩妮","李聖傑"]},
+ new10:{r:"華語",name:"近十年華語",artists:["告五人","周興哲","鄧紫棋","林宥嘉","韋禮安","艾怡良","徐佳瑩","盧廣仲","吳青峰","李榮浩","薛之謙","毛不易","周深","持修","9m88","李友廷","茄子蛋","八三夭","汪蘇瀧","Ozone"]},
+ campus:{r:"華語",name:"台灣校園民歌",songs:["外婆的澎湖灣|潘安邦","橄欖樹|齊豫","鄉間的小路|葉佳修","蘭花草|銀霞","童年|羅大佑","恰似你的溫柔|蔡琴","捉泥鰍|包美聖","拜訪春天|施孝榮","讀你|蔡琴","野百合也有春天|潘越雲","光陰的故事|羅大佑","被遺忘的時光|蔡琴","秋蟬|李建復","龍的傳人|李建復","月琴|鄭怡"]},
+ duet:{r:"華語心情",name:"華語對唱",songs:["屋頂|周杰倫","今天你要嫁給我|陶喆","小酒窩|林俊傑","因為愛情|陳奕迅","只對你有感覺|飛輪海","被風吹過的夏天|林俊傑","你最珍貴|張學友","明明很愛你|品冠","有點甜|汪蘇瀧","廣島之戀|莫文蔚","千里之外|周杰倫","不得不愛|潘瑋柏","花好月圓夜|任賢齊","當愛已成往事|李宗盛","選擇|葉蒨文","你是我心內的一首歌|王力宏"]},
+ wed:{r:"華語心情",name:"婚禮情歌",songs:["小幸運|田馥甄","最浪漫的事|趙詠華","婚禮的祝福|陳明真","情非得已|庾澄慶","告白氣球|周杰倫","戀愛ing|五月天","我願意|王菲","愛很簡單|陶喆","寶貝|張懸","今天你要嫁給我|陶喆","給你們|張宇","簡單愛|周杰倫","月亮代表我的心|鄧麗君","甜蜜蜜|鄧麗君","我們的愛|F.I.R.","愛你|王心凌","Marry Me|Jason Mraz","Perfect|Ed Sheeran","A Thousand Years|Christina Perri","Thinking Out Loud|Ed Sheeran","All of Me|John Legend","Can't Help Falling in Love|Elvis Presley"]},
+ cheer:{r:"華語心情",name:"勵志打氣",songs:["倔強|五月天","夜空中最亮的星|逃跑計劃","隱形的翅膀|張韶涵","我的未來不是夢|張雨生","飛得更高|汪峰","稻香|周杰倫","追夢赤子心|GALA","怒放的生命|汪峰","最初的夢想|范瑋琪","老男孩|筷子兄弟","平凡之路|朴樹","海闊天空|Beyond","陽光總在風雨後|許美靜","真心英雄|成龍","明天會更好|群星","奇蹟再現|動力火車","向前走|林強","掌聲響起|鳳飛飛","光輝歲月|Beyond"]},
+ love:{r:"華語心情",name:"心碎情歌",artists:["梁靜茹","張信哲","光良","林宥嘉","陳奕迅","劉若英","莫文蔚","品冠","A-Lin","蔡健雅","李聖傑","游鴻明","黃品源","彭佳慧","楊宗緯","周興哲","許茹芸","江美琪","萬芳","辛曉琪"]},
+ canto:{r:"粵語",name:"粵語經典",artists:["張學友","劉德華","張國榮","梅艷芳","Beyond","譚詠麟","李克勤","陳慧嫻","林子祥","葉蒨文","許冠傑","羅文","徐小鳳","甄妮","關正傑","呂方","達明一派","太極樂隊","草蜢","周慧敏"]},
+ canto2k:{r:"粵語",name:"千禧粵語",artists:["陳奕迅","容祖兒","楊千嬅","古巨基","謝霆鋒","Twins","鄭秀文","陳慧琳","許志安","陳小春","梁漢文","蘇永康","側田","吳雨霏","鄧麗欣","薛凱琪","何韻詩","方力申","盧巧音","謝安琪"]},
+ cantonew:{r:"粵語",name:"粵語新世代",artists:["MIRROR","Dear Jane","ERROR","姜濤","張敬軒","衛蘭","陳柏宇","林家謙","周柏豪","王菀之","洪嘉豪","陳蕾","李幸倪","AGA","Supper Moment","鄭融","衛詩雅","林峯"]},
+ anime:{r:"日本",name:"動漫歌",artists:["LiSA","Aimer","YOASOBI","ClariS","Ado","米津玄師","RADWIMPS","Eve","Official髭男dism","King Gnu","Mrs. GREEN APPLE","milet","ヨルシカ","Creepy Nuts","Uru","SPYAIR","FLOW","UVERworld","ONE OK ROCK","中島美嘉"]},
+ jold:{r:"日本",name:"J-POP 經典",artists:["宇多田ヒカル","安室奈美恵","中島美嘉","Mr.Children","スピッツ","嵐","X JAPAN","サザンオールスターズ","浜崎あゆみ","DREAMS COME TRUE","B'z","GLAY","L'Arc~en~Ciel","ZARD","平井堅","福山雅治","槇原敬之","SMAP","倖田來未","大塚 愛"]},
+ jnew:{r:"日本",name:"J-POP 新世代",artists:["YOASOBI","Ado","Vaundy","藤井 風","あいみょん","優里","back number","Mrs. GREEN APPLE","King Gnu","Official髭男dism","ヨルシカ","緑黄色社会","Creepy Nuts","星野源","milet","SEKAI NO OWARI","菅田将暉","Uru","Eve","米津玄師"]},
+ citypop:{r:"日本",name:"City Pop 昭和",artists:["竹内まりや","山下達郎","松任谷由実","中島みゆき","大貫妙子","杏里","松原みき","角松敏生","中森明菜","松田聖子","小田和正","サザンオールスターズ"]},
+ kgirl:{r:"韓國",name:"K-POP 女團",artists:["BLACKPINK","TWICE","Red Velvet","NewJeans","aespa","IVE","LE SSERAFIM","ITZY","Girls' Generation","(G)I-DLE","2NE1","Wonder Girls","KARA","T-ARA","MAMAMOO","OH MY GIRL","GFRIEND","STAYC","NMIXX","BABYMONSTER","ILLIT","KISS OF LIFE"]},
+ kboy:{r:"韓國",name:"K-POP 男團",artists:["BTS","EXO","BIGBANG","SEVENTEEN","Stray Kids","NCT 127","SHINee","Super Junior","TOMORROW X TOGETHER","ENHYPEN","ATEEZ","TREASURE","GOT7","MONSTA X","2PM","BTOB","WINNER","iKON","RIIZE","ZEROBASEONE","BOYNEXTDOOR","TVXQ!"]},
+ ksolo:{r:"韓國",name:"韓國歌手",artists:["IU","TAEYEON","PSY","G-DRAGON","TAEYANG","ZICO","Jay Park","Crush","DEAN","Heize","AKMU","10CM","Davichi","SUNMI","HyunA","CHUNG HA","JENNIE","JISOO","ROSÉ","LISA","Jung Kook","Jimin","BOL4"]},
+ oldies:{r:"西洋",name:"西洋經典",artists:["Michael Jackson","Queen","The Beatles","ABBA","Whitney Houston","Celine Dion","Mariah Carey","Bon Jovi","Eagles","Madonna","Elvis Presley","Carpenters","Bee Gees","Elton John","Stevie Wonder","Lionel Richie","Cyndi Lauper","Wham!","Phil Collins","Bryan Adams","Simon & Garfunkel","Richard Marx"]},
+ y2kpop:{r:"西洋",name:"千禧西洋",artists:["Britney Spears","Christina Aguilera","Backstreet Boys","*NSYNC","Westlife","Avril Lavigne","Destiny's Child","Beyoncé","Rihanna","Usher","Alicia Keys","Shakira","Black Eyed Peas","Eminem","Jason Mraz","Maroon 5","Linkin Park","Spice Girls","TLC","Boyz II Men"]},
+ wpop:{r:"西洋",name:"西洋流行",artists:["Taylor Swift","Ed Sheeran","Bruno Mars","Billie Eilish","The Weeknd","Dua Lipa","Olivia Rodrigo","Harry Styles","Ariana Grande","Justin Bieber","Sabrina Carpenter","Charlie Puth","Shawn Mendes","Sam Smith","Lady Gaga","Post Malone","Doja Cat","SZA","Lewis Capaldi","Benson Boone"]},
+ rock:{r:"西洋",name:"搖滾",artists:["Queen","Linkin Park","Bon Jovi","Guns N' Roses","Nirvana","Green Day","Coldplay","Imagine Dragons","Oasis","Maroon 5","Aerosmith","U2","Journey","Toto","Fall Out Boy","Paramore","The Killers","Twenty One Pilots","OneRepublic","Avril Lavigne"]},
+ boyband:{r:"西洋",name:"男孩團體",artists:["Backstreet Boys","Westlife","*NSYNC","One Direction","Boyzone","Jonas Brothers","Boyz II Men","Take That","5 Seconds of Summer","The Wanted"]},
+ edm:{r:"西洋",name:"電音舞曲",artists:["The Chainsmokers","Calvin Harris","Avicii","Daft Punk","David Guetta","Marshmello","Alan Walker","Kygo","Zedd","Martin Garrix","Clean Bandit","Major Lazer"]}
 };
 const REGIONS=["華語","華語心情","粵語","日本","韓國","西洋"];
 /* ================================================================ */
@@ -469,7 +538,7 @@ const cfg=Object.assign({},DEF,ls.get("sq-cfg",{}));
  if(!["classic","survival","level","daily","battle"].includes(cfg.mode))cfg.mode="classic";
  if(!["lang","theme","artist"].includes(cfg.src))cfg.src="lang";
  cfg.langs=arr(cfg.langs).filter(k=>LANGS[k]);cfg.themes=arr(cfg.themes).filter(k=>THEMES[k]);cfg.artists=arr(cfg.artists).map(String).filter(Boolean).slice(0,30);
- if(!LANGS[cfg.acat])cfg.acat="zh";if(!REGIONS.includes(cfg.treg))cfg.treg="華語";
+ cfg.cid=String(cfg.cid||"").slice(0,12);if(!LANGS[cfg.acat])cfg.acat="zh";if(!REGIONS.includes(cfg.treg))cfg.treg="華語";
  if(!["choice","type","artist"].includes(cfg.ans))cfg.ans="choice";
  if(!CLIPS[cfg.clip])cfg.clip=cfg.clip==="start"?"hook":"rand";
  if(!DIFFS[cfg.diff])cfg.diff=cfg.diff==="hard"?"hell":"normal";
@@ -477,7 +546,7 @@ const cfg=Object.assign({},DEF,ls.get("sq-cfg",{}));
  cfg.time=+cfg.time;if(!TIMES.includes(cfg.time))cfg.time=20;
  cfg.y0=clamp(+cfg.y0||1985,YMIN,YMAX);cfg.y1=clamp(+cfg.y1||YMAX,cfg.y0,YMAX);
  cfg.level=clamp(Math.round(+cfg.level)||1,1,10);cfg.vol=clamp(+cfg.vol,0,100);if(isNaN(cfg.vol))cfg.vol=100;
- if(!["online","tv"].includes(cfg.btype))cfg.btype="online";cfg.sfx=cfg.sfx!==false;cfg.hostPlays=cfg.hostPlays!==false;cfg.nick=String(cfg.nick||"");
+ if(!["online","tv"].includes(cfg.btype))cfg.btype="online";cfg.sfx=cfg.sfx!==false;cfg.hostPlays=cfg.hostPlays!==false;cfg.nick=String(cfg.nick||"");cfg.lastRoom=String(cfg.lastRoom||"").slice(0,5);
  delete cfg.pop})();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -500,12 +569,19 @@ function jsonp(url){return new Promise((res,rej)=>{const cb="sqcb"+Math.random()
 const BAD=/(live|伴奏|instrumental|karaoke|remix|demo|inst\.|演奏版|現場|純音樂|off vocal|acapella|a cappella|伴唱|鋼琴版|piano ver|sped up|slowed|cover|翻唱|伴奏版|口白|intro|interlude|skit)/i;
 const cleanTitle=t=>t.replace(/\s*[\(（\[【].*?[\)）\]】]\s*/g," ").replace(/\s+-\s+.*$/,"").replace(/\s*feat\..*$/i,"").trim()||t;
 const aliasesOf=t=>{const a=[t];(t.match(/[\(（\[【]([^\)）\]】]+)[\)）\]】]/g)||[]).forEach(p=>{const x=p.slice(1,-1).replace(/^(feat\.|with|from|電視劇|電影|動畫|片頭曲|片尾曲|主題曲|插曲).*/i,"").trim();if(x)a.push(x)});return a};
-function mkSong(r,year){return{id:r.trackId,title:cleanTitle(r.trackName),alias:aliasesOf(r.trackName),artist:r.artistName,preview:r.previewUrl,art:(r.artworkUrl100||"").replace("100x100bb","300x300bb"),year:year||+(r.releaseDate||"").slice(0,4)||0,url:r.trackViewUrl||""}}
+const HANGUL=/[\uac00-\ud7af]/,LATIN=/[a-z]/i;
+// 韓文歌：優先用英文歌名（Apple 常寫成「한글 (English)」或直接是英文）
+function pickTitle(raw){const t=cleanTitle(raw);if(!HANGUL.test(t)&&!/[\u4e00-\u9fff]/.test(t))return t;const en=aliasesOf(raw).slice(1).find(a=>LATIN.test(a)&&!HANGUL.test(a));return en&&HANGUL.test(t)?en:t}
+function mkSong(r,year,kr){return{id:r.trackId,title:kr?pickTitle(r.trackName):cleanTitle(r.trackName),alias:aliasesOf(r.trackName),artist:r.artistName,preview:r.previewUrl,art:(r.artworkUrl100||"").replace("100x100bb","300x300bb"),year:year||+(r.releaseDate||"").slice(0,4)||0,url:r.trackViewUrl||""}}
+const KR=new Set([...LANGS.kr.artists,...THEMES.kgirl.artists,...THEMES.kboy.artists,...THEMES.ksolo.artists]);
+const isKR=rs=>{const g=rs.slice(0,10).filter(r=>/k-?pop|韓|korean/i.test(r.primaryGenreName||"")||HANGUL.test(r.artistName+r.trackName)).length;return g>=Math.min(3,rs.length)};
+async function searchSongs(name,country){const d=await jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(name)}&entity=song&attribute=artistTerm&country=${country}&limit=150`);return (d.results||[]).filter(r=>r.kind==="song"&&r.previewUrl)}
 async function fetchArtist(name){
- const key="sq-a2:"+COUNTRY+":"+name,c=ls.get(key,null);
+ const key="sq-a3:"+COUNTRY+":"+name,c=ls.get(key,null);
  if(c&&Date.now()-c.ts<7*864e5)return c.songs;
- const d=await jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(name)}&entity=song&attribute=artistTerm&country=${COUNTRY}&limit=150`);
- const rs=(d.results||[]).filter(r=>r.kind==="song"&&r.previewUrl);
+ // 韓國歌手改用美國商店，歌名才會是英文而不是中文翻譯
+ let kr=KR.has(name),rs=await searchSongs(name,kr?"US":COUNTRY);
+ if(!kr&&rs.length&&isKR(rs)){kr=true;try{const us=await searchSongs(name,"US");if(us.length)rs=us}catch(e){}}
  if(!rs.length)return [];
  const cnt={};rs.forEach(r=>{cnt[r.artistId]=(cnt[r.artistId]||0)+1});
  const exact=rs.find(r=>norm(r.artistName)===norm(name));
@@ -513,7 +589,7 @@ async function fetchArtist(name){
  const by=new Map();
  for(const r of rs){if(r.artistId!==aid||BAD.test(r.trackName)||BAD.test(r.collectionName||""))continue;const k=norm(cleanTitle(r.trackName));if(!k)continue;const y=+(r.releaseDate||"").slice(0,4)||9999;
   if(!by.has(k))by.set(k,{r,y});else{const o=by.get(k);if(y<o.y)o.y=y}}
- const songs=[...by.values()].map(({r,y})=>mkSong(r,y<9999?y:0));
+ const songs=[...by.values()].map(({r,y})=>mkSong(r,y<9999?y:0,kr));
  ls.set(key,{ts:Date.now(),songs});return songs}
 async function fetchSong(spec){
  const key="sq-s2:"+COUNTRY+":"+spec,c=ls.get(key,null);if(c&&Date.now()-c.ts<14*864e5)return c.song;
@@ -600,7 +676,7 @@ function modeExtra(k,unlocked,lvDone){
   ${cfg.btype==="tv"?`<label style="display:flex;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" id="hostPlays" ${cfg.hostPlays?"checked":""} style="width:20px;height:20px;accent-color:var(--acc)"> 房主也一起作答計分</label>`:""}
   <label>你的暱稱<input class="inp" id="nick" maxlength="12" placeholder="朋友會看到這個名字" value="${esc(cfg.nick)}"></label>
   <div style="font-size:14px;color:var(--soft)">已經有房號？</div>
-  <form class="row2" id="joinForm"><input class="inp" id="joinCode" maxlength="5" placeholder="輸入朋友的房號" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em" value="${esc(pendingRoom)}"><button class="btn">加入</button></form>
+  <form class="row2" id="joinForm"><input class="inp" id="joinCode" maxlength="5" placeholder="輸入朋友的房號" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em" value="${esc(pendingRoom||cfg.lastRoom||"")}"><button class="btn">加入</button></form>
  </div>`;
  return ""}
 function renderSrc(){
@@ -693,7 +769,7 @@ async function start(){
  unlock();if(cfg.mode==="battle")return hostRoom();
  if(cfg.ans==="type")loadS2T();
  const mode=cfg.mode,daily=mode==="daily";
- const got=await pickSongs({daily,need:daily?5:mode==="classic"?10:mode==="level"?5:80,nArt:mode==="survival"?14:9});
+ const got=await pickSongs({daily,need:daily?5:mode==="classic"?10:mode==="level"?5:80,nArt:mode==="survival"?16:11});
  if(!got||got.qs.length<(daily?3:4)){show("home");renderHome();toast("找到的歌太少，請放寬年代或換個範圍");return}
  G={mode,daily,qs:got.qs,pool:got.pool,spare:shuffle(got.pool.filter(s=>!got.qs.includes(s))),i:0,score:0,combo:0,max:0,lives:3,slv:0,right:0,res:[],
   ans:daily?"choice":cfg.ans,nopt:+cfg.nopt,limit:daily?20:cfg.time,level:cfg.level,r:got.r,
@@ -762,7 +838,7 @@ function answer(txt,giveup){const c=G.cur;if(!c||c.done)return;
   if(G.mode==="survival"){if(G.right%5===0)G.slv++;if(G.right%10===0&&G.lives<3){G.lives++;setTimeout(()=>toast("❤️ 回復一條命"),700)}}
   (G.combo>=3?SFX.combo:SFX.ok)()}
  else{G.combo=0;if(G.mode==="survival")G.lives--;SFX.no()}
- G.res.push({s:c.s,ok,pts,t:el});
+ G.res.push({s:c.s,ok,pts,t:el,pick:giveup?"（看答案）":txt==null?"（時間到）":G.ans==="type"?txt:txt});
  document.querySelectorAll("#opts button").forEach(b=>{b.disabled=true;if(b.dataset.t===c.right){b.classList.add("right");b.classList.remove("gone")}else if(b.dataset.t===txt)b.classList.add("wrong");else b.classList.add("dim")});
  $("guess").disabled=true;
  if(c.s.art){$("lab").style.backgroundImage=`url("${c.s.art}")`;$("lab").textContent=""}
@@ -793,11 +869,18 @@ document.addEventListener("keydown",e=>{if($("game").hidden||!$("dlg").hidden)re
 /* ================= 結算 ================= */
 function rankOf(acc){return RANKS.find(r=>acc>=r[0])}
 function cfgLabel(){if(G.daily)return `每日挑戰 · ${String(today()).replace(/(\d{4})(\d{2})(\d{2})/,"$1/$2/$3")}`;const m=MODES.find(x=>x.k===G.mode).t;return [m+(G.mode==="level"?` 第 ${G.level} 關`:""),DIFFS[cfg.diff][0],G.nopt+" 選 1",G.limit?G.limit+" 秒":"不限時",srcLabel(),cfg.y0===YMIN&&cfg.y1===YMAX?"不限年代":cfg.y0+" 至"+(cfg.y1===YMAX?"今":cfg.y1)].join(" · ")}
+const RANK_EMO=["🏆","🎤","🎧","🎵","📻"];
 function finish(){clearInterval(tick);audio.pause();show("result");
  const n=G.res.length,r=G.res.filter(x=>x.ok).length,acc=n?r/n:0,rk=rankOf(acc);
- $("rCfg").textContent=cfgLabel();$("rRank").textContent=rk[1];$("rSub").textContent=rk[2];
+ $("rCfg").textContent=cfgLabel();
+ const [emo,...rest]=rk[1].split(" ");$("rBadge").textContent=emo;$("rRank").textContent=rest.join(" ");$("rSub").textContent=rk[2];
  $("rGrid").textContent=G.res.map(x=>x.ok?"🟩":"🟥").join("");
- $("rRight").textContent=`${r}/${n}`;$("rCombo").textContent=G.max;const okT=G.res.filter(x=>x.ok);$("rAvg").textContent=okT.length?(okT.reduce((a,x)=>a+x.t,0)/okT.length).toFixed(1):"–";
+ $("rAccT").textContent=Math.round(acc*100)+"%";$("rAcc").style.width="0";requestAnimationFrame(()=>requestAnimationFrame(()=>$("rAcc").style.width=acc*100+"%"));
+ const okT=G.res.filter(x=>x.ok);
+ $("rRight").textContent=`${r}/${n}`;$("rCombo").textContent=G.max;$("rAvg").textContent=okT.length?(okT.reduce((a,x)=>a+x.t,0)/okT.length).toFixed(1)+"s":"–";
+ const fast=okT.slice().sort((a,b)=>a.t-b.t)[0];$("rFast").textContent=fast?fast.t.toFixed(1)+"s":"–";
+ const top=okT.slice().sort((a,b)=>b.pts-a.pts)[0];
+ $("rHl").innerHTML=fast?`<div class="hl">${fast.s.art?`<img src="${esc(fast.s.art)}" alt="">`:""}<div><small>⚡ 最快答對</small><b>《${esc(fast.s.title)}》</b> <span style="color:var(--soft);font-size:13px">${esc(fast.s.artist)} · ${fast.t.toFixed(1)} 秒</span></div></div>${top&&top!==fast?`<div class="hl">${top.s.art?`<img src="${esc(top.s.art)}" alt="">`:""}<div><small>💎 單題最高分</small><b>《${esc(top.s.title)}》</b> <span style="color:var(--soft);font-size:13px">+${top.pts} 分</span></div></div>`:""}`:"";
  // 計分紀錄
  const key="sq-best-"+G.mode,best=ls.get(key,null);const isNew=best==null||G.score>best;if(isNew)ls.set(key,G.score);
  let pass="";$("nextLevel").hidden=true;
@@ -805,11 +888,12 @@ function finish(){clearInterval(tick);audio.pause();show("result");
    if(G.level<10){ls.set("sq-level",Math.max(ls.get("sq-level",1),G.level+1));pass=`🎉 過關！（目標 ${tg}）已解鎖第 ${G.level+1} 關`;$("nextLevel").hidden=false}else pass="👑 全部 10 關破關！"}
   else pass=`差 ${tg-G.score} 分過關（目標 ${tg}）`}
  else if(G.mode==="daily"){const d=ls.get("sq-daily",{});if(d[today()]==null){d[today()]=G.score;ls.set("sq-daily",d);pass="今天的第一次成績已記錄"}else pass=`今天第一次的成績：${d[today()]} 分`}
- else if(isNew&&best!=null)pass="🎉 新紀錄！";else if(best!=null)pass=`歷史最佳 ${Math.max(best,G.score)}`;
+ else if(isNew&&best!=null)pass=`🎉 新紀錄！（之前最佳 ${best}）`;else if(best!=null)pass=`歷史最佳 ${Math.max(best,G.score)}`;else pass="第一次玩這個模式，紀錄已保存";
  $("rPass").textContent=pass;$("rPass").style.color=pass.startsWith("差")?"var(--soft)":"var(--gold)";
- // 分數跑動
  const el=$("rScore"),target=G.score,t0=performance.now();(function f(){const p=Math.min(1,(performance.now()-t0)/900);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})();
- $("rList").innerHTML=G.res.map((x,i)=>`<li>${x.s.art?`<img src="${esc(x.s.art)}" alt="" loading="lazy">`:'<img alt="">'}<div class="t"><b>${esc(x.s.title)}</b><small>${esc(x.s.artist)}${x.s.year?" · "+x.s.year:""}${x.ok?` · +${x.pts}`:""}${x.s.url?` · <a href="${esc(x.s.url)}" target="_blank" rel="noopener">Apple Music ↗</a>`:""}</small></div><span>${x.ok?"🟩":"🟥"}</span><button class="pl" data-i="${i}" aria-label="重聽 ${esc(x.s.title)}">▶</button></li>`).join("")}
+ $("rSum").textContent=`共 ${n} 首`;
+ $("rList").innerHTML=G.res.map((x,i)=>`<li class="${x.ok?"":"bad"}">${x.s.art?`<img src="${esc(x.s.art)}" alt="" loading="lazy">`:'<img alt="">'}<div class="t"><b>${esc(x.s.title)}</b><small>${esc(x.s.artist)}${x.s.year?" · "+x.s.year:""}${x.s.url?` · <a href="${esc(x.s.url)}" target="_blank" rel="noopener">Apple Music ↗</a>`:""}</small>${x.ok?"":`<span class="why">你的答案：${esc(x.pick||"")}</span>`}</div><div class="sec"><b>${x.ok?"+"+x.pts:"✗"}</b>${x.t?x.t.toFixed(1)+"s":""}</div><button class="pl" data-i="${i}" aria-label="重聽 ${esc(x.s.title)}">▶</button></li>`).join("")}
+$("shareSame").onclick=()=>shareText(`我在「聽歌秒猜」拿了 ${G.score} 分，來挑戰同一組設定！`,shareSetURL());
 $("rList").onclick=e=>{const b=e.target.closest(".pl");if(!b)return;const s=G.res[+b.dataset.i].s;if(audio.src===s.preview&&!audio.paused){audio.pause();b.textContent="▶";return}document.querySelectorAll(".pl").forEach(x=>x.textContent="▶");b.textContent="❚❚";playFull(s.preview,0)};
 $("again").onclick=()=>start();
 $("nextLevel").onclick=()=>{cfg.level=Math.min(10,G.level+1);save();start()};
@@ -843,21 +927,24 @@ function wrapText(x,t,X,Y,w,lh){let line="";for(const ch of t){if(x.measureText(
 let B=null,BQ=null,btick=0;
 const PEER_PREFIX="tingge-songquiz-v2-",CODECH="ABCDEFGHJKMNPQRSTUVWXYZ23456789",MAXP=16;
 const loadPeer=()=>window.Peer?Promise.resolve():loadScript("https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js");
+function myCid(){if(!cfg.cid){cfg.cid=Math.random().toString(36).slice(2,10);save()}return cfg.cid}
 function myName(){let n=(cfg.nick||"").trim();if(!n){n="玩家"+Math.floor(Math.random()*90+10);cfg.nick=n;save()}return n}
 const cleanName=s=>String(s||"").replace(/[\u0000-\u001f<>]/g,"").trim().slice(0,12)||"玩家";
 const inviteUrl=()=>{const u=new URL(location.origin+location.pathname);u.searchParams.set("room",B.code);return u.toString()};
 $("lShare").onclick=()=>shareText(`來跟我比猜歌！房號 ${B.code}`,inviteUrl());
-function board(){return Object.entries(B.players).map(([id,p])=>({id,name:p.name,score:p.score,combo:p.combo})).sort((a,b)=>b.score-a.score)}
+const newP=name=>({name,score:0,combo:0,maxc:0,right:0,tsum:0,online:true});
+function board(){return Object.entries(B.players).map(([id,p])=>({id,name:p.name,score:p.score,combo:p.combo,maxc:p.maxc,right:p.right,avg:p.right?+(p.tsum/p.right).toFixed(1):null,online:p.online})).sort((a,b)=>b.score-a.score)}
 function bSend(c,m){try{if(c&&c.open)c.send(m)}catch(e){}}
 function broadcast(m){Object.values(B.conns).forEach(c=>bSend(c,m))}
-const isTV=()=>B&&B.tv;
+const onlineIds=()=>Object.keys(B.players).filter(id=>B.players[id].online);
 async function renderLobby(players){show("lobby");B.phase="lobby";if(B.host&&B.tv)document.body.classList.add("tv");
- $("lType").textContent=B.tv?"📺 主持模式 · 房號":"📱 線上對戰 · 房號";$("lCode").textContent=B.code;$("lCount").textContent=`（${players.length}）`;
- $("lPlayers").innerHTML=players.map(p=>`<li><span class="nm">${esc(p.name)}${p.id===B.me?'<span class="me">你</span>':""}${p.id==="host"?'<span class="me" style="color:var(--gold)">房主</span>':""}</span></li>`).join("")||`<li><span class="nm" style="color:var(--soft)">還沒有人加入</span></li>`;
- $("lStart").hidden=!B.host;$("lStart").disabled=players.length<(B.tv&&!cfg.hostPlays?1:2);
- $("lInfo").textContent=B.host?(players.length<2&&!(B.tv&&!cfg.hostPlays)?"用手機掃 QR code 或輸入房號加入，有人加入後就能開始":`出題：${srcLabel()} · ${DIFFS[cfg.diff][0]} · ${cfg.nopt} 選 1 · ${cfg.time||20} 秒 · 10 首`):(B.tv?"等待房主開始，歌會從大螢幕播放":"等待房主開始…");
- if(!$("lQr").dataset.code||$("lQr").dataset.code!==B.code){$("lQr").dataset.code=B.code;$("lQr").innerHTML="";try{const q=await qrCanvas(inviteUrl(),220);const w=document.createElement("div");w.className="qr";w.appendChild(q);$("lQr").appendChild(w)}catch(e){}}}
-function lobbyPush(){const ps=board();broadcast({type:"lobby",players:ps,code:B.code,tv:B.tv});if(B.phase==="lobby")renderLobby(ps)}
+ $("lType").textContent=B.tv?"📺 主持模式 · 房號":"📱 線上對戰 · 房號";$("lCode").textContent=B.code;
+ const on=players.filter(p=>p.online!==false);$("lCount").textContent=`（${on.length}）`;
+ $("lPlayers").innerHTML=on.map(p=>`<li><span class="nm">${esc(p.name)}${p.id===B.me?'<span class="me">你</span>':""}${p.id==="host"?'<span class="me" style="color:var(--gold)">房主</span>':""}</span></li>`).join("")||`<li><span class="nm" style="color:var(--soft)">還沒有人加入</span></li>`;
+ $("lStart").hidden=!B.host;$("lStart").disabled=on.length<(B.tv&&!cfg.hostPlays?1:2);
+ $("lInfo").textContent=B.host?(on.length<2&&!(B.tv&&!cfg.hostPlays)?"用手機掃 QR code 或輸入房號加入，有人加入後就能開始":`出題：${srcLabel()} · ${DIFFS[cfg.diff][0]} · ${cfg.nopt} 選 1 · ${cfg.time||20} 秒 · 10 首`):(B.tv?"等待房主開始，歌會從大螢幕播放":"等待房主開始…");
+ if($("lQr").dataset.code!==B.code){$("lQr").dataset.code=B.code;$("lQr").innerHTML="";try{const q=await qrCanvas(inviteUrl(),220);const w=document.createElement("div");w.className="qr";w.appendChild(q);$("lQr").appendChild(w)}catch(e){}}}
+function lobbyPush(){const ps=board();if(B.phase==="lobby"){broadcast({type:"lobby",players:ps,code:B.code,tv:B.tv});renderLobby(ps)}}
 
 /* ---- 房主 ---- */
 async function hostRoom(){
@@ -868,80 +955,94 @@ async function hostRoom(){
  let r=null;for(let k=0;k<3&&!r;k++){try{r=await open()}catch(e){if(e.type!=="unavailable-id")break}}
  if(!r){show("home");renderHome();toast("建立房間失敗，請稍後再試");return}
  G=null;const tv=cfg.btype==="tv";
- B={host:true,tv,code:r.code,peer:r.p,conns:{},players:{},me:"host",phase:"lobby"};
- if(!tv||cfg.hostPlays)B.players.host={name:myName(),score:0,combo:0};
- r.p.on("error",e=>{if(e.type==="network"||e.type==="server-error")toast("連線伺服器不穩，可能有人無法加入")});
+ B={host:true,tv,code:r.code,peer:r.p,conns:{},players:{},me:"host",phase:"lobby",rounds:0};
+ if(!tv||cfg.hostPlays)B.players.host=newP(myName());
+ r.p.on("error",e=>{if(e.type==="network"||e.type==="server-error"||e.type==="socket-error")toast("連線伺服器不穩，正在重試…")});
+ // 螢幕鎖定、切換 App 會和配對伺服器斷線：自動重連，房號才能繼續用
+ r.p.on("disconnected",()=>{if(B&&B.peer===r.p&&!B.leaving)setTimeout(()=>{try{if(!r.p.destroyed)r.p.reconnect()}catch(e){}},800)});
  r.p.on("connection",c=>{c.on("data",d=>hostMsg(c,d));
-  c.on("close",()=>{if(!B||!B.host)return;delete B.conns[c.peer];if(B.players[c.peer]){toast(B.players[c.peer].name+" 離開了");delete B.players[c.peer]}
-   if(B.phase==="lobby")lobbyPush();else if(B.phase==="q"){checkReady();checkAllAns()}})});
+  c.on("close",()=>{if(!B||!B.host||B.conns[c.peer]!==c)return;delete B.conns[c.peer];const p=B.players[c.peer];if(p){p.online=false;toast(p.name+" 斷線了，可以用同一個暱稱重新加入")}
+   if(B.phase==="lobby"){delete B.players[c.peer];lobbyPush()}else if(B.phase==="q"){checkReady();checkAllAns()}})});
  lobbyPush()}
 function hostMsg(c,d){if(!B||!d||typeof d!=="object")return;
  if(d.type==="hello"){
-  if(B.phase!=="lobby"&&B.phase!=="end"){bSend(c,{type:"deny",msg:"遊戲進行中，等這局結束再加入"});setTimeout(()=>c.close(),500);return}
-  if(Object.keys(B.players).length>=MAXP){bSend(c,{type:"deny",msg:"房間已滿"});setTimeout(()=>c.close(),500);return}
-  B.conns[c.peer]=c;B.players[c.peer]={name:cleanName(d.name),score:0,combo:0};lobbyPush();return}
+  const nm=cleanName(d.name);
+  if(onlineIds().length>=MAXP){bSend(c,{type:"deny",msg:"房間已滿"});setTimeout(()=>c.close(),500);return}
+  // 同一支手機（cid）或同名且已斷線 → 恢復原本的分數
+  const cid=String(d.cid||"").slice(0,12);
+  const oldId=Object.keys(B.players).find(id=>id!=="host"&&cid&&B.players[id].cid===cid)||Object.keys(B.players).find(id=>id!=="host"&&B.players[id].name===nm&&!B.players[id].online);
+  let p;if(oldId){p=B.players[oldId];delete B.players[oldId];const oc=B.conns[oldId];delete B.conns[oldId];try{oc&&oc.close()}catch(e){}p.online=true;if(B.qIds&&B.qIds.has(oldId)){B.qIds.delete(oldId)}}else{let name=nm,k=2;while(Object.values(B.players).some(x=>x.name===name&&x.online))name=nm+k++;p=newP(name)}
+  p.cid=cid;
+  B.conns[c.peer]=c;B.players[c.peer]=p;
+  if(B.phase==="lobby"||B.phase==="end"){if(B.phase==="end"){bSend(c,{type:"wait",msg:"這局剛結束，等房主按「再來一局」"});}else lobbyPush()}
+  else{bSend(c,{type:"wait",msg:oldId?"歡迎回來！分數已保留，下一首開始一起玩":"遊戲進行中，下一首開始加入",tv:B.tv,code:B.code});toast(p.name+(oldId?" 回來了":" 加入了"))}
+  return}
  if(!B.players[c.peer])return;
  if(d.type==="ready"&&d.i===B.i){B.ready.add(c.peer);checkReady()}
  if(d.type==="ans")hostAns(c.peer,d)}
 $("lStart").onclick=async()=>{if(!B||!B.host)return;unlock();
  B.phase="loading";broadcast({type:"loading"});
- const got=await pickSongs({need:10,nArt:9});
+ const got=await pickSongs({need:10,nArt:11});
  if(!got||got.qs.length<4){toast("找到的歌太少，請換個出題範圍");B.phase="lobby";lobbyPush();return}
- Object.values(B.players).forEach(p=>{p.score=0;p.combo=0});
- B.qs=got.qs;B.pool=got.pool;B.i=-1;B.ansMode=cfg.ans==="artist"&&new Set(got.pool.map(s=>s.artist)).size>=3?"artist":"choice";
- B.limit=cfg.time||20;B.lastBoard=board();hostNext()};
+ for(const id of Object.keys(B.players)){if(!B.players[id].online)delete B.players[id];else Object.assign(B.players[id],newP(B.players[id].name),{cid:B.players[id].cid})}
+ B.qs=got.qs;B.pool=got.pool;B.i=-1;B.rounds++;B.ansMode=cfg.ans==="artist"&&new Set(got.pool.map(s=>s.artist)).size>=3?"artist":"choice";
+ B.limit=cfg.time||20;B.lastBoard=board();B.cfgLabel=[(B.tv?"主持模式":"線上對戰"),DIFFS[cfg.diff][0],cfg.nopt+" 選 1",B.limit+" 秒",srcLabel()].join(" · ");hostNext()};
 function hostNext(){clearTimeout(B.nt);B.i++;if(B.i>=B.qs.length)return hostEnd();
  const s=B.qs[B.i],len=DIFFS[cfg.diff][1];const {items,right}=buildOpts(s,B.pool,B.ansMode,+cfg.nopt,DIFFS[cfg.diff][2]);
- Object.assign(B,{phase:"q",right,ans:{},ready:new Set(),went:false,revealed:false});
+ Object.assign(B,{phase:"q",right,ans:{},ready:new Set(),went:false,revealed:false,qIds:new Set(onlineIds())});
  const off=cfg.clip==="hook"?0:Math.random()*Math.max(0,27-len*4);
- const q={type:"q",i:B.i,n:B.qs.length,preview:B.tv?null:s.preview,off,len,opts:items,limit:B.limit,tv:B.tv,ans:B.ansMode};
+ const q={type:"q",i:B.i,n:B.qs.length,preview:B.tv?null:s.preview,off,len,opts:items,limit:B.limit,tv:B.tv,ans:B.ansMode,code:B.code};
  broadcast(q);localQ({...q,preview:s.preview});
  clearTimeout(B.rt);B.rt=setTimeout(hostGo,7000)}
-function checkReady(){if(B&&B.host&&B.phase==="q"&&!B.went&&B.ready.has("host")&&Object.keys(B.players).every(id=>B.ready.has(id)))hostGo()}
+const qOnline=()=>[...B.qIds].filter(id=>B.players[id]&&B.players[id].online);
+function checkReady(){if(B&&B.host&&B.phase==="q"&&!B.went&&B.ready.has("host")&&qOnline().every(id=>B.ready.has(id)))hostGo()}
 function hostGo(){if(!B||B.went)return;B.went=true;clearTimeout(B.rt);broadcast({type:"go",i:B.i});localGo();
  clearTimeout(B.et);B.et=setTimeout(hostReveal,(B.limit+2)*1000)}
-function hostAns(id,d){if(!B.went||B.revealed||d.i!==B.i||B.ans[id]||!B.players[id])return;
+function hostAns(id,d){if(!B.went||B.revealed||d.i!==B.i||B.ans[id]||!B.players[id]||!B.qIds.has(id))return;
  const lim=B.limit,t=clamp(+d.t||0,0,lim),ok=d.choice===B.right,p=B.players[id];let pts=0;
- if(ok){p.combo++;pts=Math.round((100+100*(lim-t)/lim)*Math.min(2,1+.1*(p.combo-1))*NOPTS[cfg.nopt])}else p.combo=0;
+ if(ok){p.combo++;p.maxc=Math.max(p.maxc,p.combo);p.right++;p.tsum+=t;pts=Math.round((100+100*(lim-t)/lim)*Math.min(2,1+.1*(p.combo-1))*NOPTS[cfg.nopt])}else p.combo=0;
  p.score+=pts;B.ans[id]={choice:String(d.choice).slice(0,80),ok,pts,t:+t.toFixed(1)};
- const m={type:"answered",count:Object.keys(B.ans).length,total:Object.keys(B.players).length};broadcast(m);localAnswered(m);checkAllAns()}
-function checkAllAns(){if(B.phase==="q"&&B.went&&!B.revealed&&Object.keys(B.players).length&&Object.keys(B.players).every(id=>B.ans[id])){clearTimeout(B.et);setTimeout(hostReveal,500)}}
+ const m={type:"answered",count:Object.keys(B.ans).length,total:qOnline().length};broadcast(m);localAnswered(m);checkAllAns()}
+function checkAllAns(){if(B.phase==="q"&&B.went&&!B.revealed&&qOnline().length&&qOnline().every(id=>B.ans[id])){clearTimeout(B.et);setTimeout(hostReveal,500)}}
 function hostReveal(){if(!B||B.revealed)return;B.revealed=true;B.phase="reveal";clearTimeout(B.et);
  Object.keys(B.players).forEach(id=>{if(!B.ans[id])B.players[id].combo=0});
  const s=B.qs[B.i];
  const m={type:"reveal",i:B.i,last:B.i+1>=B.qs.length,right:B.right,song:{title:s.title,artist:s.artist,art:s.art,year:s.year,url:s.url},picks:B.ans,board:board()};
  broadcast(m);localReveal(m);
  clearTimeout(B.nt);B.nt=setTimeout(()=>{if(B&&B.phase==="reveal"){audio.pause();hostNext()}},10000)}
-function hostEnd(){B.phase="end";const m={type:"end",board:board()};broadcast(m);localEnd(m)}
-$("eAgain").onclick=()=>{if(B&&B.host){Object.values(B.players).forEach(p=>{p.score=0;p.combo=0});B.phase="lobby";lobbyPush()}};
+function hostEnd(){B.phase="end";const m={type:"end",board:board(),n:B.qs.length,cfg:B.cfgLabel,songs:B.qs.map(s=>({title:s.title,artist:s.artist,art:s.art,year:s.year,url:s.url,preview:s.preview}))};broadcast(m);localEnd(m)}
+$("eAgain").onclick=()=>{if(B&&B.host){for(const id of Object.keys(B.players)){if(!B.players[id].online)delete B.players[id];else Object.assign(B.players[id],newP(B.players[id].name),{cid:B.players[id].cid})}B.phase="lobby";lobbyPush()}};
 
 /* ---- 參加者 ---- */
-async function joinRoom(code){
- myName();unlock();show("loading");$("loadTxt").textContent="連線中…";$("loadBar").style.width="40%";
+async function joinRoom(code,retry=0){
+ myName();unlock();show("loading");$("loadTxt").textContent=retry?`重新連線中…（第 ${retry} 次）`:"連線中…";$("loadBar").style.width="40%";
  try{await loadPeer()}catch(e){show("home");renderHome();toast("無法載入連線元件，請檢查網路");return}
  const p=new Peer();let ok=false;
- const fail=msg=>{if(ok)return;ok=true;try{p.destroy()}catch(e){}B=null;show("home");renderHome();toast(msg)};
+ const fail=(msg,final)=>{if(ok)return;ok=true;try{p.destroy()}catch(e){}B=null;if(!final&&retry&&retry<3)return setTimeout(()=>joinRoom(code,retry+1),1500);show("home");renderHome();toast(msg)};
  const t=setTimeout(()=>fail("連線逾時，請確認房號，或改用行動網路試試"),15000);
- p.on("error",e=>{clearTimeout(t);if(e.type==="peer-unavailable")fail("找不到這個房號");else if(!B)fail("連線失敗，請再試一次");else toast("連線不穩")});
+ p.on("error",e=>{clearTimeout(t);if(e.type==="peer-unavailable"){cfg.lastRoom="";save();fail(retry?"房間已經關閉了":"找不到這個房號，房主可能已關閉房間",true)}else if(!B)fail("連線失敗，請再試一次");else toast("連線不穩")});
+ p.on("disconnected",()=>{try{if(!p.destroyed)p.reconnect()}catch(e){}});
  p.on("open",()=>{const c=p.connect(PEER_PREFIX+code,{reliable:true});
-  c.on("open",()=>{clearTimeout(t);ok=true;G=null;pendingRoom="";B={host:false,code,peer:p,conn:c,me:p.id,phase:"lobby",tv:false};c.send({type:"hello",name:myName()});$("loadTxt").textContent="等待房主…"});
+  c.on("open",()=>{clearTimeout(t);ok=true;G=null;pendingRoom="";cfg.lastRoom=code;save();B={host:false,code,peer:p,conn:c,me:p.id,phase:"lobby",tv:false};c.send({type:"hello",name:myName(),cid:myCid()});$("loadTxt").textContent="等待房主…"});
   c.on("data",guestMsg);
-  c.on("close",()=>{if(B&&!B.leaving){toast("與房主的連線中斷");leaveRoom()}})})}
+  c.on("close",()=>{if(B&&B.conn===c&&!B.leaving){const code=B.code;clearInterval(btick);audio.pause();B.leaving=true;try{B.peer.destroy()}catch(e){}B=null;BQ=null;toast("連線中斷，自動重新連線…");joinRoom(code,1)}})})}
 function guestMsg(d){if(!B||!d||typeof d!=="object")return;
  if(d.type==="lobby"){B.tv=!!d.tv;renderLobby(d.players)}
+ else if(d.type==="wait"){B.tv=!!d.tv;show("loading");$("loadTxt").textContent=d.msg;$("loadBar").style.width="80%"}
  else if(d.type==="deny"){toast(d.msg);leaveRoom()}
  else if(d.type==="loading"){show("loading");$("loadTxt").textContent="房主正在挑歌…";$("loadBar").style.width="60%"}
- else if(d.type==="q"){B.phase="q";localQ(d)}
+ else if(d.type==="q"){B.phase="q";B.tv=!!d.tv;localQ(d)}
  else if(d.type==="go"&&BQ&&d.i===BQ.q.i)localGo();
  else if(d.type==="answered")localAnswered(d);
  else if(d.type==="reveal")localReveal(d);
  else if(d.type==="end")localEnd(d);
- else if(d.type==="closed"){toast("房主已關閉房間");leaveRoom()}}
+ else if(d.type==="closed"){toast("房主已關閉房間");cfg.lastRoom="";save();leaveRoom()}}
 function leaveRoom(){if(!B)return;B.leaving=true;clearInterval(btick);audio.pause();
  if(B.host){broadcast({type:"closed"});[B.rt,B.et,B.nt].forEach(clearTimeout)}
  const p=B.peer;B=null;BQ=null;setTimeout(()=>{try{p.destroy()}catch(e){}},300);
  history.replaceState(null,"",location.pathname);document.body.classList.remove("tv");show("home");renderHome()}
-$("lLeave").onclick=()=>leaveRoom();$("eLeave").onclick=()=>leaveRoom();
+$("lLeave").onclick=()=>leaveRoom();
+$("eLeave").onclick=async()=>{if(B&&B.host&&!(await dialog("關閉房間？","關閉後這個房號就不能再用了，大家要重新加入新房間。","關閉","取消")))return;leaveRoom()};
 
 /* ---- 對戰答題畫面（房主、參加者共用） ---- */
 const amPlayer=()=>!!(B&&(B.host?B.players.host:true));
@@ -955,7 +1056,7 @@ function localQ(q){BQ={q,t0:0,mine:null,ready:false,revealed:false};clearInterva
  $("status").textContent="等待所有人準備好…";$("typing").hidden=true;$("opts").hidden=false;
  $("opts").className="opts n"+q.opts.length;
  $("opts").innerHTML=q.opts.map((t,i)=>`<button data-t="${esc(t)}" disabled><span class="k">${i+1}</span>${esc(t)}</button>`).join("");
- if(tvHost){$("tvCnt").textContent="0 / "+Object.keys(B.players).length;renderTvBoard(B.lastBoard||board());tvQr()}
+ if(tvHost){$("tvCnt").textContent="0 / "+qOnline().length;renderTvBoard(B.lastBoard||board());tvQr()}
  audio.pause();clipEnd=0;
  const ready=()=>{if(BQ.ready||!B)return;BQ.ready=true;if(B.host){B.ready.add("host");checkReady()}else bSend(B.conn,{type:"ready",i:q.i})};
  if(hasAudio()&&q.preview)loadSrc(q.preview).then(ready);else ready()}
@@ -982,14 +1083,27 @@ function localReveal(m){if(!BQ)return;BQ.revealed=true;clearInterval(btick);B.la
  $("score").textContent=me?me.score:"";$("status").textContent="";
  const s=m.song;
  $("reveal").innerHTML=`<div class="rev">${amPlayer()?`<div class="v ${mine&&mine.ok?"ok":"no"}">${mine?mine.ok?`答對了 · +${mine.pts} · ${mine.t} 秒`:"答錯了":"沒有作答"}</div>`:""}<div class="t">《${esc(s.title)}》</div><div class="m">${esc(s.artist)}${s.year?" · "+s.year:""}</div></div>
- <ul class="mini">${m.board.map((p,i)=>{const a=m.picks[p.id];return `<li><span class="rk">${i+1}</span><span class="nm">${esc(p.name)}${p.id===B.me?'<span class="me">你</span>':""}<span class="pk">${a?(a.ok?"✓ ":"✗ ")+esc(a.choice)+(a.ok?" · "+a.t+" 秒":""):"— 未作答"}</span></span>${a&&a.ok?`<span class="gain">+${a.pts}</span>`:""}<b>${p.score}</b></li>`}).join("")}</ul>`;
+ <ul class="mini">${m.board.map((p,i)=>{const a=m.picks[p.id];return `<li><span class="rk">${i+1}</span><span class="nm">${esc(p.name)}${p.id===B.me?'<span class="me">你</span>':""}${p.online===false?'<span class="off">離線</span>':""}<span class="pk">${a?(a.ok?"✓ ":"✗ ")+esc(a.choice)+(a.ok?" · "+a.t+" 秒":""):"— 未作答"}</span></span>${a&&a.ok?`<span class="gain">+${a.pts}</span>`:""}<b>${p.score}</b></li>`}).join("")}</ul>`;
  $("nextWrap").innerHTML=B.host?`<button class="next" id="bnext">${m.last?"看最終排名":"下一首 →"}</button>`:`<p class="note" style="text-align:center">等待房主進入下一首…</p>`;
  if(B.host){$("bnext").onclick=()=>{clearTimeout(B.nt);audio.pause();hostNext()};if(B.tv)renderTvBoard(m.board)}
  if(hasAudio())playFull(BQ.q.preview,BQ.q.off)}
-function localEnd(m){clearInterval(btick);audio.pause();BQ=null;B.lastBoard=null;show("bend");if(B.host&&B.tv)document.body.classList.add("tv");
- const w=m.board[0];$("eWin").textContent=w?`🏆 ${w.name}`:"";
- $("eList").innerHTML=m.board.map((p,i)=>`<li><span class="rk">${i+1}</span><span class="nm">${esc(p.name)}${p.id===B.me?'<span class="me">你</span>':""}</span><b>${p.score}</b></li>`).join("");
- $("eAgain").hidden=!B.host;$("eHint").hidden=B.host;$("eLeave").textContent=B.host?"關閉房間":"離開房間"}
+let endSongs=[];
+function localEnd(m){clearInterval(btick);audio.pause();BQ=null;B.lastBoard=null;B.phase="end";show("bend");if(B.host&&B.tv)document.body.classList.add("tv");
+ const bd=m.board,n=m.n||10,w=bd[0];endSongs=m.songs||[];B.endMsg=m;
+ $("eCfg").textContent=m.cfg||"好友對戰";$("eCfg").hidden=!m.cfg;
+ $("eWin").textContent=w?`🏆 ${w.name} 獲勝！`:"";
+ const pod=[bd[1],bd[0],bd[2]];
+ $("ePod").innerHTML=pod.map((p,k)=>{const place=[2,1,3][k];return p?`<div class="pod p${place}">${place===1?'<div class="cr">👑</div>':""}<div class="nm">${esc(p.name)}</div><div class="sc">${p.score}</div><div class="blk">${place}</div></div>`:"<div></div>"}).join("");
+ const fastest=bd.filter(p=>p.avg!=null).sort((a,b)=>a.avg-b.avg)[0],comb=bd.slice().sort((a,b)=>b.maxc-a.maxc)[0],acc=bd.slice().sort((a,b)=>b.right-a.right)[0];
+ $("eAw").innerHTML=[["⚡","最快手",fastest,fastest?`平均 ${fastest.avg} 秒`:""],["🔥","連擊王",comb&&comb.maxc?comb:null,comb?`${comb.maxc} 連擊`:""],["🎯","神準",acc&&acc.right?acc:null,acc?`答對 ${acc.right}/${n}`:""]].map(([e,t,p,v])=>`<div class="aw"><div class="e">${e}</div><small>${t}</small><b>${p?esc(p.name):"—"}</b><span>${p?v:""}</span></div>`).join("");
+ const mi=bd.findIndex(p=>p.id===B.me),me=bd[mi];
+ $("eMine").innerHTML=me?`<div class="myres"><div class="r">#${mi+1}</div><div><b>你的成績：${me.score} 分</b><small>答對 ${me.right}/${n} · 最高 ${me.maxc} 連擊 · ${me.avg!=null?"平均 "+me.avg+" 秒":"沒有答對的題目"}</small></div></div>`:"";
+ $("eList").innerHTML=bd.map((p,i)=>`<li><span class="rk">${i+1}</span><span class="nm">${esc(p.name)}${p.id===B.me?'<span class="me">你</span>':""}${p.online===false?'<span class="off">離線</span>':""}<span class="det">答對 ${p.right}/${n} · ${p.maxc} 連擊${p.avg!=null?" · 平均 "+p.avg+" 秒":""}</span></span><b>${p.score}</b></li>`).join("");
+ $("eSongs").innerHTML=endSongs.map((s,i)=>`<li>${s.art?`<img src="${esc(s.art)}" alt="" loading="lazy">`:'<img alt="">'}<div class="t"><b>${esc(s.title)}</b><small>${esc(s.artist)}${s.year?" · "+s.year:""}${s.url?` · <a href="${esc(s.url)}" target="_blank" rel="noopener">Apple Music ↗</a>`:""}</small></div><button class="pl" data-i="${i}" aria-label="重聽 ${esc(s.title)}">▶</button></li>`).join("");
+ $("eAgain").hidden=!B.host;$("eHint").hidden=B.host;$("eLeave").textContent=B.host?"關閉房間":"離開房間";
+ if(w&&w.id===B.me)setTimeout(()=>SFX.combo(),300)}
+$("eSongs").onclick=e=>{const b=e.target.closest(".pl");if(!b)return;const s=endSongs[+b.dataset.i];if(!s||!s.preview)return;if(audio.src===s.preview&&!audio.paused){audio.pause();b.textContent="▶";return}document.querySelectorAll("#eSongs .pl").forEach(x=>x.textContent="▶");b.textContent="❚❚";playFull(s.preview,0)};
+$("eShare").onclick=()=>{const m=B&&B.endMsg;if(!m)return;const md=["🥇","🥈","🥉"];shareText(`🎵 聽歌秒猜 · 好友對戰結果\n${m.board.map((p,i)=>`${md[i]||(i+1)+"."} ${p.name} ${p.score} 分（答對 ${p.right}/${m.n}）`).join("\n")}`,location.origin+location.pathname)};
 
 $("start").onclick=start;
 readURL();renderHome();setVol(cfg.vol);
