@@ -139,7 +139,7 @@ details.more>summary span{color:var(--soft);font-size:13px;text-align:end}
   <div role="radiogroup" aria-label="玩法" id="modes"></div>
 
   <div id="srcWrap">
-    <h2 class="st"><i>2</i>出題範圍 · 可複選</h2>
+    <h2 class="st"><i>2</i><span id="srcH">出題範圍 · 可複選</span></h2>
     <div class="tabs" role="tablist" id="srcTabs"></div>
     <div id="srcPane"></div>
     <p class="srcline" id="srcLine"></p>
@@ -768,6 +768,7 @@ function modeExtra(k,unlocked,lvDone){
  </div>`;
  return ""}
 function renderSrc(){
+ $("srcH").textContent=cfg.src==="chart"?"出題範圍 · 選一個榜":"出題範圍 · 可複選";
  $("srcTabs").innerHTML=[["lang","依語言"],["theme","依主題"],["artist","依歌手"],["chart","排行榜"]].map(([k,t])=>`<button role="tab" aria-selected="${cfg.src===k}" data-k="${k}">${t}</button>`).join("");
  let h="";
  if(cfg.src==="lang")h=`<div class="chips" id="langChips">${Object.entries(LANGS).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${cfg.langs.includes(k)}">${cfg.langs.includes(k)?"✓":"＋"} ${v.name}<small data-cnt="lang:${k}"></small></button>`).join("")}</div>`;
