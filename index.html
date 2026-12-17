@@ -411,6 +411,7 @@ body.tv .qr canvas{width:220px;height:220px}
     <ul class="plist" id="lPlayers"></ul>
     <p class="note" id="lInfo"></p>
     <button class="next" id="lStart" hidden>開始對戰</button>
+    <button class="obtn" id="lEdit" hidden>修改出題設定</button>
     <button class="obtn" id="lLeave">離開房間</button>
   </div>
 </div>
@@ -443,8 +444,9 @@ body.tv .qr canvas{width:220px;height:220px}
     <ul class="plist" id="eList"></ul>
     <div class="lhead"><span>這局的歌 · 點 ▶ 重聽</span></div>
     <ul class="list" id="eSongs"></ul>
-    <p class="note" id="eHint">房主按「再來一局」後會自動回到大廳</p>
+    <p class="note" id="eHint">房主按「再來一局」或修改設定後，會自動回到大廳</p>
     <button class="next" id="eAgain" hidden>再來一局</button>
+    <button class="obtn" id="eEdit" hidden>修改設定再玩</button>
     <button class="obtn" id="eShare">分享排名</button>
     <button class="obtn" id="eLeave">離開房間</button>
   </div>
@@ -560,11 +562,11 @@ const cfg=Object.assign({},DEF,ls.get("sq-cfg",{}));
  cfg.time=+cfg.time;if(!TIMES.includes(cfg.time))cfg.time=20;
  cfg.y0=clamp(+cfg.y0||1985,YMIN,YMAX);cfg.y1=clamp(+cfg.y1||YMAX,cfg.y0,YMAX);
  cfg.level=clamp(Math.round(+cfg.level)||1,1,10);cfg.vol=clamp(+cfg.vol,0,100);if(isNaN(cfg.vol))cfg.vol=100;
- if(!["online","tv"].includes(cfg.btype))cfg.btype="online";cfg.sfx=cfg.sfx!==false;cfg.hostPlays=cfg.hostPlays!==false;cfg.nick=String(cfg.nick||"");cfg.lastRoom=String(cfg.lastRoom||"").slice(0,5);
+ if(!["online","tv"].includes(cfg.btype))cfg.btype="online";cfg.sfx=cfg.sfx!==false;cfg.hostPlays=cfg.hostPlays!==false;cfg.nick="";cfg.lastRoom=String(cfg.lastRoom||"").slice(0,5);
  delete cfg.pop})();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const save=()=>ls.set("sq-cfg",cfg);
+const save=()=>{const o=Object.assign({},cfg);delete o.nick;ls.set("sq-cfg",o)}; // 暱稱只留在這次開啟的頁面，不記住
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2400)}
 function today(){const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -745,7 +747,8 @@ const show=id=>{["home","loading","game","result","lobby","bend"].forEach(s=>$(s
 function bestOf(m){return ls.get("sq-best-"+m,null)}
 function renderHome(){
  const unlocked=ls.get("sq-level",1),daily=ls.get("sq-daily",{})[today()],lvDone=ls.get("sq-lvdone",[]);
- $("modes").innerHTML=MODES.map((m,i)=>{let tag="";const b=bestOf(m.k);
+ const room=B&&B.host;if(room)cfg.mode="battle";
+ $("modes").innerHTML=room?roomBox():MODES.map((m,i)=>{let tag="";const b=bestOf(m.k);
   if(m.k==="level")tag=`已解鎖第 ${unlocked} 關`;else if(m.k==="daily")tag=daily!=null?`今日 ${daily} 分`:"今天還沒玩";else if(b!=null&&m.k!=="battle")tag=`最佳 ${b}`;
   return `${i===0?'<div class="sub">一個人玩</div>':""}${m.k==="battle"?'<div class="sub">和朋友玩</div>':""}<button class="mode" role="radio" aria-checked="${cfg.mode===m.k}" data-k="${m.k}"><span class="n">0${i+1}</span><div><b>${m.t}</b><span>${m.d}</span></div>${tag?`<span class="tag">${tag}</span>`:""}</button>${cfg.mode===m.k?modeExtra(m.k,unlocked,lvDone):""}`}).join("");
  $("srcWrap").hidden=cfg.mode==="daily";
@@ -755,14 +758,20 @@ function renderHome(){
  renderSet();
  $("vol").value=cfg.vol;$("volv").textContent=cfg.vol+"%";$("sfxBtn").textContent="音效："+(cfg.sfx?"開":"關");
  const m=MODES.find(x=>x.k===cfg.mode);
- $("start").textContent=cfg.mode==="battle"?(cfg.btype==="tv"?"建立房間 · 主持模式":"建立房間 · 線上對戰"):`開始 · ${m.t}${cfg.mode==="level"?` 第 ${cfg.level} 關`:""}`;
+ $("start").textContent=room?`回到房間 ${B.code} · 套用設定`:cfg.mode==="battle"?(cfg.btype==="tv"?"建立房間 · 主持模式":"建立房間 · 線上對戰"):`開始 · ${m.t}${cfg.mode==="level"?` 第 ${cfg.level} 關`:""}`;
  save()}
+function roomBox(){const n=onlineIds().filter(id=>id!=="host").length;
+ return `<div class="box" id="roomBox" style="border-color:var(--gold)">
+  <div><b>${B.tv?"📺 主持模式":"📱 線上對戰"} · 房號 <span style="letter-spacing:.12em;color:var(--gold)">${esc(B.code)}</span></b></div>
+  <div style="font-size:14px;color:var(--soft)">房間還開著，${n?`${n} 位玩家在大廳等你`:"還沒有玩家"}。改好出題範圍、作答方式和難度後，按下方「回到房間」就會套用，不用換房號。</div>
+  ${B.tv?`<label style="display:flex;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" id="hostPlays" ${cfg.hostPlays?"checked":""} style="width:20px;height:20px;accent-color:var(--acc)"> 房主也一起作答計分</label>`:""}
+ </div>`}
 function modeExtra(k,unlocked,lvDone){
  if(k==="level")return `<div class="box"><div style="font-size:14px;color:var(--soft)">選擇關卡（目標分數：${LEVEL_TARGET(cfg.level)}）</div><div class="lvls" id="lvls">${Array.from({length:10},(_,i)=>i+1).map(L=>`<button data-l="${L}" aria-pressed="${cfg.level===L}" class="${lvDone.includes(L)?"done":""}" ${L>unlocked?"disabled":""} aria-label="第 ${L} 關">${L>unlocked?"🔒":L}</button>`).join("")}</div></div>`;
  if(k==="battle")return `<div class="box" id="battleBox">
   <div class="seg" id="btype"><button data-v="online" aria-pressed="${cfg.btype==="online"}"><b>📱 線上對戰</b><small>每個人手機都放歌</small></button><button data-v="tv" aria-pressed="${cfg.btype==="tv"}"><b>📺 主持模式</b><small>這台投到電視放歌</small></button></div>
   ${cfg.btype==="tv"?`<label style="display:flex;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" id="hostPlays" ${cfg.hostPlays?"checked":""} style="width:20px;height:20px;accent-color:var(--acc)"> 房主也一起作答計分</label>`:""}
-  <label>你的暱稱<input class="inp" id="nick" maxlength="12" placeholder="朋友會看到這個名字" value="${esc(cfg.nick)}"></label>
+  <label>你的暱稱<input class="inp" id="nick" maxlength="12" placeholder="朋友會看到這個名字" autocomplete="off" value="${esc(cfg.nick)}"></label>
   <div style="font-size:14px;color:var(--soft)">已經有房號？</div>
   <form class="row2" id="joinForm"><input class="inp" id="joinCode" maxlength="5" placeholder="輸入朋友的房號" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em" value="${esc(pendingRoom||cfg.lastRoom||"")}"><button class="btn">加入</button></form>
  </div>`;
@@ -815,7 +824,10 @@ $("modes").addEventListener("click",e=>{
  const b=e.target.closest("#btype [data-v]");if(b){cfg.btype=b.dataset.v;renderHome()}});
 $("modes").addEventListener("change",e=>{if(e.target.id==="hostPlays"){cfg.hostPlays=e.target.checked;save()}});
 $("modes").addEventListener("input",e=>{if(e.target.id==="nick"){cfg.nick=e.target.value;save()}});
-$("modes").addEventListener("submit",e=>{if(e.target.id!=="joinForm")return;e.preventDefault();const c=$("joinCode").value.trim().toUpperCase();if(c.length<4){toast("請輸入房號");return}joinRoom(c)});
+$("modes").addEventListener("submit",async e=>{if(e.target.id!=="joinForm")return;e.preventDefault();const c=$("joinCode").value.trim().toUpperCase();if(c.length<4){toast("請輸入房號");return}if(!cfg.nick.trim()&&!(await askNick(c)))return;joinRoom(c)});
+// 每次加入都重新問暱稱，不預填以前用過的名字
+async function askNick(code){const ok=await dialog(`加入房間 ${code}`,`<label style="display:grid;gap:6px;color:var(--soft);font-size:14px">你的暱稱<input class="inp" id="dlgNick" maxlength="12" placeholder="朋友會看到這個名字" autocomplete="off"></label>`,"加入","取消");
+ if(!ok)return false;cfg.nick=($("dlgNick").value||"").trim();return true}
 $("srcTabs").onclick=e=>{const b=e.target.closest("[data-k]");if(b){cfg.src=b.dataset.k;renderHome()}};
 let aqT=0;
 $("srcPane").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
@@ -865,7 +877,7 @@ $("shareSet").onclick=()=>shareText(`來挑戰這組猜歌題目！${srcLabel()}
 let G=null,tick=0;
 function baseLen(){const b=DIFFS[cfg.diff][1];if(!G)return b;if(G.mode==="survival")return Math.max(.8,b*Math.pow(.82,G.slv));if(G.mode==="level")return Math.max(.8,b*(1-.06*(G.level-1)));return b}
 async function start(){
- unlock();if(cfg.mode==="battle")return hostRoom();
+ unlock();if(B&&B.host)return backToRoom();if(cfg.mode==="battle")return hostRoom();
  if(cfg.ans==="type")loadS2T();
  const mode=cfg.mode,daily=mode==="daily";
  const got=await pickSongs({daily,need:daily?5:mode==="classic"?10:mode==="level"?5:80,nArt:mode==="survival"?16:11});
@@ -1040,10 +1052,16 @@ async function renderLobby(players){show("lobby");B.phase="lobby";if(B.host&&B.t
  $("lType").textContent=B.tv?"📺 主持模式 · 房號":"📱 線上對戰 · 房號";$("lCode").textContent=B.code;
  const on=players.filter(p=>p.online!==false);$("lCount").textContent=`（${on.length}）`;
  $("lPlayers").innerHTML=on.map(p=>`<li><span class="nm">${esc(p.name)}${p.id===B.me?'<span class="me">你</span>':""}${p.id==="host"?'<span class="me" style="color:var(--gold)">房主</span>':""}</span></li>`).join("")||`<li><span class="nm" style="color:var(--soft)">還沒有人加入</span></li>`;
- $("lStart").hidden=!B.host;$("lStart").disabled=on.length<(B.tv&&!cfg.hostPlays?1:2);
- $("lInfo").textContent=B.host?(on.length<2&&!(B.tv&&!cfg.hostPlays)?"用手機掃 QR code 或輸入房號加入，有人加入後就能開始":`出題：${srcLabel()} · ${DIFFS[cfg.diff][0]} · ${cfg.nopt} 選 1 · ${cfg.time||20} 秒 · 10 首`):(B.tv?"等待房主開始，歌會從大螢幕播放":"等待房主開始…");
+ $("lStart").hidden=!B.host;$("lEdit").hidden=!B.host;$("lStart").disabled=on.length<(B.tv&&!cfg.hostPlays?1:2);
+ $("lInfo").textContent=B.host?(on.length<2&&!(B.tv&&!cfg.hostPlays)?"用手機掃 QR code 或輸入房號加入，有人加入後就能開始":`出題：${srcLabel()} · ${DIFFS[cfg.diff][0]} · ${cfg.nopt} 選 1 · ${cfg.time||20} 秒 · 10 首`):(B.editing?"房主正在調整出題設定，請稍等…":B.tv?"等待房主開始，歌會從大螢幕播放":"等待房主開始…");
  if($("lQr").dataset.code!==B.code){$("lQr").dataset.code=B.code;$("lQr").innerHTML="";try{const q=await qrCanvas(inviteUrl(),220);const w=document.createElement("div");w.className="qr";w.appendChild(q);$("lQr").appendChild(w)}catch(e){}}}
-function lobbyPush(){const ps=board();if(B.phase==="lobby"){broadcast({type:"lobby",players:ps,code:B.code,tv:B.tv});renderLobby(ps)}}
+function lobbyPush(){const ps=board();if(B.phase==="lobby"){broadcast({type:"lobby",players:ps,code:B.code,tv:B.tv,editing:!!B.editing});if(B.editing){if(!$("home").hidden&&$("roomBox"))$("roomBox").outerHTML=roomBox()}else renderLobby(ps)}}
+// 房主在同一個房間修改出題設定（遊戲結束後或在大廳）
+function resetPlayers(){for(const id of Object.keys(B.players)){if(!B.players[id].online)delete B.players[id];else Object.assign(B.players[id],newP(B.players[id].name),{cid:B.players[id].cid})}}
+function editRoom(){if(!B||!B.host)return;if(B.phase==="end")resetPlayers();B.phase="lobby";B.editing=true;audio.pause();lobbyPush();show("home");renderHome()}
+function backToRoom(){if(!B||!B.host)return;if(!hasSrc()){toast("請先選擇出題範圍");return}
+ if(B.tv){if(cfg.hostPlays&&!B.players.host)B.players.host=newP(myName());else if(!cfg.hostPlays)delete B.players.host}
+ B.editing=false;B.phase="lobby";lobbyPush()}
 
 /* ---- 房主 ---- */
 async function hostRoom(){
@@ -1070,7 +1088,8 @@ function hostMsg(c,d){if(!B||!d||typeof d!=="object")return;
   // 同一支手機（cid）或同名且已斷線 → 恢復原本的分數
   const cid=String(d.cid||"").slice(0,12);
   const oldId=Object.keys(B.players).find(id=>id!=="host"&&cid&&B.players[id].cid===cid)||Object.keys(B.players).find(id=>id!=="host"&&B.players[id].name===nm&&!B.players[id].online);
-  let p;if(oldId){p=B.players[oldId];delete B.players[oldId];const oc=B.conns[oldId];delete B.conns[oldId];try{oc&&oc.close()}catch(e){}p.online=true;if(B.qIds&&B.qIds.has(oldId)){B.qIds.delete(oldId)}}else{let name=nm,k=2;while(Object.values(B.players).some(x=>x.name===name&&x.online))name=nm+k++;p=newP(name)}
+  let p;if(oldId){p=B.players[oldId];delete B.players[oldId];const oc=B.conns[oldId];delete B.conns[oldId];try{oc&&oc.close()}catch(e){}p.online=true;if(B.qIds&&B.qIds.has(oldId)){B.qIds.delete(oldId)}
+   let name=nm,k=2;while(Object.values(B.players).some(x=>x!==p&&x.name===name&&x.online))name=nm+k++;p.name=name}else{let name=nm,k=2;while(Object.values(B.players).some(x=>x.name===name&&x.online))name=nm+k++;p=newP(name)}
   p.cid=cid;
   B.conns[c.peer]=c;B.players[c.peer]=p;
   if(B.phase==="lobby"||B.phase==="end"){if(B.phase==="end"){bSend(c,{type:"wait",msg:"這局剛結束，等房主按「再來一局」"});}else lobbyPush()}
@@ -1083,7 +1102,7 @@ $("lStart").onclick=async()=>{if(!B||!B.host)return;unlock();
  B.phase="loading";broadcast({type:"loading"});
  const got=await pickSongs({need:10,nArt:11});
  if(!got||got.qs.length<4){toast("找到的歌太少，請換個出題範圍");B.phase="lobby";lobbyPush();return}
- for(const id of Object.keys(B.players)){if(!B.players[id].online)delete B.players[id];else Object.assign(B.players[id],newP(B.players[id].name),{cid:B.players[id].cid})}
+ resetPlayers();
  B.qs=got.qs;B.pool=got.pool;B.i=-1;B.rounds++;B.ansMode=cfg.ans==="artist"&&new Set(got.pool.map(s=>s.artist)).size>=3?"artist":"choice";
  B.limit=cfg.time||20;B.lastBoard=board();B.cfgLabel=[(B.tv?"主持模式":"線上對戰"),DIFFS[cfg.diff][0],cfg.nopt+" 選 1",B.limit+" 秒",srcLabel()].join(" · ");hostNext()};
 function hostNext(){clearTimeout(B.nt);B.i++;if(B.i>=B.qs.length)return hostEnd();
@@ -1110,7 +1129,8 @@ function hostReveal(){if(!B||B.revealed)return;B.revealed=true;B.phase="reveal";
  broadcast(m);localReveal(m);
  clearTimeout(B.nt);B.nt=setTimeout(()=>{if(B&&B.phase==="reveal"){audio.pause();hostNext()}},10000)}
 function hostEnd(){B.phase="end";const m={type:"end",board:board(),n:B.qs.length,cfg:B.cfgLabel,songs:B.qs.map(s=>({title:s.title,artist:s.artist,art:s.art,year:s.year,url:s.url,preview:s.preview}))};broadcast(m);localEnd(m)}
-$("eAgain").onclick=()=>{if(B&&B.host){for(const id of Object.keys(B.players)){if(!B.players[id].online)delete B.players[id];else Object.assign(B.players[id],newP(B.players[id].name),{cid:B.players[id].cid})}B.phase="lobby";lobbyPush()}};
+$("eAgain").onclick=()=>{if(B&&B.host){resetPlayers();B.phase="lobby";lobbyPush()}};
+$("eEdit").onclick=()=>editRoom();$("lEdit").onclick=()=>editRoom();
 
 /* ---- 參加者 ---- */
 async function joinRoom(code,retry=0){
@@ -1126,7 +1146,7 @@ async function joinRoom(code,retry=0){
   c.on("data",guestMsg);
   c.on("close",()=>{if(B&&B.conn===c&&!B.leaving){const code=B.code;clearInterval(btick);audio.pause();B.leaving=true;try{B.peer.destroy()}catch(e){}B=null;BQ=null;toast("連線中斷，自動重新連線…");joinRoom(code,1)}})})}
 function guestMsg(d){if(!B||!d||typeof d!=="object")return;
- if(d.type==="lobby"){B.tv=!!d.tv;renderLobby(d.players)}
+ if(d.type==="lobby"){B.tv=!!d.tv;B.editing=!!d.editing;renderLobby(d.players)}
  else if(d.type==="wait"){B.tv=!!d.tv;show("loading");$("loadTxt").textContent=d.msg;$("loadBar").style.width="80%"}
  else if(d.type==="deny"){toast(d.msg);leaveRoom()}
  else if(d.type==="loading"){show("loading");$("loadTxt").textContent="房主正在挑歌…";$("loadBar").style.width="60%"}
@@ -1138,6 +1158,7 @@ function guestMsg(d){if(!B||!d||typeof d!=="object")return;
  else if(d.type==="closed"){toast("房主已關閉房間");cfg.lastRoom="";save();leaveRoom()}}
 function leaveRoom(){if(!B)return;B.leaving=true;clearInterval(btick);audio.pause();
  if(B.host){broadcast({type:"closed"});[B.rt,B.et,B.nt].forEach(clearTimeout)}
+ if(!B.host)cfg.nick="";
  const p=B.peer;B=null;BQ=null;setTimeout(()=>{try{p.destroy()}catch(e){}},300);
  history.replaceState(null,"",location.pathname);document.body.classList.remove("tv");show("home");renderHome()}
 $("lLeave").onclick=()=>leaveRoom();
@@ -1202,7 +1223,7 @@ function localEnd(m){clearInterval(btick);audio.pause();BQ=null;B.lastBoard=null
  $("eSongs").innerHTML=endSongs.map((s,i)=>{const a=my[i];const mk=!pl?"":!a||a.none?`<span class="okmk n" aria-label="未作答">–</span>`:`<span class="okmk ${a.ok?"":"x"}" aria-label="${a.ok?"答對":"答錯"}">${a.ok?"✓":"✗"}</span>`;
   const sub=!pl||!a?"":a.none?`<span class="why" style="color:var(--soft)">沒有作答</span>`:a.ok?`<span class="ok2">答對 +${a.pts} · ${a.t} 秒</span>`:`<span class="why">你的答案：${esc(a.choice)}</span>`;
   return `<li class="${a&&!a.ok&&!a.none?"bad":""}">${mk}${s.art?`<img src="${esc(s.art)}" alt="" loading="lazy">`:'<img alt="">'}<div class="t"><b>${esc(s.title)}</b><small>${esc(s.artist)}${s.year?" · "+s.year:""}${s.url?` · <a href="${esc(s.url)}" target="_blank" rel="noopener">Apple Music ↗</a>`:""}</small>${sub}</div><button class="pl" data-i="${i}" aria-label="重聽 ${esc(s.title)}">▶</button></li>`}).join("");
- $("eAgain").hidden=!B.host;$("eHint").hidden=B.host;$("eLeave").textContent=B.host?"關閉房間":"離開房間";
+ $("eAgain").hidden=!B.host;$("eEdit").hidden=!B.host;$("eHint").hidden=B.host;$("eLeave").textContent=B.host?"關閉房間":"離開房間";
  if(w&&w.id===B.me)setTimeout(()=>SFX.combo(),300)}
 $("eSongs").onclick=e=>{const b=e.target.closest(".pl");if(!b)return;const s=endSongs[+b.dataset.i];if(!s||!s.preview)return;if(audio.src===s.preview&&!audio.paused){audio.pause();b.textContent="▶";return}document.querySelectorAll("#eSongs .pl").forEach(x=>x.textContent="▶");b.textContent="❚❚";playFull(s.preview,0)};
 $("eShare").onclick=()=>{const m=B&&B.endMsg;if(!m)return;const md=["🥇","🥈","🥉"];shareText(`🎵 聽歌秒猜 · 好友對戰結果\n${m.board.map((p,i)=>`${md[i]||(i+1)+"."} ${p.name} ${p.score} 分（答對 ${p.right}/${m.n}）`).join("\n")}`,location.origin+location.pathname)};
@@ -1213,8 +1234,7 @@ readURL();renderHome();setVol(cfg.vol);
 ["pointerdown","touchend","keydown"].forEach(ev=>document.addEventListener(ev,()=>unlock(),{once:true,passive:true}));
 // 掃 QR code／點邀請連結：自動加入房間
 if(pendingRoom)(async()=>{const code=pendingRoom;
- if(!cfg.nick.trim()){const ok=await dialog(`加入房間 ${code}`,`<label style="display:grid;gap:6px;color:var(--soft);font-size:14px">你的暱稱<input class="inp" id="dlgNick" maxlength="12" placeholder="朋友會看到這個名字" autocomplete="nickname"></label>`,"加入","取消");
-  if(!ok)return;const v=($("dlgNick").value||"").trim();if(v){cfg.nick=v;save()}}
+ if(!(await askNick(code)))return;
  unlock();joinRoom(code)})();
 }
 </script>
