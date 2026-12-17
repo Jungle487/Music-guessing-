@@ -1188,12 +1188,13 @@ function hostAns(id,d){if(!B.went||B.revealed||d.i!==B.i||B.ans[id]||!B.players[
  p.score+=pts;B.ans[id]={choice:String(d.choice).slice(0,80),ok,pts,t:+t.toFixed(1)};
  const m={type:"answered",count:Object.keys(B.ans).length,total:qOnline().length};broadcast(m);localAnswered(m);checkAllAns()}
 function checkAllAns(){if(B.phase==="q"&&B.went&&!B.revealed&&qOnline().length&&qOnline().every(id=>B.ans[id])){clearTimeout(B.et);setTimeout(hostReveal,500)}}
+const REVEAL_S=10; // 揭曉後放歌幾秒，接著自動進下一首（沒有人能手動換）
 function hostReveal(){if(!B||B.revealed)return;B.revealed=true;B.phase="reveal";clearTimeout(B.et);
  Object.keys(B.players).forEach(id=>{if(!B.ans[id])B.players[id].combo=0});
  const s=B.qs[B.i];
- const m={type:"reveal",i:B.i,last:B.i+1>=B.qs.length,right:B.right,song:{title:s.title,artist:s.artist,art:s.art,year:s.year,url:s.url},picks:B.ans,board:board()};
+ const m={type:"reveal",i:B.i,last:B.i+1>=B.qs.length,next:REVEAL_S,right:B.right,song:{title:s.title,artist:s.artist,art:s.art,year:s.year,url:s.url},picks:B.ans,board:board()};
  broadcast(m);localReveal(m);
- clearTimeout(B.nt);B.nt=setTimeout(()=>{if(B&&B.phase==="reveal"){audio.pause();hostNext()}},10000)}
+ clearTimeout(B.nt);B.nt=setTimeout(()=>{if(B&&B.phase==="reveal"){audio.pause();hostNext()}},REVEAL_S*1000)}
 function hostEnd(){B.phase="end";const m={type:"end",board:board(),n:B.qs.length,cfg:B.cfgLabel,songs:B.qs.map(s=>({title:s.title,artist:s.artist,art:s.art,year:s.year,url:s.url,preview:s.preview}))};broadcast(m);localEnd(m)}
 $("eAgain").onclick=()=>{if(B&&B.host){resetPlayers();B.phase="lobby";lobbyPush()}};
 $("eEdit").onclick=()=>editRoom();$("lEdit").onclick=()=>editRoom();
@@ -1270,8 +1271,10 @@ function localReveal(m){if(!BQ)return;BQ.revealed=true;clearInterval(btick);B.la
  const s=m.song;
  $("reveal").innerHTML=`<div class="rev">${amPlayer()?`<div class="v ${mine&&mine.ok?"ok":"no"}">${mine?mine.ok?`答對了 · +${mine.pts}${m.last?` · 最後一題 ×${FINAL_X}`:""} · ${mine.t} 秒`:"答錯了":"沒有作答"}</div>`:""}<div class="t">《${esc(s.title)}》</div><div class="m">${esc(s.artist)}${s.year?" · "+s.year:""}</div></div>
  <ul class="mini">${m.board.map((p,i)=>{const a=m.picks[p.id];return `<li><span class="rk">${i+1}</span><span class="nm">${esc(p.name)}${p.id===B.me?'<span class="me">你</span>':""}${p.online===false?'<span class="off">離線</span>':""}<span class="pk">${a?(a.ok?"✓ ":"✗ ")+esc(a.choice)+(a.ok?" · "+a.t+" 秒":""):"— 未作答"}</span></span>${a&&a.ok?`<span class="gain">+${a.pts}</span>`:""}<b>${p.score}</b></li>`}).join("")}</ul>`;
- $("nextWrap").innerHTML=B.host?`<button class="next" id="bnext">${m.last?"看最終排名":"下一首 →"}</button>`:`<p class="note" style="text-align:center">等待房主進入下一首…</p>`;
- if(B.host){$("bnext").onclick=()=>{clearTimeout(B.nt);audio.pause();hostNext()};if(B.tv)renderTvBoard(m.board)}
+ // 自動倒數進下一首，房主和玩家都不用按
+ const nx=+m.next||10,t1=performance.now()+nx*1000,cd=()=>{const el=$("bcount");if(!el)return;const left=Math.max(0,Math.ceil((t1-performance.now())/1000));el.textContent=m.last?`${left} 秒後公布最終排名`:`下一首 ${left} 秒後開始`};
+ $("nextWrap").innerHTML=`<p class="note" id="bcount" style="text-align:center;font-size:15px;color:var(--gold)"></p>`;cd();btick=setInterval(cd,250);
+ if(B.host&&B.tv)renderTvBoard(m.board);
  if(hasAudio())playFull(BQ.q.preview,BQ.q.off)}
 let endSongs=[];
 function localEnd(m){clearInterval(btick);audio.pause();BQ=null;B.lastBoard=null;B.phase="end";show("bend");if(B.host&&B.tv)document.body.classList.add("tv");
