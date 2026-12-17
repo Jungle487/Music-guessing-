@@ -1,0 +1,35 @@
+# 每天從 Apple Music 抓各地區「最多人播放」歌曲榜，存成 charts/xx.json 給網站的「排行榜」出題用
+name: 更新排行榜
+on:
+  schedule:
+    - cron: "20 1,13 * * *"   # 台灣時間每天 9:20 和 21:20
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/charts.yml]
+permissions:
+  contents: write
+jobs:
+  charts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 抓排行榜
+        run: |
+          mkdir -p charts
+          for cc in tw us jp kr; do
+            if curl -fsSL --retry 3 "https://rss.applemarketingtools.com/api/v2/$cc/music/most-played/100/songs.json" -o "/tmp/$cc.json"; then
+              jq '{updated: .feed.updated, title: .feed.title, songs: [.feed.results[] | {id, name, artistName}]}' "/tmp/$cc.json" > "charts/$cc.json.tmp" \
+                && [ "$(jq '.songs | length' "charts/$cc.json.tmp")" -gt 0 ] && mv "charts/$cc.json.tmp" "charts/$cc.json"
+              rm -f "charts/$cc.json.tmp"
+            else
+              echo "讀不到 $cc 排行榜"
+            fi
+          done
+          ls -l charts
+      - name: 存回 repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add charts
+          if git diff --cached --quiet; then echo "沒有變動"; else git commit -m "更新排行榜資料" && git push; fi
