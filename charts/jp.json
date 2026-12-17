@@ -1,5 +1,5 @@
 {
-  "updated": "Thu, 17 Dec 2026 03:22:19 +0000",
+  "updated": "Thu, 17 Dec 2026 18:30:24 +0000",
   "title": "トップソング",
   "songs": [
     {
@@ -43,14 +43,14 @@
       "artistName": "back number"
     },
     {
-      "id": "1451566361",
-      "name": "ヒロイン",
-      "artistName": "back number"
-    },
-    {
       "id": "1739088799",
       "name": "ライラック",
       "artistName": "Mrs. GREEN APPLE"
+    },
+    {
+      "id": "1451566361",
+      "name": "ヒロイン",
+      "artistName": "back number"
     },
     {
       "id": "1451570480",
@@ -73,24 +73,29 @@
       "artistName": "back number"
     },
     {
-      "id": "1869537742",
-      "name": "爆裂愛してる",
-      "artistName": "M!LK"
-    },
-    {
       "id": "1837658529",
       "name": "IRIS OUT",
       "artistName": "米津玄師"
     },
     {
-      "id": "1456063581",
-      "name": "HAPPY BIRTHDAY",
-      "artistName": "back number"
+      "id": "1869537742",
+      "name": "爆裂愛してる",
+      "artistName": "M!LK"
     },
     {
       "id": "6824399888",
       "name": "ザッツ!超常",
       "artistName": "M!LK"
+    },
+    {
+      "id": "913803072",
+      "name": "Love Options",
+      "artistName": "BESTie"
+    },
+    {
+      "id": "1456063581",
+      "name": "HAPPY BIRTHDAY",
+      "artistName": "back number"
     },
     {
       "id": "1808852932",
@@ -103,14 +108,14 @@
       "artistName": "back number"
     },
     {
-      "id": "913803072",
-      "name": "Love Options",
-      "artistName": "BESTie"
-    },
-    {
       "id": "6843905102",
       "name": "春が灯り - When Spring Glows",
       "artistName": "米津玄師"
+    },
+    {
+      "id": "585972803",
+      "name": "All I Want for Christmas Is You",
+      "artistName": "マライア・キャリー"
     },
     {
       "id": "1867354081",
@@ -123,19 +128,9 @@
       "artistName": "Mrs. GREEN APPLE"
     },
     {
-      "id": "585972803",
-      "name": "All I Want for Christmas Is You",
-      "artistName": "マライア・キャリー"
-    },
-    {
       "id": "1892738152",
       "name": "BPM (feat. KREVA)",
       "artistName": "Kvi Baba"
-    },
-    {
-      "id": "1821849522",
-      "name": "Blue Jeans",
-      "artistName": "HANA"
     },
     {
       "id": "1408505419",
@@ -143,9 +138,9 @@
       "artistName": "Mrs. GREEN APPLE"
     },
     {
-      "id": "1648108988",
-      "name": "Subtitle",
-      "artistName": "Official髭男dism"
+      "id": "1821849522",
+      "name": "Blue Jeans",
+      "artistName": "HANA"
     },
     {
       "id": "1579439168",
@@ -153,14 +148,19 @@
       "artistName": "back number"
     },
     {
-      "id": "1446781787",
-      "name": "マリーゴールド",
-      "artistName": "あいみょん"
+      "id": "1648108988",
+      "name": "Subtitle",
+      "artistName": "Official髭男dism"
     },
     {
       "id": "1300670407",
       "name": "クリスマス・イブ",
       "artistName": "山下達郎"
+    },
+    {
+      "id": "1446781787",
+      "name": "マリーゴールド",
+      "artistName": "あいみょん"
     },
     {
       "id": "6785734870",
@@ -173,11 +173,6 @@
       "artistName": "Mrs. GREEN APPLE"
     },
     {
-      "id": "6799944400",
-      "name": "運命さがし",
-      "artistName": "マカロニえんぴつ"
-    },
-    {
       "id": "1790599512",
       "name": "ダーリン",
       "artistName": "Mrs. GREEN APPLE"
@@ -188,24 +183,19 @@
       "artistName": "HANA"
     },
     {
-      "id": "1794066813",
-      "name": "とくべチュ、して",
-      "artistName": "=LOVE"
-    },
-    {
-      "id": "6792630529",
-      "name": "恋、はじめました。",
-      "artistName": "=LOVE"
-    },
-    {
       "id": "1681600508",
       "name": "ケセラセラ",
       "artistName": "Mrs. GREEN APPLE"
     },
     {
-      "id": "1394013614",
-      "name": "115万キロのフィルム",
-      "artistName": "Official髭男dism"
+      "id": "6799944400",
+      "name": "運命さがし",
+      "artistName": "マカロニえんぴつ"
+    },
+    {
+      "id": "1794066813",
+      "name": "とくべチュ、して",
+      "artistName": "=LOVE"
     },
     {
       "id": "1445145789",
@@ -213,14 +203,19 @@
       "artistName": "Mrs. GREEN APPLE"
     },
     {
-      "id": "1733130377",
-      "name": "満ちてゆく",
-      "artistName": "藤井 風"
+      "id": "6792630529",
+      "name": "恋、はじめました。",
+      "artistName": "=LOVE"
     },
     {
-      "id": "1440763358",
-      "name": "First Love (Remastered 2014)",
-      "artistName": "宇多田ヒカル"
+      "id": "1394013614",
+      "name": "115万キロのフィルム",
+      "artistName": "Official髭男dism"
+    },
+    {
+      "id": "1408505264",
+      "name": "青と夏",
+      "artistName": "Mrs. GREEN APPLE"
     },
     {
       "id": "1807959956",
@@ -228,9 +223,19 @@
       "artistName": "BE:FIRST"
     },
     {
-      "id": "1408505264",
-      "name": "青と夏",
-      "artistName": "Mrs. GREEN APPLE"
+      "id": "1083421429",
+      "name": "白い恋人達",
+      "artistName": "桑田佳祐"
+    },
+    {
+      "id": "1440763358",
+      "name": "First Love (Remastered 2014)",
+      "artistName": "宇多田ヒカル"
+    },
+    {
+      "id": "1733130377",
+      "name": "満ちてゆく",
+      "artistName": "藤井 風"
     },
     {
       "id": "1860538548",
@@ -243,44 +248,9 @@
       "artistName": "M!LK"
     },
     {
-      "id": "1440763351",
-      "name": "Automatic (Remastered 2014)",
-      "artistName": "宇多田ヒカル"
-    },
-    {
-      "id": "1083421429",
-      "name": "白い恋人達",
-      "artistName": "桑田佳祐"
-    },
-    {
       "id": "1879525016",
       "name": "Five",
       "artistName": "嵐"
-    },
-    {
-      "id": "1459216694",
-      "name": "Pretender",
-      "artistName": "Official髭男dism"
-    },
-    {
-      "id": "1451567084",
-      "name": "わたがし",
-      "artistName": "back number"
-    },
-    {
-      "id": "604748203",
-      "name": "夜の踊り子",
-      "artistName": "サカナクション"
-    },
-    {
-      "id": "6811888323",
-      "name": "うららか",
-      "artistName": "Da-iCE"
-    },
-    {
-      "id": "1706832137",
-      "name": "怪獣の花唄",
-      "artistName": "Vaundy"
     },
     {
       "id": "200763298",
@@ -288,29 +258,39 @@
       "artistName": "BoA"
     },
     {
+      "id": "6811888323",
+      "name": "うららか",
+      "artistName": "Da-iCE"
+    },
+    {
+      "id": "1440763351",
+      "name": "Automatic (Remastered 2014)",
+      "artistName": "宇多田ヒカル"
+    },
+    {
+      "id": "1459216694",
+      "name": "Pretender",
+      "artistName": "Official髭男dism"
+    },
+    {
+      "id": "604748203",
+      "name": "夜の踊り子",
+      "artistName": "サカナクション"
+    },
+    {
       "id": "1884257489",
       "name": "Bad Girl",
       "artistName": "HANA"
     },
     {
-      "id": "6792947886",
-      "name": "I Got Your Back",
-      "artistName": "ILLIT & HANA"
+      "id": "1706832137",
+      "name": "怪獣の花唄",
+      "artistName": "Vaundy"
     },
     {
-      "id": "1838917139",
-      "name": "Wherever you are",
-      "artistName": "ONE OK ROCK"
-    },
-    {
-      "id": "1648411352",
-      "name": "アイラブユー",
+      "id": "1451567084",
+      "name": "わたがし",
       "artistName": "back number"
-    },
-    {
-      "id": "6822658971",
-      "name": "Slidin",
-      "artistName": "HANA"
     },
     {
       "id": "6826982162",
@@ -318,9 +298,14 @@
       "artistName": "BE:FIRST"
     },
     {
-      "id": "1691229801",
-      "name": "Magic",
-      "artistName": "Mrs. GREEN APPLE"
+      "id": "6792947886",
+      "name": "I Got Your Back",
+      "artistName": "ILLIT & HANA"
+    },
+    {
+      "id": "6822658971",
+      "name": "Slidin",
+      "artistName": "HANA"
     },
     {
       "id": "1535412388",
@@ -328,19 +313,19 @@
       "artistName": "SEKAI NO OWARI"
     },
     {
-      "id": "1736730541",
-      "name": "Magnetic",
-      "artistName": "ILLIT"
+      "id": "1838917139",
+      "name": "Wherever you are",
+      "artistName": "ONE OK ROCK"
     },
     {
-      "id": "1564752145",
-      "name": "きらり",
-      "artistName": "藤井 風"
+      "id": "1691229801",
+      "name": "Magic",
+      "artistName": "Mrs. GREEN APPLE"
     },
     {
-      "id": "6834199103",
-      "name": "エバーグリーン",
-      "artistName": "Official髭男dism"
+      "id": "1648411352",
+      "name": "アイラブユー",
+      "artistName": "back number"
     },
     {
       "id": "1538265741",
@@ -348,14 +333,19 @@
       "artistName": "米津玄師"
     },
     {
-      "id": "6835789167",
-      "name": "GiiiRIP",
-      "artistName": "BIGBANG"
+      "id": "6774039202",
+      "name": "烏 - Raven",
+      "artistName": "米津玄師"
     },
     {
-      "id": "1451567585",
-      "name": "日曜日",
-      "artistName": "back number"
+      "id": "1736730541",
+      "name": "Magnetic",
+      "artistName": "ILLIT"
+    },
+    {
+      "id": "6834199103",
+      "name": "エバーグリーン",
+      "artistName": "Official髭男dism"
     },
     {
       "id": "1623304209",
@@ -363,24 +353,14 @@
       "artistName": "Mrs. GREEN APPLE"
     },
     {
+      "id": "1564752145",
+      "name": "きらり",
+      "artistName": "藤井 風"
+    },
+    {
       "id": "1795905600",
       "name": "怪獣",
       "artistName": "サカナクション"
-    },
-    {
-      "id": "6774039202",
-      "name": "烏 - Raven",
-      "artistName": "米津玄師"
-    },
-    {
-      "id": "1534620183",
-      "name": "ドライフラワー",
-      "artistName": "優里"
-    },
-    {
-      "id": "1793026654",
-      "name": "Almond Chocolate",
-      "artistName": "ILLIT"
     },
     {
       "id": "6793888335",
@@ -393,39 +373,34 @@
       "artistName": "Mrs. GREEN APPLE"
     },
     {
-      "id": "6820428730",
-      "name": "NEON",
-      "artistName": "A2O & A2O LITE"
-    },
-    {
       "id": "1840081736",
       "name": "JANE DOE",
       "artistName": "米津玄師 & 宇多田ヒカル"
     },
     {
-      "id": "1566811795",
-      "name": "怪盗",
-      "artistName": "back number"
+      "id": "1534620183",
+      "name": "ドライフラワー",
+      "artistName": "優里"
     },
     {
-      "id": "1445118460",
-      "name": "声をきかせて",
+      "id": "6835789167",
+      "name": "GiiiRIP",
       "artistName": "BIGBANG"
     },
     {
-      "id": "1490256995",
-      "name": "夜に駆ける",
-      "artistName": "YOASOBI"
+      "id": "6820428730",
+      "name": "NEON",
+      "artistName": "A2O & A2O LITE"
     },
     {
-      "id": "6803798494",
-      "name": "時空超えてユニバース",
-      "artistName": "M!LK"
+      "id": "1451567585",
+      "name": "日曜日",
+      "artistName": "back number"
     },
     {
-      "id": "1468137287",
-      "name": "Never Grow Up",
-      "artistName": "ちゃんみな"
+      "id": "1793026654",
+      "name": "Almond Chocolate",
+      "artistName": "ILLIT"
     },
     {
       "id": "1444319982",
@@ -433,14 +408,34 @@
       "artistName": "アリアナ・グランデ"
     },
     {
+      "id": "1566811795",
+      "name": "怪盗",
+      "artistName": "back number"
+    },
+    {
+      "id": "6803798494",
+      "name": "時空超えてユニバース",
+      "artistName": "M!LK"
+    },
+    {
+      "id": "1490256995",
+      "name": "夜に駆ける",
+      "artistName": "YOASOBI"
+    },
+    {
+      "id": "1445118460",
+      "name": "声をきかせて",
+      "artistName": "BIGBANG"
+    },
+    {
+      "id": "1468137287",
+      "name": "Never Grow Up",
+      "artistName": "ちゃんみな"
+    },
+    {
       "id": "1808822211",
       "name": "Tiger",
       "artistName": "HANA"
-    },
-    {
-      "id": "1479397583",
-      "name": "イエスタデイ",
-      "artistName": "Official髭男dism"
     },
     {
       "id": "1841344390",
@@ -453,6 +448,16 @@
       "artistName": "Mrs. GREEN APPLE"
     },
     {
+      "id": "1479397583",
+      "name": "イエスタデイ",
+      "artistName": "Official髭男dism"
+    },
+    {
+      "id": "1860453512",
+      "name": "どうしてもどうしても",
+      "artistName": "back number"
+    },
+    {
       "id": "1468137516",
       "name": "SAD SONG",
       "artistName": "ちゃんみな"
@@ -461,11 +466,6 @@
       "id": "1518845612",
       "name": "スパークル",
       "artistName": "RADWIMPS"
-    },
-    {
-      "id": "1537404923",
-      "name": "SAYONARAベイベー",
-      "artistName": "加藤 ミリヤ"
     },
     {
       "id": "6808173126",
@@ -478,9 +478,9 @@
       "artistName": "YOASOBI"
     },
     {
-      "id": "1860453512",
-      "name": "どうしてもどうしても",
-      "artistName": "back number"
+      "id": "1537404923",
+      "name": "SAYONARAベイベー",
+      "artistName": "加藤 ミリヤ"
     },
     {
       "id": "1771366342",
@@ -493,13 +493,13 @@
       "artistName": "XG"
     },
     {
-      "id": "6843991874",
-      "name": "バディーズ",
+      "id": "6837295978",
+      "name": "Closer",
       "artistName": "SixTONES"
     },
     {
-      "id": "6837295978",
-      "name": "Closer",
+      "id": "6843991874",
+      "name": "バディーズ",
       "artistName": "SixTONES"
     }
   ]
