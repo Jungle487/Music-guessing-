@@ -1,5 +1,5 @@
 {
-  "updated": "Wed, 23 Dec 2026 07:22:57 +0000",
+  "updated": "Wed, 23 Dec 2026 19:38:36 +0000",
   "title": "인기곡",
   "songs": [
     {
@@ -8,14 +8,14 @@
       "artistName": "베스티"
     },
     {
-      "id": "6841269754",
-      "name": "Love is Blind",
-      "artistName": "코드 쿤스트 & 정국"
-    },
-    {
       "id": "6818511627",
       "name": "체포하겠어",
       "artistName": "아일릿"
+    },
+    {
+      "id": "6841269754",
+      "name": "Love is Blind",
+      "artistName": "코드 쿤스트 & 정국"
     },
     {
       "id": "6820428730",
@@ -48,14 +48,14 @@
       "artistName": "팀"
     },
     {
-      "id": "1892954841",
-      "name": "Heavy Serenade",
-      "artistName": "NMIXX"
-    },
-    {
       "id": "1887671067",
       "name": "REDRED",
       "artistName": "코르티스"
+    },
+    {
+      "id": "1892954841",
+      "name": "Heavy Serenade",
+      "artistName": "NMIXX"
     },
     {
       "id": "585972803",
@@ -68,9 +68,9 @@
       "artistName": "Hearts2Hearts"
     },
     {
-      "id": "1242155573",
-      "name": "한시 오분 (1:05)",
-      "artistName": "검정치마"
+      "id": "1764485170",
+      "name": "LOVE ATTACK",
+      "artistName": "리센느"
     },
     {
       "id": "6828335411",
@@ -78,24 +78,9 @@
       "artistName": "리센느"
     },
     {
-      "id": "1751254745",
-      "name": "사랑은 왜 해",
-      "artistName": "최정철"
-    },
-    {
-      "id": "6844928168",
-      "name": "NO FUCKERY (feat. Young B & ARAHEUN)",
-      "artistName": "식케이 & 릴 모쉬핏"
-    },
-    {
-      "id": "6841269752",
-      "name": "Prankstar",
-      "artistName": "코드 쿤스트 & DPR IAN"
-    },
-    {
-      "id": "1764485170",
-      "name": "LOVE ATTACK",
-      "artistName": "리센느"
+      "id": "1242155573",
+      "name": "한시 오분 (1:05)",
+      "artistName": "검정치마"
     },
     {
       "id": "1887194026",
@@ -103,14 +88,34 @@
       "artistName": "아일릿"
     },
     {
+      "id": "6841269752",
+      "name": "Prankstar",
+      "artistName": "코드 쿤스트 & DPR IAN"
+    },
+    {
       "id": "202117984",
       "name": "Last Christmas (Single Version)",
       "artistName": "Wham!"
     },
     {
+      "id": "6844928168",
+      "name": "NO FUCKERY (feat. Young B & ARAHEUN)",
+      "artistName": "식케이 & 릴 모쉬핏"
+    },
+    {
+      "id": "1751254745",
+      "name": "사랑은 왜 해",
+      "artistName": "최정철"
+    },
+    {
       "id": "942517540",
       "name": "하지하지마",
       "artistName": "GOT7"
+    },
+    {
+      "id": "6770401926",
+      "name": "BAD",
+      "artistName": "에이티즈"
     },
     {
       "id": "6822679368",
@@ -123,39 +128,14 @@
       "artistName": "진영"
     },
     {
-      "id": "6770401926",
-      "name": "BAD",
-      "artistName": "에이티즈"
-    },
-    {
-      "id": "1717383449",
-      "name": "생각을 멈추다 보면",
-      "artistName": "최유리"
-    },
-    {
       "id": "6815062086",
       "name": "Angel Bite",
       "artistName": "투모로우바이투게더"
     },
     {
-      "id": "1316404636",
-      "name": "Antifreeze",
-      "artistName": "검정치마"
-    },
-    {
-      "id": "1345295576",
-      "name": "눈사람",
-      "artistName": "정승환"
-    },
-    {
-      "id": "1733432325",
-      "name": "영원은 그렇듯",
-      "artistName": "리도어"
-    },
-    {
-      "id": "6838484084",
-      "name": "The End Of The World (From “Avengers: Doomsday”)",
-      "artistName": "SIENNA SPIRO"
+      "id": "1717383449",
+      "name": "생각을 멈추다 보면",
+      "artistName": "최유리"
     },
     {
       "id": "6779521286",
@@ -168,49 +148,14 @@
       "artistName": "튜이드"
     },
     {
-      "id": "1868617347",
-      "name": "404 (New Era)",
-      "artistName": "키키"
-    },
-    {
-      "id": "854908536",
-      "name": "첫 눈",
-      "artistName": "EXO"
-    },
-    {
-      "id": "1770274550",
-      "name": "사랑으로",
-      "artistName": "wave to earth"
-    },
-    {
-      "id": "1734500896",
-      "name": "Magnetic",
-      "artistName": "아일릿"
-    },
-    {
-      "id": "1242155576",
-      "name": "EVERYTHING",
+      "id": "1316404636",
+      "name": "Antifreeze",
       "artistName": "검정치마"
     },
     {
-      "id": "1543850904",
-      "name": "거리에서",
-      "artistName": "성시경"
-    },
-    {
-      "id": "1893599773",
-      "name": "LEMONADE",
-      "artistName": "aespa"
-    },
-    {
-      "id": "1598537212",
-      "name": "눈이 오잖아(feat. 헤이즈)",
-      "artistName": "이무진"
-    },
-    {
-      "id": "1453379466",
-      "name": "Rose (feat. Skinny Brown & Homeboy)",
-      "artistName": "양홍원"
+      "id": "6838484084",
+      "name": "The End Of The World (From “Avengers: Doomsday”)",
+      "artistName": "SIENNA SPIRO"
     },
     {
       "id": "1537216368",
@@ -218,9 +163,29 @@
       "artistName": "Kelly Clarkson"
     },
     {
-      "id": "1703196825",
-      "name": "사랑하게 될 거야",
-      "artistName": "한로로"
+      "id": "854908536",
+      "name": "첫 눈",
+      "artistName": "EXO"
+    },
+    {
+      "id": "1868617347",
+      "name": "404 (New Era)",
+      "artistName": "키키"
+    },
+    {
+      "id": "1345295576",
+      "name": "눈사람",
+      "artistName": "정승환"
+    },
+    {
+      "id": "1734500896",
+      "name": "Magnetic",
+      "artistName": "아일릿"
+    },
+    {
+      "id": "1893599773",
+      "name": "LEMONADE",
+      "artistName": "aespa"
     },
     {
       "id": "1444319982",
@@ -228,54 +193,34 @@
       "artistName": "Ariana Grande"
     },
     {
-      "id": "669854831",
-      "name": "It's Beginning To Look a Lot Like Christmas",
+      "id": "1831874211",
+      "name": "It's Beginning to Look a Lot like Christmas",
       "artistName": "Michael Bublé"
     },
     {
-      "id": "1702123117",
-      "name": "거리에서 (feat. ASH ISLAND)",
-      "artistName": "릴러말즈"
+      "id": "1733432325",
+      "name": "영원은 그렇듯",
+      "artistName": "리도어"
     },
     {
-      "id": "1744448416",
-      "name": "How Sweet",
-      "artistName": "뉴진스"
+      "id": "1598537212",
+      "name": "눈이 오잖아(feat. 헤이즈)",
+      "artistName": "이무진"
     },
     {
-      "id": "6820422075",
-      "name": "Looks Can Kill",
-      "artistName": "아이브"
+      "id": "1543850904",
+      "name": "거리에서",
+      "artistName": "성시경"
     },
     {
-      "id": "1451566361",
-      "name": "Heroine",
-      "artistName": "백 넘버"
+      "id": "1453379466",
+      "name": "Rose (feat. Skinny Brown & Homeboy)",
+      "artistName": "양홍원"
     },
     {
-      "id": "6844928174",
-      "name": "OK OK OK (feat. ZICO)",
-      "artistName": "식케이 & 릴 모쉬핏"
-    },
-    {
-      "id": "1635469851",
-      "name": "Hype Boy",
-      "artistName": "뉴진스"
-    },
-    {
-      "id": "6805367598",
-      "name": "노스탈지아",
-      "artistName": "BIG Naughty"
-    },
-    {
-      "id": "1613687889",
-      "name": "입춘",
-      "artistName": "한로로"
-    },
-    {
-      "id": "1772644601",
-      "name": "Whiplash",
-      "artistName": "aespa"
+      "id": "1242155576",
+      "name": "EVERYTHING",
+      "artistName": "검정치마"
     },
     {
       "id": "1358462132",
@@ -283,19 +228,59 @@
       "artistName": "Bobby Helms"
     },
     {
-      "id": "1828393595",
-      "name": "0+0",
+      "id": "1770274550",
+      "name": "사랑으로",
+      "artistName": "wave to earth"
+    },
+    {
+      "id": "6820422075",
+      "name": "Looks Can Kill",
+      "artistName": "아이브"
+    },
+    {
+      "id": "1744448416",
+      "name": "How Sweet",
+      "artistName": "뉴진스"
+    },
+    {
+      "id": "1703196825",
+      "name": "사랑하게 될 거야",
       "artistName": "한로로"
     },
     {
-      "id": "1806264606",
-      "name": "yours",
-      "artistName": "데이먼스 이어"
+      "id": "1702123117",
+      "name": "거리에서 (feat. ASH ISLAND)",
+      "artistName": "릴러말즈"
+    },
+    {
+      "id": "1635469851",
+      "name": "Hype Boy",
+      "artistName": "뉴진스"
+    },
+    {
+      "id": "6844928174",
+      "name": "OK OK OK (feat. ZICO)",
+      "artistName": "식케이 & 릴 모쉬핏"
+    },
+    {
+      "id": "1772644601",
+      "name": "Whiplash",
+      "artistName": "aespa"
     },
     {
       "id": "6797774239",
       "name": "Pop Off Pop Off",
       "artistName": "키키"
+    },
+    {
+      "id": "6805367598",
+      "name": "노스탈지아",
+      "artistName": "BIG Naughty"
+    },
+    {
+      "id": "1451566361",
+      "name": "Heroine",
+      "artistName": "백 넘버"
     },
     {
       "id": "1841828520",
@@ -313,24 +298,14 @@
       "artistName": "리센느"
     },
     {
-      "id": "1461449324",
-      "name": "사랑합니다...",
-      "artistName": "팀"
+      "id": "1828393595",
+      "name": "0+0",
+      "artistName": "한로로"
     },
     {
-      "id": "1569920439",
-      "name": "And July (feat. DEAN & dj friz)",
-      "artistName": "헤이즈"
-    },
-    {
-      "id": "1622167332",
-      "name": "Vancouver",
-      "artistName": "BIG Naughty"
-    },
-    {
-      "id": "1577892512",
-      "name": "Flying High With U",
-      "artistName": "빈첸"
+      "id": "1613687889",
+      "name": "입춘",
+      "artistName": "한로로"
     },
     {
       "id": "1567326688",
@@ -338,9 +313,9 @@
       "artistName": "aespa"
     },
     {
-      "id": "1783280225",
-      "name": "toxic till the end",
-      "artistName": "로제"
+      "id": "1569920439",
+      "name": "And July (feat. DEAN & dj friz)",
+      "artistName": "헤이즈"
     },
     {
       "id": "1817427565",
@@ -348,44 +323,9 @@
       "artistName": "아일릿"
     },
     {
-      "id": "1734501146",
-      "name": "Lucky Girl Syndrome",
-      "artistName": "아일릿"
-    },
-    {
-      "id": "6841269755",
-      "name": "Kaylee",
-      "artistName": "코드 쿤스트 & DIMO REX"
-    },
-    {
-      "id": "1692738275",
-      "name": "It's You (feat. NO:EL)",
-      "artistName": "한요한"
-    },
-    {
-      "id": "1610108181",
-      "name": "Love Love Love (feat. 융진)",
-      "artistName": "에픽하이"
-    },
-    {
-      "id": "1859904050",
-      "name": "그녀가 웃잖아",
-      "artistName": "김형중"
-    },
-    {
-      "id": "1573192803",
-      "name": "사계",
-      "artistName": "양홍원"
-    },
-    {
-      "id": "1819694546",
-      "name": "STYLE",
-      "artistName": "Hearts2Hearts"
-    },
-    {
-      "id": "1747314948",
-      "name": "Antifreeze",
-      "artistName": "백예린"
+      "id": "1622167332",
+      "name": "Vancouver",
+      "artistName": "BIG Naughty"
     },
     {
       "id": "1440098017",
@@ -393,19 +333,69 @@
       "artistName": "Sia"
     },
     {
+      "id": "1806264606",
+      "name": "yours",
+      "artistName": "데이먼스 이어"
+    },
+    {
+      "id": "1461449324",
+      "name": "사랑합니다...",
+      "artistName": "팀"
+    },
+    {
+      "id": "1734501146",
+      "name": "Lucky Girl Syndrome",
+      "artistName": "아일릿"
+    },
+    {
+      "id": "1783280225",
+      "name": "toxic till the end",
+      "artistName": "로제"
+    },
+    {
+      "id": "1610108181",
+      "name": "Love Love Love (feat. 융진)",
+      "artistName": "에픽하이"
+    },
+    {
+      "id": "1577892512",
+      "name": "Flying High With U",
+      "artistName": "빈첸"
+    },
+    {
+      "id": "1819694546",
+      "name": "STYLE",
+      "artistName": "Hearts2Hearts"
+    },
+    {
       "id": "6813395915",
       "name": "CRASH",
       "artistName": "ALLDAY PROJECT"
     },
     {
-      "id": "1738889871",
-      "name": "좋은 밤 좋은 꿈",
-      "artistName": "Nerd Connection"
+      "id": "6841269755",
+      "name": "Kaylee",
+      "artistName": "코드 쿤스트 & DIMO REX"
     },
     {
-      "id": "1702792482",
-      "name": "그대만 있다면 (영화 '여름날 우리')",
-      "artistName": "Nerd Connection"
+      "id": "6792884088",
+      "name": "Nicole Kidman",
+      "artistName": "ADÉLA"
+    },
+    {
+      "id": "1692738275",
+      "name": "It's You (feat. NO:EL)",
+      "artistName": "한요한"
+    },
+    {
+      "id": "1573192803",
+      "name": "사계",
+      "artistName": "양홍원"
+    },
+    {
+      "id": "1747314948",
+      "name": "Antifreeze",
+      "artistName": "백예린"
     },
     {
       "id": "1480802550",
@@ -413,9 +403,9 @@
       "artistName": "악뮤"
     },
     {
-      "id": "6792884088",
-      "name": "Nicole Kidman",
-      "artistName": "ADÉLA"
+      "id": "6763656876",
+      "name": "hate that i made you love me",
+      "artistName": "Ariana Grande"
     },
     {
       "id": "1608880079",
@@ -428,34 +418,14 @@
       "artistName": "Post Malone & Swae Lee"
     },
     {
-      "id": "6763656876",
-      "name": "hate that i made you love me",
-      "artistName": "Ariana Grande"
-    },
-    {
-      "id": "1661608702",
-      "name": "그대 작은 나의 세상이 되어",
-      "artistName": "카더가든"
-    },
-    {
-      "id": "345400888",
-      "name": "사랑은 봄비처럼...이별은 겨울비처럼",
-      "artistName": "임현정"
-    },
-    {
       "id": "6816814498",
       "name": "ICONIC HEART (Korean Version)",
       "artistName": "Hearts2Hearts"
     },
     {
-      "id": "1456103133",
-      "name": "주저하는 연인들을 위해",
-      "artistName": "잔나비"
-    },
-    {
-      "id": "1796402200",
-      "name": "The Chase",
-      "artistName": "Hearts2Hearts"
+      "id": "1859904050",
+      "name": "그녀가 웃잖아",
+      "artistName": "김형중"
     },
     {
       "id": "1886030615",
@@ -463,34 +433,19 @@
       "artistName": "나우아임영 & Royal 44"
     },
     {
-      "id": "892276877",
-      "name": "A",
-      "artistName": "GOT7"
+      "id": "1796402200",
+      "name": "The Chase",
+      "artistName": "Hearts2Hearts"
     },
     {
-      "id": "1657231962",
-      "name": "Ditto",
-      "artistName": "뉴진스"
+      "id": "1440830243",
+      "name": "Let It Snow! Let It Snow! Let It Snow!",
+      "artistName": "Dean Martin"
     },
     {
-      "id": "1659513445",
-      "name": "OMG",
-      "artistName": "뉴진스"
-    },
-    {
-      "id": "1781856632",
-      "name": "seasons",
-      "artistName": "wave to earth"
-    },
-    {
-      "id": "6841269756",
-      "name": "Eyes",
-      "artistName": "코드 쿤스트 & Crush"
-    },
-    {
-      "id": "6844353149",
-      "name": "우리가 만약",
-      "artistName": "권오선"
+      "id": "1661608702",
+      "name": "그대 작은 나의 세상이 되어",
+      "artistName": "카더가든"
     },
     {
       "id": "6826963821",
@@ -498,9 +453,54 @@
       "artistName": "UNCHILD"
     },
     {
+      "id": "892276877",
+      "name": "A",
+      "artistName": "GOT7"
+    },
+    {
+      "id": "1738889871",
+      "name": "좋은 밤 좋은 꿈",
+      "artistName": "Nerd Connection"
+    },
+    {
+      "id": "1702792482",
+      "name": "그대만 있다면 (영화 '여름날 우리')",
+      "artistName": "Nerd Connection"
+    },
+    {
+      "id": "1657231962",
+      "name": "Ditto",
+      "artistName": "뉴진스"
+    },
+    {
+      "id": "345400888",
+      "name": "사랑은 봄비처럼...이별은 겨울비처럼",
+      "artistName": "임현정"
+    },
+    {
+      "id": "1456103133",
+      "name": "주저하는 연인들을 위해",
+      "artistName": "잔나비"
+    },
+    {
+      "id": "1659513445",
+      "name": "OMG",
+      "artistName": "뉴진스"
+    },
+    {
+      "id": "6807315057",
+      "name": "Moonride",
+      "artistName": "Hearts2Hearts"
+    },
+    {
       "id": "1780254692",
       "name": "Skrr (feat. 지젤)",
       "artistName": "김하온"
+    },
+    {
+      "id": "6841269756",
+      "name": "Eyes",
+      "artistName": "코드 쿤스트 & Crush"
     }
   ]
 }
