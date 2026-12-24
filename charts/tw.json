@@ -1,5 +1,5 @@
 {
-  "updated": "Thu, 24 Dec 2026 07:30:34 +0000",
+  "updated": "Thu, 24 Dec 2026 19:35:18 +0000",
   "title": "熱門歌曲",
   "songs": [
     {
@@ -23,6 +23,11 @@
       "artistName": "周杰倫"
     },
     {
+      "id": "585972803",
+      "name": "All I Want for Christmas Is You",
+      "artistName": "Mariah Carey"
+    },
+    {
       "id": "1118757873",
       "name": "不該 (with 張惠妹)",
       "artistName": "周杰倫"
@@ -33,14 +38,14 @@
       "artistName": "周杰倫"
     },
     {
-      "id": "1839368232",
-      "name": "太陽與地球",
-      "artistName": "盧廣仲"
-    },
-    {
       "id": "6770401926",
       "name": "BAD",
       "artistName": "ATEEZ"
+    },
+    {
+      "id": "1839368232",
+      "name": "太陽與地球",
+      "artistName": "盧廣仲"
     },
     {
       "id": "535824738",
@@ -53,9 +58,9 @@
       "artistName": "NMIXX"
     },
     {
-      "id": "255921025",
-      "name": "我不難過",
-      "artistName": "孫燕姿"
+      "id": "6818511627",
+      "name": "You’re Under Arrest",
+      "artistName": "ILLIT"
     },
     {
       "id": "1624001324",
@@ -68,19 +73,14 @@
       "artistName": "周杰倫"
     },
     {
-      "id": "6818511627",
-      "name": "You’re Under Arrest",
-      "artistName": "ILLIT"
-    },
-    {
       "id": "1868862384",
       "name": "SWIM",
       "artistName": "防彈少年團"
     },
     {
-      "id": "1692508528",
-      "name": "海嶼你",
-      "artistName": "馬也_Crabbit & Cole先生"
+      "id": "255921025",
+      "name": "我不難過",
+      "artistName": "孫燕姿"
     },
     {
       "id": "744963040",
@@ -93,14 +93,19 @@
       "artistName": "HWASA"
     },
     {
+      "id": "1692508528",
+      "name": "海嶼你",
+      "artistName": "馬也_Crabbit & Cole先生"
+    },
+    {
       "id": "1624000715",
       "name": "給我一首歌的時間",
       "artistName": "周杰倫"
     },
     {
-      "id": "585972803",
-      "name": "All I Want for Christmas Is You",
-      "artistName": "Mariah Carey"
+      "id": "1358462132",
+      "name": "Jingle Bell Rock",
+      "artistName": "Bobby Helms"
     },
     {
       "id": "1321295662",
@@ -108,14 +113,14 @@
       "artistName": "周興哲"
     },
     {
-      "id": "6841269754",
-      "name": "Love is Blind",
-      "artistName": "CODE KUNST & Jung Kook"
-    },
-    {
       "id": "1118757877",
       "name": "告白氣球",
       "artistName": "周杰倫"
+    },
+    {
+      "id": "6841269754",
+      "name": "Love is Blind",
+      "artistName": "CODE KUNST & Jung Kook"
     },
     {
       "id": "1443352465",
@@ -123,9 +128,9 @@
       "artistName": "陳奕迅"
     },
     {
-      "id": "905226305",
-      "name": "我懷念的",
-      "artistName": "孫燕姿"
+      "id": "1834199249",
+      "name": "連名帶姓",
+      "artistName": "張惠妹"
     },
     {
       "id": "1820264150",
@@ -133,14 +138,14 @@
       "artistName": "HUNTR/X, EJAE, AUDREY NUNA, REI AMI & KPop Demon Hunters Cast"
     },
     {
-      "id": "1834199249",
-      "name": "連名帶姓",
-      "artistName": "張惠妹"
-    },
-    {
       "id": "1462400556",
       "name": "慢冷",
       "artistName": "梁靜茹"
+    },
+    {
+      "id": "905226305",
+      "name": "我懷念的",
+      "artistName": "孫燕姿"
     },
     {
       "id": "1440650961",
@@ -148,24 +153,19 @@
       "artistName": "Justin Bieber"
     },
     {
-      "id": "1871400637",
-      "name": "不為誰而作的歌",
-      "artistName": "林俊傑"
-    },
-    {
       "id": "1887194026",
       "name": "It's Me",
       "artistName": "ILLIT"
     },
     {
+      "id": "1871400637",
+      "name": "不為誰而作的歌",
+      "artistName": "林俊傑"
+    },
+    {
       "id": "1875146815",
       "name": "RUDE!",
       "artistName": "Hearts2Hearts"
-    },
-    {
-      "id": "1579903651",
-      "name": "特別的人",
-      "artistName": "方大同"
     },
     {
       "id": "6763656876",
@@ -178,14 +178,14 @@
       "artistName": "宇宙人"
     },
     {
+      "id": "536009642",
+      "name": "夜曲",
+      "artistName": "周杰倫"
+    },
+    {
       "id": "1497822969",
       "name": "離開我的依賴",
       "artistName": "王艷薇"
-    },
-    {
-      "id": "6812635397",
-      "name": "要去什麼地方",
-      "artistName": "田馥甄"
     },
     {
       "id": "1861431711",
@@ -193,9 +193,9 @@
       "artistName": "A-Lin"
     },
     {
-      "id": "536009642",
-      "name": "夜曲",
-      "artistName": "周杰倫"
+      "id": "1579903651",
+      "name": "特別的人",
+      "artistName": "方大同"
     },
     {
       "id": "546243295",
@@ -203,14 +203,9 @@
       "artistName": "田馥甄"
     },
     {
-      "id": "1717034230",
-      "name": "唯一",
-      "artistName": "鄧紫棋"
-    },
-    {
-      "id": "298837675",
-      "name": "開始懂了",
-      "artistName": "孫燕姿"
+      "id": "6812635397",
+      "name": "要去什麼地方",
+      "artistName": "田馥甄"
     },
     {
       "id": "1893599773",
@@ -218,24 +213,14 @@
       "artistName": "aespa"
     },
     {
-      "id": "1757799717",
-      "name": "愛你但說不出口",
-      "artistName": "Karencici"
+      "id": "298837675",
+      "name": "開始懂了",
+      "artistName": "孫燕姿"
     },
     {
-      "id": "6839103265",
-      "name": "K21 Cypher: 饒舌歌",
-      "artistName": "蛋堡, 國蛋, Miss Ko 葛仲珊, 李英宏, Leo王, 春艷, 李權哲, PUZZLEMAN, DJ MR. GIN, 陳嫺靜, 趙翊帆 & 方品融"
-    },
-    {
-      "id": "1824122176",
-      "name": "若無你我欲去佗位",
-      "artistName": "黃奇斌"
-    },
-    {
-      "id": "1687085293",
-      "name": "摯友",
-      "artistName": "周興哲"
+      "id": "1717034230",
+      "name": "唯一",
+      "artistName": "鄧紫棋"
     },
     {
       "id": "1336404847",
@@ -243,9 +228,19 @@
       "artistName": "周杰倫"
     },
     {
-      "id": "1887671067",
-      "name": "REDRED",
-      "artistName": "CORTIS"
+      "id": "1757799717",
+      "name": "愛你但說不出口",
+      "artistName": "Karencici"
+    },
+    {
+      "id": "1687085293",
+      "name": "摯友",
+      "artistName": "周興哲"
+    },
+    {
+      "id": "1824122176",
+      "name": "若無你我欲去佗位",
+      "artistName": "黃奇斌"
     },
     {
       "id": "542922095",
@@ -253,39 +248,19 @@
       "artistName": "陳奕迅"
     },
     {
+      "id": "1887671067",
+      "name": "REDRED",
+      "artistName": "CORTIS"
+    },
+    {
       "id": "535739351",
       "name": "簡單愛",
       "artistName": "周杰倫"
     },
     {
-      "id": "6769327013",
-      "name": "玻璃",
-      "artistName": "Gareth.T"
-    },
-    {
-      "id": "1790602218",
-      "name": "跳樓機",
-      "artistName": "LBI利比"
-    },
-    {
-      "id": "1534005710",
-      "name": "無人知曉",
-      "artistName": "田馥甄"
-    },
-    {
-      "id": "1788007696",
-      "name": "可惜沒如果",
-      "artistName": "林俊傑"
-    },
-    {
-      "id": "1734500896",
-      "name": "Magnetic",
-      "artistName": "ILLIT"
-    },
-    {
-      "id": "1844793532",
-      "name": "左轉燈 (1000 Times+1) [feat. mac ova seas]",
-      "artistName": "派偉俊"
+      "id": "6839103265",
+      "name": "K21 Cypher: 饒舌歌",
+      "artistName": "蛋堡, 國蛋, Miss Ko 葛仲珊, 李英宏, Leo王, 春艷, 李權哲, PUZZLEMAN, DJ MR. GIN, 陳嫺靜, 趙翊帆 & 方品融"
     },
     {
       "id": "1772644601",
@@ -293,24 +268,24 @@
       "artistName": "aespa"
     },
     {
-      "id": "1616484709",
-      "name": "摯友",
-      "artistName": "A-Lin"
+      "id": "6769327013",
+      "name": "玻璃",
+      "artistName": "Gareth.T"
     },
     {
-      "id": "6829122414",
-      "name": "Hong Kong (feat. 王菲季候風)",
-      "artistName": "The Weeknd"
+      "id": "1734500896",
+      "name": "Magnetic",
+      "artistName": "ILLIT"
     },
     {
-      "id": "1358462132",
-      "name": "Jingle Bell Rock",
-      "artistName": "Bobby Helms"
+      "id": "1788007696",
+      "name": "可惜沒如果",
+      "artistName": "林俊傑"
     },
     {
-      "id": "1655821308",
-      "name": "對等關係 (feat. 張惠妹)",
-      "artistName": "李榮浩"
+      "id": "1790602218",
+      "name": "跳樓機",
+      "artistName": "LBI利比"
     },
     {
       "id": "1773452221",
@@ -318,24 +293,34 @@
       "artistName": "ROSÉ & Bruno Mars"
     },
     {
+      "id": "1837658529",
+      "name": "IRIS OUT",
+      "artistName": "米津玄師"
+    },
+    {
+      "id": "1616484709",
+      "name": "摯友",
+      "artistName": "A-Lin"
+    },
+    {
+      "id": "1844793532",
+      "name": "左轉燈 (1000 Times+1) [feat. mac ova seas]",
+      "artistName": "派偉俊"
+    },
+    {
+      "id": "1655821308",
+      "name": "對等關係 (feat. 張惠妹)",
+      "artistName": "李榮浩"
+    },
+    {
+      "id": "1444319982",
+      "name": "Santa Tell Me",
+      "artistName": "Ariana Grande"
+    },
+    {
       "id": "1694849138",
       "name": "修煉愛情",
       "artistName": "林俊傑"
-    },
-    {
-      "id": "1443352455",
-      "name": "淘汰",
-      "artistName": "陳奕迅"
-    },
-    {
-      "id": "1712228426",
-      "name": "離開的一路上",
-      "artistName": "理想混蛋"
-    },
-    {
-      "id": "6844465767",
-      "name": "後來的我們",
-      "artistName": "A-Lin"
     },
     {
       "id": "6793277028",
@@ -343,8 +328,43 @@
       "artistName": "JENNIE"
     },
     {
-      "id": "1837658529",
-      "name": "IRIS OUT",
+      "id": "1443352455",
+      "name": "淘汰",
+      "artistName": "陳奕迅"
+    },
+    {
+      "id": "1534005710",
+      "name": "無人知曉",
+      "artistName": "田馥甄"
+    },
+    {
+      "id": "1599172208",
+      "name": "Boy With Luv (feat. Halsey)",
+      "artistName": "防彈少年團"
+    },
+    {
+      "id": "6829122414",
+      "name": "Hong Kong (feat. 王菲季候風)",
+      "artistName": "The Weeknd"
+    },
+    {
+      "id": "1887246591",
+      "name": "那天下雨了",
+      "artistName": "周杰倫"
+    },
+    {
+      "id": "1712228426",
+      "name": "離開的一路上",
+      "artistName": "理想混蛋"
+    },
+    {
+      "id": "6822497774",
+      "name": "Housewife",
+      "artistName": "Tate McRae"
+    },
+    {
+      "id": "1538265741",
+      "name": "Lemon",
       "artistName": "米津玄師"
     },
     {
@@ -358,39 +378,9 @@
       "artistName": "防彈少年團"
     },
     {
-      "id": "6822497774",
-      "name": "Housewife",
-      "artistName": "Tate McRae"
-    },
-    {
-      "id": "1887246591",
-      "name": "那天下雨了",
-      "artistName": "周杰倫"
-    },
-    {
-      "id": "6812956004",
-      "name": "Birthday Wish",
-      "artistName": "NMIXX"
-    },
-    {
-      "id": "1480229675",
-      "name": "說好不哭",
-      "artistName": "周杰倫 & 五月天 阿信"
-    },
-    {
-      "id": "1538265741",
-      "name": "Lemon",
-      "artistName": "米津玄師"
-    },
-    {
-      "id": "1384259396",
-      "name": "不愛我就拉倒",
-      "artistName": "周杰倫"
-    },
-    {
-      "id": "6835774183",
-      "name": "燕子",
-      "artistName": "徐佳瑩"
+      "id": "6844465767",
+      "name": "後來的我們",
+      "artistName": "A-Lin"
     },
     {
       "id": "547173705",
@@ -398,13 +388,73 @@
       "artistName": "林宥嘉"
     },
     {
+      "id": "1384259396",
+      "name": "不愛我就拉倒",
+      "artistName": "周杰倫"
+    },
+    {
+      "id": "1480229675",
+      "name": "說好不哭",
+      "artistName": "周杰倫 & 五月天 阿信"
+    },
+    {
+      "id": "6812956004",
+      "name": "Birthday Wish",
+      "artistName": "NMIXX"
+    },
+    {
+      "id": "6775779188",
+      "name": "泡沫",
+      "artistName": "鄧紫棋"
+    },
+    {
+      "id": "1771105929",
+      "name": "toxic till the end",
+      "artistName": "ROSÉ"
+    },
+    {
+      "id": "1071506929",
+      "name": "她說",
+      "artistName": "林俊傑"
+    },
+    {
+      "id": "220365871",
+      "name": "愛愛愛",
+      "artistName": "方大同"
+    },
+    {
+      "id": "1537216368",
+      "name": "Underneath the Tree",
+      "artistName": "Kelly Clarkson"
+    },
+    {
+      "id": "1574378625",
+      "name": "STAY",
+      "artistName": "樂洛伊小子 & Justin Bieber"
+    },
+    {
       "id": "1438207200",
       "name": "有一種悲傷 (電影《比悲傷更悲傷的故事》主題曲)",
       "artistName": "A-Lin"
     },
     {
-      "id": "1342141668",
-      "name": "幾分之幾 (電影《花甲大人轉男孩》主題曲)",
+      "id": "6828335406",
+      "name": "With",
+      "artistName": "RESCENE"
+    },
+    {
+      "id": "1598660938",
+      "name": "FAKE LOVE",
+      "artistName": "防彈少年團"
+    },
+    {
+      "id": "1440830243",
+      "name": "Let It Snow! Let It Snow! Let It Snow!",
+      "artistName": "Dean Martin"
+    },
+    {
+      "id": "1839368227",
+      "name": "一夜一夜一夜",
       "artistName": "盧廣仲"
     },
     {
@@ -413,49 +463,9 @@
       "artistName": "A-Lin"
     },
     {
-      "id": "6775779188",
-      "name": "泡沫",
-      "artistName": "鄧紫棋"
-    },
-    {
-      "id": "1071506929",
-      "name": "她說",
-      "artistName": "林俊傑"
-    },
-    {
-      "id": "6828335406",
-      "name": "With",
-      "artistName": "RESCENE"
-    },
-    {
-      "id": "1574378625",
-      "name": "STAY",
-      "artistName": "樂洛伊小子 & Justin Bieber"
-    },
-    {
-      "id": "1771105929",
-      "name": "toxic till the end",
-      "artistName": "ROSÉ"
-    },
-    {
-      "id": "1599172208",
-      "name": "Boy With Luv (feat. Halsey)",
-      "artistName": "防彈少年團"
-    },
-    {
-      "id": "220365871",
-      "name": "愛愛愛",
-      "artistName": "方大同"
-    },
-    {
-      "id": "6843905102",
-      "name": "春が灯り - When Spring Glows",
-      "artistName": "米津玄師"
-    },
-    {
-      "id": "1839368227",
-      "name": "一夜一夜一夜",
-      "artistName": "盧廣仲"
+      "id": "6835774183",
+      "name": "燕子",
+      "artistName": "徐佳瑩"
     },
     {
       "id": "1133501395",
@@ -463,29 +473,24 @@
       "artistName": "田馥甄"
     },
     {
-      "id": "6835774366",
-      "name": "百年好合",
-      "artistName": "徐佳瑩"
-    },
-    {
-      "id": "1722205331",
-      "name": "忽然之間",
-      "artistName": "莫文蔚"
-    },
-    {
-      "id": "1598660938",
-      "name": "FAKE LOVE",
-      "artistName": "防彈少年團"
-    },
-    {
       "id": "1726970401",
       "name": "閣愛妳一擺",
       "artistName": "茄子蛋"
     },
     {
-      "id": "6835774365",
-      "name": "聲音的隱喻",
-      "artistName": "徐佳瑩"
+      "id": "1342141668",
+      "name": "幾分之幾 (電影《花甲大人轉男孩》主題曲)",
+      "artistName": "盧廣仲"
+    },
+    {
+      "id": "6843905102",
+      "name": "春が灯り - When Spring Glows",
+      "artistName": "米津玄師"
+    },
+    {
+      "id": "1722205331",
+      "name": "忽然之間",
+      "artistName": "莫文蔚"
     },
     {
       "id": "1810572087",
@@ -496,11 +501,6 @@
       "id": "6804744599",
       "name": "I’m gonna TOESA (feat. Kian84)",
       "artistName": "SOYEON"
-    },
-    {
-      "id": "6837211884",
-      "name": "不情之請",
-      "artistName": "張惠妹"
     }
   ]
 }
