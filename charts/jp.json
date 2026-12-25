@@ -1,11 +1,11 @@
 {
-  "updated": "Thu, 24 Dec 2026 19:35:20 +0000",
+  "updated": "Fri, 25 Dec 2026 07:45:36 +0000",
   "title": "トップソング",
   "songs": [
     {
-      "id": "6782749979",
-      "name": "Yes! 東京 (feat. SUPER★DRAGON, Sakurashimeji, ONE N' ONLY, BUDDiiS, ICEx & Lienel)",
-      "artistName": "EBiDAN (恵比寿学園男子部), 超特急, M!LK & 原因は自分にある。"
+      "id": "1451567627",
+      "name": "クリスマスソング",
+      "artistName": "back number"
     },
     {
       "id": "585972803",
@@ -13,9 +13,9 @@
       "artistName": "マライア・キャリー"
     },
     {
-      "id": "1451567627",
-      "name": "クリスマスソング",
-      "artistName": "back number"
+      "id": "6782749979",
+      "name": "Yes! 東京 (feat. SUPER★DRAGON, Sakurashimeji, ONE N' ONLY, BUDDiiS, ICEx & Lienel)",
+      "artistName": "EBiDAN (恵比寿学園男子部), 超特急, M!LK & 原因は自分にある。"
     },
     {
       "id": "1300670407",
@@ -33,24 +33,24 @@
       "artistName": "ILLIT"
     },
     {
-      "id": "1894837345",
-      "name": "It's Me",
-      "artistName": "ILLIT"
-    },
-    {
       "id": "1451566361",
       "name": "ヒロイン",
       "artistName": "back number"
     },
     {
-      "id": "1706829387",
-      "name": "しわあわせ",
-      "artistName": "Vaundy"
+      "id": "1894837345",
+      "name": "It's Me",
+      "artistName": "ILLIT"
     },
     {
       "id": "200763298",
       "name": "メリクリ",
       "artistName": "BoA"
+    },
+    {
+      "id": "1706829387",
+      "name": "しわあわせ",
+      "artistName": "Vaundy"
     },
     {
       "id": "6838556084",
@@ -88,19 +88,14 @@
       "artistName": "桑田佳祐"
     },
     {
-      "id": "1451567751",
-      "name": "ハッピーエンド",
-      "artistName": "back number"
-    },
-    {
       "id": "1535412388",
       "name": "silent",
       "artistName": "SEKAI NO OWARI"
     },
     {
-      "id": "6788211810",
-      "name": "Brand New",
-      "artistName": "Mrs. GREEN APPLE"
+      "id": "1451567751",
+      "name": "ハッピーエンド",
+      "artistName": "back number"
     },
     {
       "id": "1444319982",
@@ -108,14 +103,19 @@
       "artistName": "アリアナ・グランデ"
     },
     {
-      "id": "6803148739",
-      "name": "ありふれた世界の果てに (feat. Awich, CHICO CARLITO, ONE OK ROCK & Paledusk)",
-      "artistName": "YAO"
+      "id": "6788211810",
+      "name": "Brand New",
+      "artistName": "Mrs. GREEN APPLE"
     },
     {
       "id": "1869537742",
       "name": "爆裂愛してる",
       "artistName": "M!LK"
+    },
+    {
+      "id": "6803148739",
+      "name": "ありふれた世界の果てに (feat. Awich, CHICO CARLITO, ONE OK ROCK & Paledusk)",
+      "artistName": "YAO"
     },
     {
       "id": "1837658529",
@@ -128,14 +128,14 @@
       "artistName": "back number"
     },
     {
-      "id": "1451567963",
-      "name": "高嶺の花子さん",
-      "artistName": "back number"
-    },
-    {
       "id": "75353680",
       "name": "いつかのメリークリスマス",
       "artistName": "B'z"
+    },
+    {
+      "id": "1451567963",
+      "name": "高嶺の花子さん",
+      "artistName": "back number"
     },
     {
       "id": "1808852932",
@@ -158,24 +158,14 @@
       "artistName": "Mrs. GREEN APPLE"
     },
     {
-      "id": "1892738152",
-      "name": "BPM (feat. KREVA)",
-      "artistName": "Kvi Baba"
-    },
-    {
-      "id": "1867354081",
-      "name": "lulu.",
-      "artistName": "Mrs. GREEN APPLE"
-    },
-    {
       "id": "1537216368",
       "name": "アンダーニース・ザ・トゥリー",
       "artistName": "ケリー・クラークソン"
     },
     {
-      "id": "1648108988",
-      "name": "Subtitle",
-      "artistName": "Official髭男dism"
+      "id": "1892738152",
+      "name": "BPM (feat. KREVA)",
+      "artistName": "Kvi Baba"
     },
     {
       "id": "6826982162",
@@ -183,9 +173,24 @@
       "artistName": "BE:FIRST"
     },
     {
+      "id": "1867354081",
+      "name": "lulu.",
+      "artistName": "Mrs. GREEN APPLE"
+    },
+    {
+      "id": "1648108988",
+      "name": "Subtitle",
+      "artistName": "Official髭男dism"
+    },
+    {
       "id": "1579439168",
       "name": "水平線",
       "artistName": "back number"
+    },
+    {
+      "id": "1440830243",
+      "name": "Let It Snow! Let It Snow! Let It Snow!",
+      "artistName": "ディーン・マーティン"
     },
     {
       "id": "1408505419",
@@ -193,9 +198,9 @@
       "artistName": "Mrs. GREEN APPLE"
     },
     {
-      "id": "1440830243",
-      "name": "Let It Snow! Let It Snow! Let It Snow!",
-      "artistName": "ディーン・マーティン"
+      "id": "282658482",
+      "name": "Last Christmas",
+      "artistName": "ワム!"
     },
     {
       "id": "1821849522",
@@ -208,11 +213,6 @@
       "artistName": "あいみょん"
     },
     {
-      "id": "282658482",
-      "name": "Last Christmas",
-      "artistName": "ワム!"
-    },
-    {
       "id": "336037282",
       "name": "そり滑り",
       "artistName": "ロネッツ"
@@ -223,24 +223,19 @@
       "artistName": "ナット・キング・コール"
     },
     {
-      "id": "1593497539",
-      "name": "ホワイトキス",
-      "artistName": "鈴木鈴木"
-    },
-    {
       "id": "1436009955",
       "name": "恋人がサンタクロース",
       "artistName": "松任谷由実"
     },
     {
+      "id": "1593497539",
+      "name": "ホワイトキス",
+      "artistName": "鈴木鈴木"
+    },
+    {
       "id": "1794066813",
       "name": "とくべチュ、して",
       "artistName": "=LOVE"
-    },
-    {
-      "id": "6785734870",
-      "name": "マイオンリー",
-      "artistName": "SixTONES"
     },
     {
       "id": "1860538548",
@@ -253,18 +248,33 @@
       "artistName": "=LOVE"
     },
     {
+      "id": "6785734870",
+      "name": "マイオンリー",
+      "artistName": "SixTONES"
+    },
+    {
       "id": "1807959956",
       "name": "夢中",
       "artistName": "BE:FIRST"
     },
     {
-      "id": "1681600508",
-      "name": "ケセラセラ",
-      "artistName": "Mrs. GREEN APPLE"
+      "id": "1444032015",
+      "name": "ロッキン・アラウンド・ザ・クリスマス・ツリー (Single)",
+      "artistName": "ブレンダ・リー"
+    },
+    {
+      "id": "1440763358",
+      "name": "First Love (Remastered 2014)",
+      "artistName": "宇多田ヒカル"
     },
     {
       "id": "1790599512",
       "name": "ダーリン",
+      "artistName": "Mrs. GREEN APPLE"
+    },
+    {
+      "id": "1681600508",
+      "name": "ケセラセラ",
       "artistName": "Mrs. GREEN APPLE"
     },
     {
@@ -273,24 +283,19 @@
       "artistName": "Official髭男dism"
     },
     {
-      "id": "1445145789",
-      "name": "僕のこと",
-      "artistName": "Mrs. GREEN APPLE"
-    },
-    {
-      "id": "1440763358",
-      "name": "First Love (Remastered 2014)",
-      "artistName": "宇多田ヒカル"
-    },
-    {
       "id": "6799944400",
       "name": "運命さがし",
       "artistName": "マカロニえんぴつ"
     },
     {
-      "id": "1444032015",
-      "name": "ロッキン・アラウンド・ザ・クリスマス・ツリー (Single)",
-      "artistName": "ブレンダ・リー"
+      "id": "1445145789",
+      "name": "僕のこと",
+      "artistName": "Mrs. GREEN APPLE"
+    },
+    {
+      "id": "1652652934",
+      "name": "クリスマスイブ",
+      "artistName": "優里"
     },
     {
       "id": "6762737233",
@@ -301,6 +306,11 @@
       "id": "1803063210",
       "name": "ROSE",
       "artistName": "HANA"
+    },
+    {
+      "id": "1485796558",
+      "name": "Like It's Christmas",
+      "artistName": "ジョナス・ブラザーズ"
     },
     {
       "id": "6808172970",
@@ -318,14 +328,9 @@
       "artistName": "Mrs. GREEN APPLE"
     },
     {
-      "id": "1652652934",
-      "name": "クリスマスイブ",
-      "artistName": "優里"
-    },
-    {
-      "id": "1485796558",
-      "name": "Like It's Christmas",
-      "artistName": "ジョナス・ブラザーズ"
+      "id": "635815759",
+      "name": "Please Come Home for Christmas",
+      "artistName": "イーグルス"
     },
     {
       "id": "1879525016",
@@ -336,11 +341,6 @@
       "id": "1451567084",
       "name": "わたがし",
       "artistName": "back number"
-    },
-    {
-      "id": "635815759",
-      "name": "Please Come Home for Christmas",
-      "artistName": "イーグルス"
     },
     {
       "id": "1459216694",
@@ -358,6 +358,11 @@
       "artistName": "エルトン・ジョン"
     },
     {
+      "id": "6811888323",
+      "name": "うららか",
+      "artistName": "Da-iCE"
+    },
+    {
       "id": "1838917139",
       "name": "Wherever you are",
       "artistName": "ONE OK ROCK"
@@ -368,14 +373,14 @@
       "artistName": "ILLIT"
     },
     {
-      "id": "604748203",
-      "name": "夜の踊り子",
-      "artistName": "サカナクション"
-    },
-    {
       "id": "1440763351",
       "name": "Automatic (Remastered 2014)",
       "artistName": "宇多田ヒカル"
+    },
+    {
+      "id": "604748203",
+      "name": "夜の踊り子",
+      "artistName": "サカナクション"
     },
     {
       "id": "1706832137",
@@ -383,19 +388,9 @@
       "artistName": "Vaundy"
     },
     {
-      "id": "6811888323",
-      "name": "うららか",
-      "artistName": "Da-iCE"
-    },
-    {
-      "id": "1884257489",
-      "name": "Bad Girl",
-      "artistName": "HANA"
-    },
-    {
-      "id": "1534620183",
-      "name": "ドライフラワー",
-      "artistName": "優里"
+      "id": "1444213351",
+      "name": "A Holly Jolly Christmas (Single Version)",
+      "artistName": "バール・アイヴス"
     },
     {
       "id": "1793026654",
@@ -403,19 +398,14 @@
       "artistName": "ILLIT"
     },
     {
-      "id": "1564752145",
-      "name": "きらり",
-      "artistName": "藤井 風"
+      "id": "1534620183",
+      "name": "ドライフラワー",
+      "artistName": "優里"
     },
     {
-      "id": "1691229801",
-      "name": "Magic",
-      "artistName": "Mrs. GREEN APPLE"
-    },
-    {
-      "id": "1538265741",
-      "name": "Lemon",
-      "artistName": "米津玄師"
+      "id": "1884257489",
+      "name": "Bad Girl",
+      "artistName": "HANA"
     },
     {
       "id": "1451567585",
@@ -423,14 +413,29 @@
       "artistName": "back number"
     },
     {
+      "id": "1564752145",
+      "name": "きらり",
+      "artistName": "藤井 風"
+    },
+    {
       "id": "1566811795",
       "name": "怪盗",
       "artistName": "back number"
     },
     {
-      "id": "6774039202",
-      "name": "烏 - Raven",
+      "id": "171434594",
+      "name": "It's the Most Wonderful Time of the Year",
+      "artistName": "アンディ・ウィリアムス"
+    },
+    {
+      "id": "1538265741",
+      "name": "Lemon",
       "artistName": "米津玄師"
+    },
+    {
+      "id": "1691229801",
+      "name": "Magic",
+      "artistName": "Mrs. GREEN APPLE"
     },
     {
       "id": "1795905600",
@@ -438,9 +443,9 @@
       "artistName": "サカナクション"
     },
     {
-      "id": "1623304209",
-      "name": "ダンスホール",
-      "artistName": "Mrs. GREEN APPLE"
+      "id": "6774039202",
+      "name": "烏 - Raven",
+      "artistName": "米津玄師"
     },
     {
       "id": "186748283",
@@ -448,14 +453,19 @@
       "artistName": "ドリス・デイ"
     },
     {
+      "id": "1623304209",
+      "name": "ダンスホール",
+      "artistName": "Mrs. GREEN APPLE"
+    },
+    {
       "id": "6792947886",
       "name": "I Got Your Back",
       "artistName": "ILLIT & HANA"
     },
     {
-      "id": "1444213351",
-      "name": "A Holly Jolly Christmas (Single Version)",
-      "artistName": "バール・アイヴス"
+      "id": "1152194318",
+      "name": "LAST CHRISTMAS",
+      "artistName": "EXILE"
     },
     {
       "id": "1840081736",
@@ -463,9 +473,9 @@
       "artistName": "米津玄師 & 宇多田ヒカル"
     },
     {
-      "id": "6820428730",
-      "name": "NEON",
-      "artistName": "A2O & A2O LITE"
+      "id": "1062281275",
+      "name": "Merry × Merry Xmas★",
+      "artistName": "E-girls"
     },
     {
       "id": "6803798494",
@@ -473,9 +483,9 @@
       "artistName": "M!LK"
     },
     {
-      "id": "200299291",
-      "name": "Rudolph the Red-Nosed Reindeer",
-      "artistName": "ジーン・オートリー"
+      "id": "6820428730",
+      "name": "NEON",
+      "artistName": "A2O & A2O LITE"
     },
     {
       "id": "1468137287",
@@ -483,24 +493,14 @@
       "artistName": "ちゃんみな"
     },
     {
-      "id": "1627629624",
-      "name": "ブルーアンビエンス (feat. asmi)",
-      "artistName": "Mrs. GREEN APPLE"
-    },
-    {
-      "id": "1468137516",
-      "name": "SAD SONG",
-      "artistName": "ちゃんみな"
-    },
-    {
-      "id": "1479397583",
-      "name": "イエスタデイ",
-      "artistName": "Official髭男dism"
-    },
-    {
       "id": "1857511332",
       "name": "粉雪",
       "artistName": "レミオロメン"
+    },
+    {
+      "id": "1850631999",
+      "name": "街灯",
+      "artistName": "BE:FIRST"
     }
   ]
 }
