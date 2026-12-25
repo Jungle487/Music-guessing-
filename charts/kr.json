@@ -1,5 +1,5 @@
 {
-  "updated": "Fri, 25 Dec 2026 07:45:37 +0000",
+  "updated": "Fri, 25 Dec 2026 19:22:34 +0000",
   "title": "인기곡",
   "songs": [
     {
@@ -8,29 +8,14 @@
       "artistName": "Mariah Carey"
     },
     {
-      "id": "913803072",
-      "name": "Love Options",
-      "artistName": "베스티"
-    },
-    {
-      "id": "6818511627",
-      "name": "체포하겠어",
-      "artistName": "아일릿"
-    },
-    {
-      "id": "6841269754",
-      "name": "Love is Blind",
-      "artistName": "코드 쿤스트 & 정국"
-    },
-    {
       "id": "202117984",
       "name": "Last Christmas (Single Version)",
       "artistName": "Wham!"
     },
     {
-      "id": "6820428730",
-      "name": "NEON",
-      "artistName": "A2O & A2O LITE"
+      "id": "913803072",
+      "name": "Love Options",
+      "artistName": "베스티"
     },
     {
       "id": "1537216368",
@@ -38,18 +23,18 @@
       "artistName": "Kelly Clarkson"
     },
     {
-      "id": "6790439171",
-      "name": "KISS N TELL",
-      "artistName": "aespa"
-    },
-    {
       "id": "1358462132",
       "name": "Jingle Bell Rock",
       "artistName": "Bobby Helms"
     },
     {
-      "id": "669854831",
-      "name": "It's Beginning To Look a Lot Like Christmas",
+      "id": "6818511627",
+      "name": "체포하겠어",
+      "artistName": "아일릿"
+    },
+    {
+      "id": "1831874211",
+      "name": "It's Beginning to Look a Lot like Christmas",
       "artistName": "Michael Bublé"
     },
     {
@@ -58,14 +43,44 @@
       "artistName": "Ariana Grande"
     },
     {
-      "id": "6781521710",
-      "name": "꿈꾸던 어른이 되었나요?",
-      "artistName": "머무르"
+      "id": "6841269754",
+      "name": "Love is Blind",
+      "artistName": "코드 쿤스트 & 정국"
+    },
+    {
+      "id": "6820428730",
+      "name": "NEON",
+      "artistName": "A2O & A2O LITE"
+    },
+    {
+      "id": "6790439171",
+      "name": "KISS N TELL",
+      "artistName": "aespa"
+    },
+    {
+      "id": "854908536",
+      "name": "첫 눈",
+      "artistName": "EXO"
+    },
+    {
+      "id": "1440830243",
+      "name": "Let It Snow! Let It Snow! Let It Snow!",
+      "artistName": "Dean Martin"
+    },
+    {
+      "id": "1440098017",
+      "name": "Snowman",
+      "artistName": "Sia"
     },
     {
       "id": "1608281417",
       "name": "사랑한 만큼",
       "artistName": "팀"
+    },
+    {
+      "id": "6781521710",
+      "name": "꿈꾸던 어른이 되었나요?",
+      "artistName": "머무르"
     },
     {
       "id": "1644821665",
@@ -88,99 +103,9 @@
       "artistName": "NMIXX"
     },
     {
-      "id": "854908536",
-      "name": "첫 눈",
-      "artistName": "EXO"
-    },
-    {
-      "id": "1440830243",
-      "name": "Let It Snow! Let It Snow! Let It Snow!",
-      "artistName": "Dean Martin"
-    },
-    {
-      "id": "1875146815",
-      "name": "RUDE!",
-      "artistName": "Hearts2Hearts"
-    },
-    {
-      "id": "1440098017",
-      "name": "Snowman",
-      "artistName": "Sia"
-    },
-    {
-      "id": "1764485170",
-      "name": "LOVE ATTACK",
-      "artistName": "리센느"
-    },
-    {
-      "id": "1751254745",
-      "name": "사랑은 왜 해",
-      "artistName": "최정철"
-    },
-    {
-      "id": "1242155573",
-      "name": "한시 오분 (1:05)",
-      "artistName": "검정치마"
-    },
-    {
-      "id": "6828335411",
-      "name": "백화요란 (Inside Out)",
-      "artistName": "리센느"
-    },
-    {
-      "id": "1887194026",
-      "name": "It's Me",
-      "artistName": "아일릿"
-    },
-    {
-      "id": "6841269752",
-      "name": "Prankstar",
-      "artistName": "코드 쿤스트 & DPR IAN"
-    },
-    {
-      "id": "6844928168",
-      "name": "NO FUCKERY (feat. Young B & ARAHEUN)",
-      "artistName": "식케이 & 릴 모쉬핏"
-    },
-    {
       "id": "1434774881",
       "name": "Rockin' Around the Christmas Tree (Single Version)",
       "artistName": "Brenda Lee"
-    },
-    {
-      "id": "6770401926",
-      "name": "BAD",
-      "artistName": "에이티즈"
-    },
-    {
-      "id": "1345295576",
-      "name": "눈사람",
-      "artistName": "정승환"
-    },
-    {
-      "id": "942517540",
-      "name": "하지하지마",
-      "artistName": "GOT7"
-    },
-    {
-      "id": "1598537212",
-      "name": "눈이 오잖아(feat. 헤이즈)",
-      "artistName": "이무진"
-    },
-    {
-      "id": "6838484084",
-      "name": "The End Of The World (From “Avengers: Doomsday”)",
-      "artistName": "SIENNA SPIRO"
-    },
-    {
-      "id": "6822679368",
-      "name": "삐그덕 (feat. 아이유)",
-      "artistName": "Crush"
-    },
-    {
-      "id": "1316404636",
-      "name": "Antifreeze",
-      "artistName": "검정치마"
     },
     {
       "id": "409076758",
@@ -188,14 +113,9 @@
       "artistName": "아이유"
     },
     {
-      "id": "171434594",
-      "name": "It's the Most Wonderful Time of the Year",
-      "artistName": "Andy Williams"
-    },
-    {
-      "id": "1717383449",
-      "name": "생각을 멈추다 보면",
-      "artistName": "최유리"
+      "id": "1875146815",
+      "name": "RUDE!",
+      "artistName": "Hearts2Hearts"
     },
     {
       "id": "1527028399",
@@ -203,9 +123,14 @@
       "artistName": "성시경, 박효신, 이석훈, 서인국 & VIXX"
     },
     {
-      "id": "6766741789",
-      "name": "외사랑 (feat. 최유리)",
-      "artistName": "진영"
+      "id": "171434594",
+      "name": "It's the Most Wonderful Time of the Year",
+      "artistName": "Andy Williams"
+    },
+    {
+      "id": "1751254745",
+      "name": "사랑은 왜 해",
+      "artistName": "최정철"
     },
     {
       "id": "1485650052",
@@ -213,59 +138,34 @@
       "artistName": "Alessia Cara"
     },
     {
-      "id": "1733432325",
-      "name": "영원은 그렇듯",
-      "artistName": "리도어"
+      "id": "1764485170",
+      "name": "LOVE ATTACK",
+      "artistName": "리센느"
     },
     {
-      "id": "6779521286",
-      "name": "Lemon Tang",
-      "artistName": "Hearts2Hearts"
-    },
-    {
-      "id": "6815062086",
-      "name": "Angel Bite",
-      "artistName": "투모로우바이투게더"
-    },
-    {
-      "id": "1868617347",
-      "name": "404 (New Era)",
-      "artistName": "키키"
-    },
-    {
-      "id": "6795782855",
-      "name": "SUN KISS",
-      "artistName": "튜이드"
-    },
-    {
-      "id": "1734500896",
-      "name": "Magnetic",
-      "artistName": "아일릿"
-    },
-    {
-      "id": "1893599773",
-      "name": "LEMONADE",
-      "artistName": "aespa"
-    },
-    {
-      "id": "1242155576",
-      "name": "EVERYTHING",
+      "id": "1242155573",
+      "name": "한시 오분 (1:05)",
       "artistName": "검정치마"
     },
     {
-      "id": "1543850904",
-      "name": "거리에서",
-      "artistName": "성시경"
+      "id": "1598537212",
+      "name": "눈이 오잖아(feat. 헤이즈)",
+      "artistName": "이무진"
     },
     {
-      "id": "1453379466",
-      "name": "Rose (feat. Skinny Brown & Homeboy)",
-      "artistName": "양홍원"
+      "id": "1887194026",
+      "name": "It's Me",
+      "artistName": "아일릿"
     },
     {
-      "id": "1770274550",
-      "name": "사랑으로",
-      "artistName": "wave to earth"
+      "id": "6828335411",
+      "name": "백화요란 (Inside Out)",
+      "artistName": "리센느"
+    },
+    {
+      "id": "1345295576",
+      "name": "눈사람",
+      "artistName": "정승환"
     },
     {
       "id": "1802742277",
@@ -273,29 +173,19 @@
       "artistName": "Son Savage"
     },
     {
-      "id": "1451566361",
-      "name": "Heroine",
-      "artistName": "백 넘버"
-    },
-    {
-      "id": "6820422075",
-      "name": "Looks Can Kill",
-      "artistName": "아이브"
-    },
-    {
-      "id": "1703196825",
-      "name": "사랑하게 될 거야",
-      "artistName": "한로로"
-    },
-    {
       "id": "186748283",
       "name": "Here Comes Santa Claus (Down Santa Claus Lane)",
       "artistName": "Doris Day"
     },
     {
-      "id": "1744448416",
-      "name": "How Sweet",
-      "artistName": "뉴진스"
+      "id": "6844928168",
+      "name": "NO FUCKERY (feat. Young B & ARAHEUN)",
+      "artistName": "식케이 & 릴 모쉬핏"
+    },
+    {
+      "id": "6841269752",
+      "name": "Prankstar",
+      "artistName": "코드 쿤스트 & DPR IAN"
     },
     {
       "id": "1440667795",
@@ -303,19 +193,9 @@
       "artistName": "Justin Bieber"
     },
     {
-      "id": "1702123117",
-      "name": "거리에서 (feat. ASH ISLAND)",
-      "artistName": "릴러말즈"
-    },
-    {
-      "id": "1635469851",
-      "name": "Hype Boy",
-      "artistName": "뉴진스"
-    },
-    {
-      "id": "6805367598",
-      "name": "노스탈지아",
-      "artistName": "BIG Naughty"
+      "id": "6770401926",
+      "name": "BAD",
+      "artistName": "에이티즈"
     },
     {
       "id": "1425235073",
@@ -323,29 +203,9 @@
       "artistName": "Bing Crosby"
     },
     {
-      "id": "6844928174",
-      "name": "OK OK OK (feat. ZICO)",
-      "artistName": "식케이 & 릴 모쉬핏"
-    },
-    {
-      "id": "1772644601",
-      "name": "Whiplash",
-      "artistName": "aespa"
-    },
-    {
-      "id": "425847943",
-      "name": "Winter Wonderland",
-      "artistName": "Aretha Franklin"
-    },
-    {
-      "id": "6797774239",
-      "name": "Pop Off Pop Off",
-      "artistName": "키키"
-    },
-    {
-      "id": "1828393595",
-      "name": "0+0",
-      "artistName": "한로로"
+      "id": "6838484084",
+      "name": "The End Of The World (From “Avengers: Doomsday”)",
+      "artistName": "SIENNA SPIRO"
     },
     {
       "id": "255615879",
@@ -353,19 +213,219 @@
       "artistName": "José Feliciano"
     },
     {
-      "id": "1806264606",
-      "name": "yours",
-      "artistName": "데이먼스 이어"
+      "id": "425847943",
+      "name": "Winter Wonderland",
+      "artistName": "Aretha Franklin"
     },
     {
-      "id": "1613687889",
-      "name": "입춘",
+      "id": "1316404636",
+      "name": "Antifreeze",
+      "artistName": "검정치마"
+    },
+    {
+      "id": "1440829797",
+      "name": "Last Christmas",
+      "artistName": "Ariana Grande"
+    },
+    {
+      "id": "942517540",
+      "name": "하지하지마",
+      "artistName": "GOT7"
+    },
+    {
+      "id": "6822679368",
+      "name": "삐그덕 (feat. 아이유)",
+      "artistName": "Crush"
+    },
+    {
+      "id": "923608497",
+      "name": "Santa Claus Is Comin' to Town",
+      "artistName": "프랭크 시나트라"
+    },
+    {
+      "id": "6779521286",
+      "name": "Lemon Tang",
+      "artistName": "Hearts2Hearts"
+    },
+    {
+      "id": "1868617347",
+      "name": "404 (New Era)",
+      "artistName": "키키"
+    },
+    {
+      "id": "1586039529",
+      "name": "Santa, Can't You Hear Me",
+      "artistName": "Kelly Clarkson & Ariana Grande"
+    },
+    {
+      "id": "6795782855",
+      "name": "SUN KISS",
+      "artistName": "튜이드"
+    },
+    {
+      "id": "1717383449",
+      "name": "생각을 멈추다 보면",
+      "artistName": "최유리"
+    },
+    {
+      "id": "6766741789",
+      "name": "외사랑 (feat. 최유리)",
+      "artistName": "진영"
+    },
+    {
+      "id": "6815062086",
+      "name": "Angel Bite",
+      "artistName": "투모로우바이투게더"
+    },
+    {
+      "id": "1451566361",
+      "name": "Heroine",
+      "artistName": "백 넘버"
+    },
+    {
+      "id": "1893599773",
+      "name": "LEMONADE",
+      "artistName": "aespa"
+    },
+    {
+      "id": "1733432325",
+      "name": "영원은 그렇듯",
+      "artistName": "리도어"
+    },
+    {
+      "id": "1734500896",
+      "name": "Magnetic",
+      "artistName": "아일릿"
+    },
+    {
+      "id": "1543850904",
+      "name": "거리에서",
+      "artistName": "성시경"
+    },
+    {
+      "id": "1451567627",
+      "name": "Christmas Song",
+      "artistName": "백 넘버"
+    },
+    {
+      "id": "1749926433",
+      "name": "What Christmas Means To Me",
+      "artistName": "Stevie Wonder"
+    },
+    {
+      "id": "1804698947",
+      "name": "Must Have Love",
+      "artistName": "Brown Eyed Girls & SG Wannabe"
+    },
+    {
+      "id": "1453379466",
+      "name": "Rose (feat. Skinny Brown & Homeboy)",
+      "artistName": "양홍원"
+    },
+    {
+      "id": "1242155576",
+      "name": "EVERYTHING",
+      "artistName": "검정치마"
+    },
+    {
+      "id": "1770274550",
+      "name": "사랑으로",
+      "artistName": "wave to earth"
+    },
+    {
+      "id": "6820422075",
+      "name": "Looks Can Kill",
+      "artistName": "아이브"
+    },
+    {
+      "id": "1702123117",
+      "name": "거리에서 (feat. ASH ISLAND)",
+      "artistName": "릴러말즈"
+    },
+    {
+      "id": "1744448416",
+      "name": "How Sweet",
+      "artistName": "뉴진스"
+    },
+    {
+      "id": "1703196825",
+      "name": "사랑하게 될 거야",
       "artistName": "한로로"
     },
     {
-      "id": "1635469694",
-      "name": "Attention",
+      "id": "1856551391",
+      "name": "하얀 그리움",
+      "artistName": "fromis_9"
+    },
+    {
+      "id": "6850531810",
+      "name": "뽈래 (feat. Sik-K, Jvcki Wai)",
+      "artistName": "양홍원 & Ryuhaif"
+    },
+    {
+      "id": "1635469851",
+      "name": "Hype Boy",
       "artistName": "뉴진스"
+    },
+    {
+      "id": "984339217",
+      "name": "로맨틱 겨울 (feat. 김진호)",
+      "artistName": "김진표"
+    },
+    {
+      "id": "336037282",
+      "name": "Sleigh Ride",
+      "artistName": "The Ronettes"
+    },
+    {
+      "id": "635815759",
+      "name": "Please Come Home for Christmas",
+      "artistName": "Eagles"
+    },
+    {
+      "id": "936246269",
+      "name": "Text Me Merry Christmas (feat. Kristen Bell)",
+      "artistName": "Straight No Chaser"
+    },
+    {
+      "id": "6805367598",
+      "name": "노스탈지아",
+      "artistName": "BIG Naughty"
+    },
+    {
+      "id": "1772644601",
+      "name": "Whiplash",
+      "artistName": "aespa"
+    },
+    {
+      "id": "1535473482",
+      "name": "Christmas Without You",
+      "artistName": "Ava Max"
+    },
+    {
+      "id": "6797774239",
+      "name": "Pop Off Pop Off",
+      "artistName": "키키"
+    },
+    {
+      "id": "6844928174",
+      "name": "OK OK OK (feat. ZICO)",
+      "artistName": "식케이 & 릴 모쉬핏"
+    },
+    {
+      "id": "1828393595",
+      "name": "0+0",
+      "artistName": "한로로"
+    },
+    {
+      "id": "1443210201",
+      "name": "The Christmas Song (Alternate Take)",
+      "artistName": "Nat \"King\" Cole"
+    },
+    {
+      "id": "1485796558",
+      "name": "Like It's Christmas",
+      "artistName": "Jonas Brothers"
     },
     {
       "id": "1567326688",
@@ -378,9 +438,24 @@
       "artistName": "BIG Naughty"
     },
     {
-      "id": "1461449324",
-      "name": "사랑합니다...",
-      "artistName": "팀"
+      "id": "1692738275",
+      "name": "It's You (feat. NO:EL)",
+      "artistName": "한요한"
+    },
+    {
+      "id": "6850531812",
+      "name": "넘버파이브 (feat. BIG 9ULPO, Leellamarz)",
+      "artistName": "양홍원 & Panda Gomm"
+    },
+    {
+      "id": "1613687889",
+      "name": "입춘",
+      "artistName": "한로로"
+    },
+    {
+      "id": "1635469694",
+      "name": "Attention",
+      "artistName": "뉴진스"
     },
     {
       "id": "1841828520",
@@ -388,29 +463,14 @@
       "artistName": "Hearts2Hearts"
     },
     {
-      "id": "923608497",
-      "name": "Santa Claus Is Comin' to Town",
-      "artistName": "프랭크 시나트라"
+      "id": "1461449324",
+      "name": "사랑합니다...",
+      "artistName": "팀"
     },
     {
-      "id": "1822439986",
-      "name": "Deja Vu",
-      "artistName": "리센느"
-    },
-    {
-      "id": "1569920439",
-      "name": "And July (feat. DEAN & dj friz)",
-      "artistName": "헤이즈"
-    },
-    {
-      "id": "1440829797",
-      "name": "Last Christmas",
-      "artistName": "Ariana Grande"
-    },
-    {
-      "id": "1817427565",
-      "name": "빌려온 고양이 (Do the Dance)",
-      "artistName": "아일릿"
+      "id": "1806264606",
+      "name": "yours",
+      "artistName": "데이먼스 이어"
     },
     {
       "id": "1577892512",
@@ -418,89 +478,29 @@
       "artistName": "빈첸"
     },
     {
-      "id": "1451567627",
-      "name": "Christmas Song",
-      "artistName": "백 넘버"
+      "id": "1569920439",
+      "name": "And July (feat. DEAN & dj friz)",
+      "artistName": "헤이즈"
     },
     {
-      "id": "1783280225",
-      "name": "toxic till the end",
-      "artistName": "로제"
+      "id": "1323890134",
+      "name": "Merry & Happy",
+      "artistName": "TWICE"
     },
     {
-      "id": "1480802550",
-      "name": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
-      "artistName": "악뮤"
-    },
-    {
-      "id": "1692738275",
-      "name": "It's You (feat. NO:EL)",
-      "artistName": "한요한"
-    },
-    {
-      "id": "1734501146",
-      "name": "Lucky Girl Syndrome",
+      "id": "1817427565",
+      "name": "빌려온 고양이 (Do the Dance)",
       "artistName": "아일릿"
+    },
+    {
+      "id": "1822439986",
+      "name": "Deja Vu",
+      "artistName": "리센느"
     },
     {
       "id": "1610108181",
       "name": "Love Love Love (feat. 융진)",
       "artistName": "에픽하이"
-    },
-    {
-      "id": "1747314948",
-      "name": "Antifreeze",
-      "artistName": "백예린"
-    },
-    {
-      "id": "1608880079",
-      "name": "Trip (feat. Hannah)",
-      "artistName": "릴러말즈"
-    },
-    {
-      "id": "1819694546",
-      "name": "STYLE",
-      "artistName": "Hearts2Hearts"
-    },
-    {
-      "id": "1586039529",
-      "name": "Santa, Can't You Hear Me",
-      "artistName": "Kelly Clarkson & Ariana Grande"
-    },
-    {
-      "id": "1573192803",
-      "name": "사계",
-      "artistName": "양홍원"
-    },
-    {
-      "id": "1804698947",
-      "name": "Must Have Love",
-      "artistName": "Brown Eyed Girls & SG Wannabe"
-    },
-    {
-      "id": "1661608702",
-      "name": "그대 작은 나의 세상이 되어",
-      "artistName": "카더가든"
-    },
-    {
-      "id": "6813395915",
-      "name": "CRASH",
-      "artistName": "ALLDAY PROJECT"
-    },
-    {
-      "id": "6763656876",
-      "name": "hate that i made you love me",
-      "artistName": "Ariana Grande"
-    },
-    {
-      "id": "6792884088",
-      "name": "Nicole Kidman",
-      "artistName": "ADÉLA"
-    },
-    {
-      "id": "1445949267",
-      "name": "Sunflower (Spider-Man: Into the Spider-Verse)",
-      "artistName": "Post Malone & Swae Lee"
     }
   ]
 }
