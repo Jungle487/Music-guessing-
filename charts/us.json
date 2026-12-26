@@ -1,5 +1,5 @@
 {
-  "updated": "Sat, 26 Dec 2026 07:23:24 +0000",
+  "updated": "Sat, 26 Dec 2026 18:12:26 +0000",
   "title": "Top Songs",
   "songs": [
     {
@@ -38,19 +38,24 @@
       "artistName": "Nat \"King\" Cole"
     },
     {
-      "id": "1440830243",
-      "name": "Let It Snow! Let It Snow! Let It Snow!",
-      "artistName": "Dean Martin"
-    },
-    {
       "id": "200299291",
       "name": "Rudolph the Red-Nosed Reindeer",
       "artistName": "Gene Autry"
     },
     {
+      "id": "1440830243",
+      "name": "Let It Snow! Let It Snow! Let It Snow!",
+      "artistName": "Dean Martin"
+    },
+    {
       "id": "1444213351",
       "name": "A Holly Jolly Christmas (Single Version)",
       "artistName": "Burl Ives"
+    },
+    {
+      "id": "1444319982",
+      "name": "Santa Tell Me",
+      "artistName": "Ariana Grande"
     },
     {
       "id": "336037344",
@@ -63,19 +68,19 @@
       "artistName": "Elton John"
     },
     {
-      "id": "1444319982",
-      "name": "Santa Tell Me",
-      "artistName": "Ariana Grande"
+      "id": "202117984",
+      "name": "Last Christmas (Single Version)",
+      "artistName": "Wham!"
+    },
+    {
+      "id": "1440640717",
+      "name": "Mistletoe",
+      "artistName": "Justin Bieber"
     },
     {
       "id": "635815759",
       "name": "Please Come Home for Christmas",
       "artistName": "Eagles"
-    },
-    {
-      "id": "202117984",
-      "name": "Last Christmas (Single Version)",
-      "artistName": "Wham!"
     },
     {
       "id": "1831874211",
@@ -88,9 +93,9 @@
       "artistName": "Stevie Wonder"
     },
     {
-      "id": "1440640717",
-      "name": "Mistletoe",
-      "artistName": "Justin Bieber"
+      "id": "255615879",
+      "name": "Feliz Navidad",
+      "artistName": "José Feliciano"
     },
     {
       "id": "1485796558",
@@ -103,11 +108,6 @@
       "artistName": "Wham!"
     },
     {
-      "id": "255615879",
-      "name": "Feliz Navidad",
-      "artistName": "José Feliciano"
-    },
-    {
       "id": "1443832242",
       "name": "Run Rudolph Run",
       "artistName": "Chuck Berry"
@@ -118,14 +118,14 @@
       "artistName": "Donny Hathaway"
     },
     {
-      "id": "1452949489",
-      "name": "Santa Claus Is Coming To Town",
-      "artistName": "Jackson 5"
-    },
-    {
       "id": "1425235073",
       "name": "White Christmas",
       "artistName": "Bing Crosby"
+    },
+    {
+      "id": "1452949489",
+      "name": "Santa Claus Is Coming To Town",
+      "artistName": "Jackson 5"
     },
     {
       "id": "348906128",
@@ -153,24 +153,24 @@
       "artistName": "Katy Perry"
     },
     {
-      "id": "1597450885",
-      "name": "Merry Christmas",
-      "artistName": "Ed Sheeran & Elton John"
-    },
-    {
       "id": "1452949759",
       "name": "I Saw Mommy Kissing Santa Claus",
       "artistName": "Jackson 5"
     },
     {
-      "id": "1586039529",
-      "name": "Santa, Can't You Hear Me",
-      "artistName": "Kelly Clarkson & Ariana Grande"
+      "id": "1597450885",
+      "name": "Merry Christmas",
+      "artistName": "Ed Sheeran & Elton John"
     },
     {
       "id": "1749926250",
       "name": "Someday At Christmas",
       "artistName": "Stevie Wonder"
+    },
+    {
+      "id": "1586039529",
+      "name": "Santa, Can't You Hear Me",
+      "artistName": "Kelly Clarkson & Ariana Grande"
     },
     {
       "id": "1490369895",
@@ -183,24 +183,24 @@
       "artistName": "Nat \"King\" Cole"
     },
     {
-      "id": "1440953981",
-      "name": "Wonderful Christmastime (Edited Version)",
-      "artistName": "Paul McCartney"
-    },
-    {
       "id": "1440098017",
       "name": "Snowman",
       "artistName": "Sia"
     },
     {
-      "id": "1440880353",
-      "name": "Jingle Bells",
-      "artistName": "Frank Sinatra"
+      "id": "1440953981",
+      "name": "Wonderful Christmastime (Edited Version)",
+      "artistName": "Paul McCartney"
     },
     {
       "id": "1485014354",
       "name": "Baby, It's Cold Outside (feat. Kelly Clarkson)",
       "artistName": "John Legend"
+    },
+    {
+      "id": "1440880353",
+      "name": "Jingle Bells",
+      "artistName": "Frank Sinatra"
     },
     {
       "id": "6829976181",
@@ -213,9 +213,9 @@
       "artistName": "Mariah Carey"
     },
     {
-      "id": "1711274085",
-      "name": "Blue Christmas",
-      "artistName": "Elvis Presley & Kane Brown"
+      "id": "1425235224",
+      "name": "Mele Kalikimaka (Merry Christmas)",
+      "artistName": "Bing Crosby & The Andrews Sisters"
     },
     {
       "id": "425847943",
@@ -223,14 +223,9 @@
       "artistName": "Aretha Franklin"
     },
     {
-      "id": "1425235224",
-      "name": "Mele Kalikimaka (Merry Christmas)",
-      "artistName": "Bing Crosby & The Andrews Sisters"
-    },
-    {
-      "id": "1537015680",
-      "name": "Under The Mistletoe",
-      "artistName": "Kelly Clarkson & Brett Eldredge"
+      "id": "1711274085",
+      "name": "Blue Christmas",
+      "artistName": "Elvis Presley & Kane Brown"
     },
     {
       "id": "1527742022",
@@ -238,9 +233,19 @@
       "artistName": "John Lennon & Yoko Ono"
     },
     {
+      "id": "1537015680",
+      "name": "Under The Mistletoe",
+      "artistName": "Kelly Clarkson & Brett Eldredge"
+    },
+    {
       "id": "1440856020",
       "name": "Little Saint Nick",
       "artistName": "The Beach Boys"
+    },
+    {
+      "id": "919420123",
+      "name": "(There's No Place Like) Home for the Holidays (1954 Version)",
+      "artistName": "Perry Como"
     },
     {
       "id": "1537186681",
@@ -253,9 +258,9 @@
       "artistName": "Gene Autry"
     },
     {
-      "id": "919420123",
-      "name": "(There's No Place Like) Home for the Holidays (1954 Version)",
-      "artistName": "Perry Como"
+      "id": "1580485334",
+      "name": "My Favourite Things",
+      "artistName": "Tony Bennett"
     },
     {
       "id": "171434558",
@@ -268,19 +273,14 @@
       "artistName": "Pentatonix"
     },
     {
-      "id": "1580485334",
-      "name": "My Favourite Things",
-      "artistName": "Tony Bennett"
+      "id": "1440949308",
+      "name": "Christmas Time Is Here (Vocal Version)",
+      "artistName": "Vince Guaraldi Trio"
     },
     {
       "id": "676288368",
       "name": "Blue Christmas",
       "artistName": "Elvis Presley"
-    },
-    {
-      "id": "1440949308",
-      "name": "Christmas Time Is Here (Vocal Version)",
-      "artistName": "Vince Guaraldi Trio"
     },
     {
       "id": "1445001424",
@@ -291,6 +291,11 @@
       "id": "1434927132",
       "name": "Have Yourself A Merry Little Christmas",
       "artistName": "Judy Garland"
+    },
+    {
+      "id": "1844932150",
+      "name": "Choosin' Texas",
+      "artistName": "Ella Langley"
     },
     {
       "id": "352113870",
@@ -308,14 +313,14 @@
       "artistName": "Ava Max"
     },
     {
-      "id": "268456213",
-      "name": "It's Beginning to Look a Lot Like Christmas (with Mitchell Ayres and His Orchestra)",
-      "artistName": "Perry Como & The Fontane Sisters"
-    },
-    {
       "id": "731437256",
       "name": "One More Sleep",
       "artistName": "Leona Lewis"
+    },
+    {
+      "id": "268456213",
+      "name": "It's Beginning to Look a Lot Like Christmas (with Mitchell Ayres and His Orchestra)",
+      "artistName": "Perry Como & The Fontane Sisters"
     },
     {
       "id": "1440863535",
@@ -323,9 +328,9 @@
       "artistName": "The Temptations"
     },
     {
-      "id": "708952535",
-      "name": "Silver Bells",
-      "artistName": "Dean Martin"
+      "id": "1648587330",
+      "name": "In A Minute",
+      "artistName": "Lil Baby"
     },
     {
       "id": "793046501",
@@ -333,14 +338,29 @@
       "artistName": "The Waitresses"
     },
     {
+      "id": "1440929293",
+      "name": "Freestyle",
+      "artistName": "Lil Baby"
+    },
+    {
       "id": "1831874373",
       "name": "Silver Bells (feat. Naturally 7)",
       "artistName": "Michael Bublé"
     },
     {
-      "id": "200299248",
-      "name": "Here Comes Santa Claus (Right Down Santa Claus Lane) [1947 Version]",
-      "artistName": "Gene Autry"
+      "id": "6769568596",
+      "name": "Janice STFU",
+      "artistName": "Drake"
+    },
+    {
+      "id": "708952535",
+      "name": "Silver Bells",
+      "artistName": "Dean Martin"
+    },
+    {
+      "id": "1621119447",
+      "name": "WAIT FOR U (feat. Drake & Tems)",
+      "artistName": "Future"
     },
     {
       "id": "258617959",
@@ -348,29 +368,14 @@
       "artistName": "*NSYNC"
     },
     {
-      "id": "1844932150",
-      "name": "Choosin' Texas",
-      "artistName": "Ella Langley"
+      "id": "1621803969",
+      "name": "LIKE ME (feat. 42 Dugg & Lil Baby)",
+      "artistName": "Future"
     },
     {
-      "id": "299701862",
-      "name": "Santa Claus Is Comin' to Town (Live at C.W. Post College, Greenvale, NY - December 1975)",
-      "artistName": "Bruce Springsteen"
-    },
-    {
-      "id": "1586069666",
-      "name": "Little Drummer Boy",
-      "artistName": "for KING & COUNTRY"
-    },
-    {
-      "id": "192877465",
-      "name": "8 Days of Christmas",
-      "artistName": "Destiny's Child"
-    },
-    {
-      "id": "6832702040",
-      "name": "Frosty the Snowman",
-      "artistName": "Empress Of"
+      "id": "200299248",
+      "name": "Here Comes Santa Claus (Right Down Santa Claus Lane) [1947 Version]",
+      "artistName": "Gene Autry"
     },
     {
       "id": "1766595286",
@@ -378,19 +383,59 @@
       "artistName": "Ella Fitzgerald"
     },
     {
+      "id": "192877465",
+      "name": "8 Days of Christmas",
+      "artistName": "Destiny's Child"
+    },
+    {
+      "id": "1586069666",
+      "name": "Little Drummer Boy",
+      "artistName": "for KING & COUNTRY"
+    },
+    {
+      "id": "6796864754",
+      "name": "BbY WOW",
+      "artistName": "KAROL G, Judeline & rusowsky"
+    },
+    {
+      "id": "6832702040",
+      "name": "Frosty the Snowman",
+      "artistName": "Empress Of"
+    },
+    {
+      "id": "1714908987",
+      "name": "Wicked Games",
+      "artistName": "The Weeknd"
+    },
+    {
+      "id": "6842594052",
+      "name": "VOGUE (feat. Tame Impala & FKA twigs)",
+      "artistName": "Don Toliver"
+    },
+    {
+      "id": "299701862",
+      "name": "Santa Claus Is Comin' to Town (Live at C.W. Post College, Greenvale, NY - December 1975)",
+      "artistName": "Bruce Springsteen"
+    },
+    {
       "id": "1296455325",
       "name": "Hallelujah",
       "artistName": "Pentatonix"
     },
     {
-      "id": "268840648",
-      "name": "This Christmas",
-      "artistName": "Chris Brown"
+      "id": "1452017954",
+      "name": "Best I Ever Had",
+      "artistName": "Drake"
     },
     {
-      "id": "1772797317",
-      "name": "Let It Snow (feat. Brian McKnight) [Remastered 2024]",
-      "artistName": "Boyz II Men"
+      "id": "1621207921",
+      "name": "Frozen",
+      "artistName": "Lil Baby"
+    },
+    {
+      "id": "1440642743",
+      "name": "Marvins Room",
+      "artistName": "Drake"
     },
     {
       "id": "1440871128",
@@ -403,9 +448,9 @@
       "artistName": "Elmo & Patsy"
     },
     {
-      "id": "1485014027",
-      "name": "What Christmas Means to Me (feat. Stevie Wonder)",
-      "artistName": "John Legend"
+      "id": "268840648",
+      "name": "This Christmas",
+      "artistName": "Chris Brown"
     },
     {
       "id": "27560445",
@@ -413,19 +458,29 @@
       "artistName": "Josh Groban"
     },
     {
-      "id": "1440831054",
-      "name": "We Wish You the Merriest (feat. Bing Crosby & Fred Waring & His Pennsylvanians)",
-      "artistName": "Frank Sinatra"
-    },
-    {
       "id": "1469551485",
       "name": "Sleigh Ride",
       "artistName": "Ella Fitzgerald"
     },
     {
-      "id": "1487550045",
-      "name": "Merry Christmas Baby",
-      "artistName": "Bruce Springsteen & The E Street Band"
+      "id": "6812477290",
+      "name": "Last Thing You Need",
+      "artistName": "Morgan Wallen"
+    },
+    {
+      "id": "1772797317",
+      "name": "Let It Snow (feat. Brian McKnight) [Remastered 2024]",
+      "artistName": "Boyz II Men"
+    },
+    {
+      "id": "1506297772",
+      "name": "March Madness",
+      "artistName": "Future"
+    },
+    {
+      "id": "1440831054",
+      "name": "We Wish You the Merriest (feat. Bing Crosby & Fred Waring & His Pennsylvanians)",
+      "artistName": "Frank Sinatra"
     },
     {
       "id": "1713689513",
@@ -433,74 +488,19 @@
       "artistName": "Sabrina Carpenter"
     },
     {
-      "id": "206345482",
-      "name": "Christmas / Sarajevo 12/24 (Instrumental)",
-      "artistName": "Trans-Siberian Orchestra"
+      "id": "1485014027",
+      "name": "What Christmas Means to Me (feat. Stevie Wonder)",
+      "artistName": "John Legend"
     },
     {
-      "id": "1049529730",
-      "name": "Carol of the Bells",
-      "artistName": "John Williams"
+      "id": "1530123009",
+      "name": "Kacey Talk",
+      "artistName": "YoungBoy Never Broke Again"
     },
     {
-      "id": "585972807",
-      "name": "Christmas (Baby Please Come Home)",
-      "artistName": "Mariah Carey"
-    },
-    {
-      "id": "1648587330",
-      "name": "In A Minute",
-      "artistName": "Lil Baby"
-    },
-    {
-      "id": "1591301813",
-      "name": "O Come All Ye Faithful",
-      "artistName": "Griff"
-    },
-    {
-      "id": "1651351780",
-      "name": "Feels Like Christmas (Unwrapped)",
-      "artistName": "Brett Eldredge"
-    },
-    {
-      "id": "564371163",
-      "name": "Every Year, Every Christmas",
-      "artistName": "Luther Vandross"
-    },
-    {
-      "id": "1440929293",
-      "name": "Freestyle",
-      "artistName": "Lil Baby"
-    },
-    {
-      "id": "6769568596",
-      "name": "Janice STFU",
-      "artistName": "Drake"
-    },
-    {
-      "id": "1440862184",
-      "name": "Jingle Bells",
-      "artistName": "Frank Sinatra"
-    },
-    {
-      "id": "6796864754",
-      "name": "BbY WOW",
-      "artistName": "KAROL G, Judeline & rusowsky"
-    },
-    {
-      "id": "1703860865",
-      "name": "Silent Night",
-      "artistName": "Lauren Daigle"
-    },
-    {
-      "id": "6842594052",
-      "name": "VOGUE (feat. Tame Impala & FKA twigs)",
-      "artistName": "Don Toliver"
-    },
-    {
-      "id": "1296454743",
-      "name": "God Rest Ye Merry Gentlemen",
-      "artistName": "Pentatonix"
+      "id": "1889992123",
+      "name": "the cure",
+      "artistName": "Olivia Rodrigo"
     }
   ]
 }
