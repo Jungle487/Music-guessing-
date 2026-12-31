@@ -1,5 +1,5 @@
 {
-  "updated": "Thu, 31 Dec 2026 08:01:30 +0000",
+  "updated": "Thu, 31 Dec 2026 20:36:22 +0000",
   "title": "Top Songs",
   "songs": [
     {
@@ -8,23 +8,23 @@
       "artistName": "Ella Langley"
     },
     {
-      "id": "6792676860",
-      "name": "Been By Now",
-      "artistName": "Morgan Wallen"
-    },
-    {
       "id": "6769568596",
       "name": "Janice STFU",
       "artistName": "Drake"
     },
     {
-      "id": "6812477290",
-      "name": "Last Thing You Need",
+      "id": "1648587330",
+      "name": "In A Minute",
+      "artistName": "Lil Baby"
+    },
+    {
+      "id": "6792676860",
+      "name": "Been By Now",
       "artistName": "Morgan Wallen"
     },
     {
-      "id": "1648587330",
-      "name": "In A Minute",
+      "id": "1440929293",
+      "name": "Freestyle",
       "artistName": "Lil Baby"
     },
     {
@@ -33,14 +33,9 @@
       "artistName": "KAROL G, Judeline & rusowsky"
     },
     {
-      "id": "6842594052",
-      "name": "VOGUE (feat. Tame Impala & FKA twigs)",
-      "artistName": "Don Toliver"
-    },
-    {
-      "id": "1440929293",
-      "name": "Freestyle",
-      "artistName": "Lil Baby"
+      "id": "6812477290",
+      "name": "Last Thing You Need",
+      "artistName": "Morgan Wallen"
     },
     {
       "id": "1621119447",
@@ -53,14 +48,9 @@
       "artistName": "Drake"
     },
     {
-      "id": "1889992123",
-      "name": "the cure",
-      "artistName": "Olivia Rodrigo"
-    },
-    {
-      "id": "6822497774",
-      "name": "Housewife",
-      "artistName": "Tate McRae"
+      "id": "6842594052",
+      "name": "VOGUE (feat. Tame Impala & FKA twigs)",
+      "artistName": "Don Toliver"
     },
     {
       "id": "1621803969",
@@ -68,24 +58,9 @@
       "artistName": "Future"
     },
     {
-      "id": "1889992115",
-      "name": "stupid song",
+      "id": "1889992123",
+      "name": "the cure",
       "artistName": "Olivia Rodrigo"
-    },
-    {
-      "id": "1869436845",
-      "name": "Be Her",
-      "artistName": "Ella Langley"
-    },
-    {
-      "id": "6763091996",
-      "name": "I Can't Love You Anymore",
-      "artistName": "Ella Langley & Morgan Wallen"
-    },
-    {
-      "id": "1556670532",
-      "name": "Wants and Needs (feat. Lil Baby)",
-      "artistName": "Drake"
     },
     {
       "id": "1440642743",
@@ -93,9 +68,14 @@
       "artistName": "Drake"
     },
     {
-      "id": "1817609514",
-      "name": "A Couple Minutes",
-      "artistName": "Olivia Dean"
+      "id": "1556670532",
+      "name": "Wants and Needs (feat. Lil Baby)",
+      "artistName": "Drake"
+    },
+    {
+      "id": "6822497774",
+      "name": "Housewife",
+      "artistName": "Tate McRae"
     },
     {
       "id": "1529510489",
@@ -103,9 +83,14 @@
       "artistName": "J. Cole"
     },
     {
-      "id": "6822944296",
-      "name": "Lies (feat. Lana Del Rey)",
-      "artistName": "Zach Bryan & Lana Del Rey"
+      "id": "1889992115",
+      "name": "stupid song",
+      "artistName": "Olivia Rodrigo"
+    },
+    {
+      "id": "1621207921",
+      "name": "Frozen",
+      "artistName": "Lil Baby"
     },
     {
       "id": "1506297772",
@@ -113,14 +98,34 @@
       "artistName": "Future"
     },
     {
-      "id": "1802103970",
-      "name": "I'm The Problem",
-      "artistName": "Morgan Wallen"
+      "id": "1817609514",
+      "name": "A Couple Minutes",
+      "artistName": "Olivia Dean"
     },
     {
-      "id": "1621207921",
-      "name": "Frozen",
-      "artistName": "Lil Baby"
+      "id": "1869436845",
+      "name": "Be Her",
+      "artistName": "Ella Langley"
+    },
+    {
+      "id": "1584281787",
+      "name": "Knife Talk (feat. 21 Savage & Project Pat)",
+      "artistName": "Drake"
+    },
+    {
+      "id": "1621119426",
+      "name": "I'M DAT N***A",
+      "artistName": "Future"
+    },
+    {
+      "id": "6763091996",
+      "name": "I Can't Love You Anymore",
+      "artistName": "Ella Langley & Morgan Wallen"
+    },
+    {
+      "id": "1560735548",
+      "name": "deja vu",
+      "artistName": "Olivia Rodrigo"
     },
     {
       "id": "6842594061",
@@ -133,44 +138,14 @@
       "artistName": "Olivia Dean"
     },
     {
-      "id": "1584281787",
-      "name": "Knife Talk (feat. 21 Savage & Project Pat)",
-      "artistName": "Drake"
-    },
-    {
-      "id": "1802104400",
-      "name": "Don't We",
-      "artistName": "Morgan Wallen"
-    },
-    {
-      "id": "1621119426",
-      "name": "I'M DAT N***A",
-      "artistName": "Future"
-    },
-    {
-      "id": "1560735548",
-      "name": "deja vu",
-      "artistName": "Olivia Rodrigo"
-    },
-    {
       "id": "1530123009",
       "name": "Kacey Talk",
       "artistName": "YoungBoy Never Broke Again"
     },
     {
-      "id": "1884403093",
-      "name": "Boston",
-      "artistName": "STELLA LEFTY"
-    },
-    {
-      "id": "1714908987",
-      "name": "Wicked Games",
-      "artistName": "The Weeknd"
-    },
-    {
-      "id": "1534816484",
-      "name": "Sum 2 Prove",
-      "artistName": "Lil Baby"
+      "id": "1802103970",
+      "name": "I'm The Problem",
+      "artistName": "Morgan Wallen"
     },
     {
       "id": "1017055092",
@@ -178,14 +153,24 @@
       "artistName": "Future"
     },
     {
-      "id": "6795697687",
-      "name": "Stop The Wedding!",
-      "artistName": "Ashe"
+      "id": "6822944296",
+      "name": "Lies (feat. Lana Del Rey)",
+      "artistName": "Zach Bryan & Lana Del Rey"
     },
     {
-      "id": "1818424212",
-      "name": "Last Night",
-      "artistName": "Morgan Wallen"
+      "id": "1714908987",
+      "name": "Wicked Games",
+      "artistName": "The Weeknd"
+    },
+    {
+      "id": "1438765134",
+      "name": "Girls Need Love",
+      "artistName": "Summer Walker"
+    },
+    {
+      "id": "1534816484",
+      "name": "Sum 2 Prove",
+      "artistName": "Lil Baby"
     },
     {
       "id": "1618153473",
@@ -198,9 +183,9 @@
       "artistName": "SZA"
     },
     {
-      "id": "6792884088",
-      "name": "Nicole Kidman",
-      "artistName": "ADÉLA"
+      "id": "1468618077",
+      "name": "Money In The Grave (feat. Rick Ross)",
+      "artistName": "Drake"
     },
     {
       "id": "1418213269",
@@ -208,14 +193,9 @@
       "artistName": "Drake"
     },
     {
-      "id": "1438765134",
-      "name": "Girls Need Love",
-      "artistName": "Summer Walker"
-    },
-    {
-      "id": "1468618077",
-      "name": "Money In The Grave (feat. Rick Ross)",
-      "artistName": "Drake"
+      "id": "1802104400",
+      "name": "Don't We",
+      "artistName": "Morgan Wallen"
     },
     {
       "id": "1056384020",
@@ -223,24 +203,9 @@
       "artistName": "Kodak Black"
     },
     {
-      "id": "6818209989",
-      "name": "Solar Eclipse",
-      "artistName": "Drake & Don Toliver"
-    },
-    {
-      "id": "6790569133",
-      "name": "Dead Fresh",
-      "artistName": "Lil Baby"
-    },
-    {
-      "id": "1818469738",
-      "name": "Wasted On You",
-      "artistName": "Morgan Wallen"
-    },
-    {
-      "id": "1802103977",
-      "name": "Just In Case",
-      "artistName": "Morgan Wallen"
+      "id": "1713814120",
+      "name": "Now Who",
+      "artistName": "YoungBoy Never Broke Again"
     },
     {
       "id": "1796270267",
@@ -248,24 +213,24 @@
       "artistName": "SZA"
     },
     {
-      "id": "1817609507",
-      "name": "So Easy (To Fall In Love)",
-      "artistName": "Olivia Dean"
+      "id": "6818209989",
+      "name": "Solar Eclipse",
+      "artistName": "Drake & Don Toliver"
     },
     {
-      "id": "1713814120",
-      "name": "Now Who",
-      "artistName": "YoungBoy Never Broke Again"
+      "id": "6792884088",
+      "name": "Nicole Kidman",
+      "artistName": "ADÉLA"
     },
     {
-      "id": "1813021660",
-      "name": "Broken Window Serenade",
-      "artistName": "Whiskey Myers"
-    },
-    {
-      "id": "1818425528",
-      "name": "Thinkin’ Bout Me",
+      "id": "1818424212",
+      "name": "Last Night",
       "artistName": "Morgan Wallen"
+    },
+    {
+      "id": "6795697687",
+      "name": "Stop The Wedding!",
+      "artistName": "Ashe"
     },
     {
       "id": "1239976610",
@@ -273,24 +238,24 @@
       "artistName": "SZA"
     },
     {
+      "id": "6790569133",
+      "name": "Dead Fresh",
+      "artistName": "Lil Baby"
+    },
+    {
+      "id": "1884403093",
+      "name": "Boston",
+      "artistName": "STELLA LEFTY"
+    },
+    {
       "id": "6810716062",
       "name": "So Good (feat. Kendrick Lamar)",
       "artistName": "Jhené Aiko"
     },
     {
-      "id": "1818426110",
-      "name": "Cowgirls (feat. ERNEST)",
-      "artistName": "Morgan Wallen"
-    },
-    {
-      "id": "1744439049",
-      "name": "I Had Some Help (feat. Morgan Wallen)",
-      "artistName": "Post Malone"
-    },
-    {
-      "id": "1802103975",
-      "name": "What I Want",
-      "artistName": "Morgan Wallen & Tate McRae"
+      "id": "1813021660",
+      "name": "Broken Window Serenade",
+      "artistName": "Whiskey Myers"
     },
     {
       "id": "1440760661",
@@ -298,34 +263,34 @@
       "artistName": "Jeezy"
     },
     {
-      "id": "1534816500",
-      "name": "Low Down",
-      "artistName": "Lil Baby"
-    },
-    {
-      "id": "6812477273",
-      "name": "Flower In A Hurricane",
-      "artistName": "Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala"
-    },
-    {
-      "id": "1526194192",
-      "name": "Mr. Brightside",
-      "artistName": "The Killers"
-    },
-    {
       "id": "1440891494",
       "name": "Passionfruit",
       "artistName": "Drake"
     },
     {
-      "id": "1871258330",
-      "name": "E85",
-      "artistName": "Don Toliver"
+      "id": "1817609507",
+      "name": "So Easy (To Fall In Love)",
+      "artistName": "Olivia Dean"
     },
     {
-      "id": "1737150439",
-      "name": "Like That",
-      "artistName": "Future, Metro Boomin & Kendrick Lamar"
+      "id": "1818469738",
+      "name": "Wasted On You",
+      "artistName": "Morgan Wallen"
+    },
+    {
+      "id": "1534816500",
+      "name": "Low Down",
+      "artistName": "Lil Baby"
+    },
+    {
+      "id": "1031354882",
+      "name": "Don't",
+      "artistName": "Bryson Tiller"
+    },
+    {
+      "id": "1802103977",
+      "name": "Just In Case",
+      "artistName": "Morgan Wallen"
     },
     {
       "id": "1617171238",
@@ -338,14 +303,9 @@
       "artistName": "Lil Baby & Lil Durk"
     },
     {
-      "id": "1862634805",
-      "name": "Be By You",
-      "artistName": "Luke Combs"
-    },
-    {
-      "id": "1869436847",
-      "name": "Loving Life Again",
-      "artistName": "Ella Langley"
+      "id": "1737150439",
+      "name": "Like That",
+      "artistName": "Future, Metro Boomin & Kendrick Lamar"
     },
     {
       "id": "1440841382",
@@ -353,9 +313,34 @@
       "artistName": "Drake"
     },
     {
-      "id": "1031354882",
-      "name": "Don't",
-      "artistName": "Bryson Tiller"
+      "id": "1818425528",
+      "name": "Thinkin’ Bout Me",
+      "artistName": "Morgan Wallen"
+    },
+    {
+      "id": "6812477273",
+      "name": "Flower In A Hurricane",
+      "artistName": "Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala"
+    },
+    {
+      "id": "1526194192",
+      "name": "Mr. Brightside",
+      "artistName": "The Killers"
+    },
+    {
+      "id": "1871258330",
+      "name": "E85",
+      "artistName": "Don Toliver"
+    },
+    {
+      "id": "1818426110",
+      "name": "Cowgirls (feat. ERNEST)",
+      "artistName": "Morgan Wallen"
+    },
+    {
+      "id": "1744439049",
+      "name": "I Had Some Help (feat. Morgan Wallen)",
+      "artistName": "Post Malone"
     },
     {
       "id": "1744776167",
@@ -368,14 +353,14 @@
       "artistName": "Bad Bunny"
     },
     {
-      "id": "6769552411",
-      "name": "Great Expectation",
-      "artistName": "SIENNA SPIRO"
+      "id": "1481606158",
+      "name": "Body",
+      "artistName": "Summer Walker"
     },
     {
-      "id": "1818407111",
-      "name": "You Proof",
-      "artistName": "Morgan Wallen"
+      "id": "1802103975",
+      "name": "What I Want",
+      "artistName": "Morgan Wallen & Tate McRae"
     },
     {
       "id": "6818209990",
@@ -388,29 +373,9 @@
       "artistName": "YoungBoy Never Broke Again"
     },
     {
-      "id": "6842594067",
-      "name": "Party With The Boys",
-      "artistName": "Don Toliver"
-    },
-    {
-      "id": "1440827492",
-      "name": "Tennessee Whiskey",
-      "artistName": "Chris Stapleton"
-    },
-    {
-      "id": "1481606158",
-      "name": "Body",
-      "artistName": "Summer Walker"
-    },
-    {
-      "id": "1620419734",
-      "name": "Something in the Orange",
-      "artistName": "Zach Bryan"
-    },
-    {
-      "id": "1892466278",
-      "name": "Take Me Back (Leave Me There)",
-      "artistName": "Cody Johnson"
+      "id": "1266332375",
+      "name": "Untouchable",
+      "artistName": "YoungBoy Never Broke Again"
     },
     {
       "id": "1621803883",
@@ -418,34 +383,9 @@
       "artistName": "Future"
     },
     {
-      "id": "6762757958",
-      "name": "Orbiter",
-      "artistName": "Noah Kahan"
-    },
-    {
-      "id": "1266332375",
-      "name": "Untouchable",
+      "id": "1447442333",
+      "name": "Valuable Pain",
       "artistName": "YoungBoy Never Broke Again"
-    },
-    {
-      "id": "6842594070",
-      "name": "2 MUCH $ (feat. THE-DREAM)",
-      "artistName": "Don Toliver"
-    },
-    {
-      "id": "1770160814",
-      "name": "weren't for the wind",
-      "artistName": "Ella Langley"
-    },
-    {
-      "id": "1150135924",
-      "name": "goosebumps",
-      "artistName": "Travis Scott"
-    },
-    {
-      "id": "6842594054",
-      "name": "$100,000,000",
-      "artistName": "Don Toliver"
     },
     {
       "id": "1471264095",
@@ -453,9 +393,9 @@
       "artistName": "Kendrick Lamar"
     },
     {
-      "id": "1447442333",
-      "name": "Valuable Pain",
-      "artistName": "YoungBoy Never Broke Again"
+      "id": "1150135924",
+      "name": "goosebumps",
+      "artistName": "Travis Scott"
     },
     {
       "id": "1546390051",
@@ -468,24 +408,9 @@
       "artistName": "Kendrick Lamar"
     },
     {
-      "id": "1819829902",
-      "name": "28",
-      "artistName": "Zach Bryan"
-    },
-    {
-      "id": "1253106277",
-      "name": "Mask Off",
-      "artistName": "Future"
-    },
-    {
-      "id": "6763656876",
-      "name": "hate that i made you love me",
-      "artistName": "Ariana Grande"
-    },
-    {
-      "id": "6798042825",
-      "name": "Jaded",
-      "artistName": "Koe Wetzel & Ella Langley"
+      "id": "6814096111",
+      "name": "SOMEBODY LOVES ME",
+      "artistName": "PARTYNEXTDOOR & Drake"
     },
     {
       "id": "1239976603",
@@ -493,14 +418,89 @@
       "artistName": "SZA"
     },
     {
+      "id": "1862634805",
+      "name": "Be By You",
+      "artistName": "Luke Combs"
+    },
+    {
+      "id": "6769552411",
+      "name": "Great Expectation",
+      "artistName": "SIENNA SPIRO"
+    },
+    {
       "id": "1418213402",
       "name": "In My Feelings",
       "artistName": "Drake"
     },
     {
-      "id": "6814096111",
-      "name": "SOMEBODY LOVES ME",
-      "artistName": "PARTYNEXTDOOR & Drake"
+      "id": "6842594067",
+      "name": "Party With The Boys",
+      "artistName": "Don Toliver"
+    },
+    {
+      "id": "1253106277",
+      "name": "Mask Off",
+      "artistName": "Future"
+    },
+    {
+      "id": "1440827492",
+      "name": "Tennessee Whiskey",
+      "artistName": "Chris Stapleton"
+    },
+    {
+      "id": "6842594070",
+      "name": "2 MUCH $ (feat. THE-DREAM)",
+      "artistName": "Don Toliver"
+    },
+    {
+      "id": "6769551476",
+      "name": "I’m Spent",
+      "artistName": "Drake & Loe Shimmy"
+    },
+    {
+      "id": "1620419734",
+      "name": "Something in the Orange",
+      "artistName": "Zach Bryan"
+    },
+    {
+      "id": "1869436847",
+      "name": "Loving Life Again",
+      "artistName": "Ella Langley"
+    },
+    {
+      "id": "1137966332",
+      "name": "Cinderella (feat. Ty Dolla $ign)",
+      "artistName": "Mac Miller"
+    },
+    {
+      "id": "1818407111",
+      "name": "You Proof",
+      "artistName": "Morgan Wallen"
+    },
+    {
+      "id": "6815137303",
+      "name": "Remain (Sleep)",
+      "artistName": "Miroa"
+    },
+    {
+      "id": "1418213383",
+      "name": "Nice For What",
+      "artistName": "Drake"
+    },
+    {
+      "id": "1648587322",
+      "name": "Never Hating",
+      "artistName": "Lil Baby & Young Thug"
+    },
+    {
+      "id": "1440860400",
+      "name": "Money Trees (feat. Jay Rock)",
+      "artistName": "Kendrick Lamar"
+    },
+    {
+      "id": "1481874619",
+      "name": "HIGHEST IN THE ROOM",
+      "artistName": "Travis Scott"
     }
   ]
 }
